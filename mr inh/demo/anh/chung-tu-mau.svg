@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" font-family="Times New Roman, serif">
+  <rect width="600" height="800" fill="#f4f1ea"/>
+  <g transform="rotate(-1.2 300 400)">
+    <rect x="30" y="30" width="540" height="740" fill="#fffdf7" stroke="#d9d3c4"/>
+    <text x="50" y="70" font-size="13">CÔNG TY CP NHÔM KÍNH THIÊN BÌNH — NHÀ MÁY</text>
+    <text x="50" y="88" font-size="11" fill="#555">Kho vật tư · Mẫu số 02-VT</text>
+    <text x="300" y="140" font-size="26" font-weight="bold" text-anchor="middle">PHIẾU XUẤT KHO</text>
+    <text x="300" y="166" font-size="14" text-anchor="middle">Số: PX-1128     Ngày 27 tháng 11 năm 2026</text>
+    <text x="50" y="210" font-size="14">Người nhận: Trịnh Văn Sơn — Chỉ huy trưởng</text>
+    <text x="50" y="234" font-size="14">Xuất cho công trình: Tòa nhà văn phòng Lê Quý Đôn</text>
+    <text x="50" y="258" font-size="14">Lý do xuất: Lắp dựng tầng 3–5</text>
+    <g font-size="13" stroke="#333" stroke-width="0.8">
+      <rect x="50" y="285" width="500" height="200" fill="none"/>
+      <line x1="50" y1="315" x2="550" y2="315"/><line x1="50" y1="360" x2="550" y2="360"/><line x1="50" y1="405" x2="550" y2="405"/><line x1="50" y1="450" x2="550" y2="450"/>
+      <line x1="90" y1="285" x2="90" y2="485"/><line x1="380" y1="285" x2="380" y2="485"/><line x1="450" y1="285" x2="450" y2="485"/>
+    </g>
+    <g font-size="13">
+      <text x="58" y="305">STT</text><text x="100" y="305">Tên vật tư</text><text x="388" y="305">ĐVT</text><text x="458" y="305">Số lượng</text>
+      <text x="65" y="343">1</text><text x="100" y="343">Nhôm hệ 55 thanh khung</text><text x="395" y="343">cây</text><text x="470" y="343">120</text>
+      <text x="65" y="388">2</text><text x="100" y="388">Kính 6.38 cường lực</text><text x="395" y="388">m²</text><text x="470" y="388">48</text>
+      <text x="65" y="433">3</text><text x="100" y="433">Keo silicone Hàn Quốc</text><text x="395" y="433">tuýp</text><text x="470" y="433">24</text>
+    </g>
+    <text x="120" y="560" font-size="13" text-anchor="middle">Người lập phiếu</text>
+    <text x="300" y="560" font-size="13" text-anchor="middle">Thủ kho</text>
+    <text x="480" y="560" font-size="13" text-anchor="middle">Người nhận hàng</text>
+    <path d="M85 610 q20 -25 40 0 t40 -5" stroke="#1b3d8f" fill="none" stroke-width="1.6"/>
+    <path d="M270 615 q15 -30 30 -5 q10 15 30 -10" stroke="#1b3d8f" fill="none" stroke-width="1.6"/>
+    <path d="M445 612 c10 -25 30 -20 35 0 s20 5 30 -12" stroke="#1b3d8f" fill="none" stroke-width="1.6"/>
+    <text x="120" y="650" font-size="12" text-anchor="middle">Đỗ Quang Vinh</text>
+    <text x="480" y="650" font-size="12" text-anchor="middle">Trịnh Văn Sơn</text>
+    <circle cx="300" cy="640" r="42" fill="none" stroke="#c22" stroke-width="2" opacity=".55"/>
+    <text x="300" y="644" font-size="9" fill="#c22" text-anchor="middle" opacity=".7">THIÊN BÌNH</text>
+  </g>
+</svg>
