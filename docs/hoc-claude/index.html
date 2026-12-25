@@ -1,0 +1,2279 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Claude Mastery 60 Ngày — Học 30 Phút/Ngày Đến Giảng Viên Đào Tạo</title>
+  <meta name="description" content="Lộ trình học Claude AI bài bản 30 phút/ngày trong 60 ngày: từ con số 0 đến sử dụng chuyên sâu (Projects, Artifacts, MCP, Claude Code, Agents) và trở thành giảng viên đào tạo." />
+  <meta name="theme-color" content="#FAF9F6" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --bg-elevated: #FFFFFF;
+      --bg-subtle: #F2EFE9;
+      --bg-warm: #F6EFE8;
+      --ink: #191815;
+      --ink-secondary: #534F47;
+      --ink-muted: #7C776E;
+      --border: #E5E0D5;
+      --border-strong: #D2CBBF;
+      --accent: #D97757;
+      --accent-hover: #C05F40;
+      --accent-soft: #FCEEE8;
+      --green: #267353;
+      --green-soft: #E6F4EE;
+      --blue: #2A5C8A;
+      --blue-soft: #E8F1FA;
+      --purple: #6A4496;
+      --purple-soft: #F2ECFA;
+      --amber: #A66A14;
+      --amber-soft: #FDF3E1;
+      --shadow-sm: 0 1px 3px rgba(25,24,21,0.05);
+      --shadow-md: 0 8px 24px rgba(25,24,21,0.07);
+      --shadow-lg: 0 18px 44px rgba(25,24,21,0.12);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-mono: 'JetBrains Mono', Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #141311;
+      --bg-elevated: #1D1C19;
+      --bg-subtle: #272521;
+      --bg-warm: #2A231E;
+      --ink: #F5F3EE;
+      --ink-secondary: #C5BFB4;
+      --ink-muted: #928B7F;
+      --border: #322F2A;
+      --border-strong: #47433C;
+      --accent: #E5896A;
+      --accent-hover: #F09C7F;
+      --accent-soft: rgba(229, 137, 106, 0.16);
+      --green: #4DC493;
+      --green-soft: rgba(77, 196, 147, 0.14);
+      --blue: #6BA6E0;
+      --blue-soft: rgba(107, 166, 224, 0.14);
+      --purple: #B58EE6;
+      --purple-soft: rgba(181, 142, 230, 0.14);
+      --amber: #E8B156;
+      --amber-soft: rgba(232, 177, 86, 0.15);
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.28);
+      --shadow-md: 0 8px 24px rgba(0,0,0,0.35);
+      --shadow-lg: 0 18px 44px rgba(0,0,0,0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 100px;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #B85232);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .nav-tab.active {
+      background: var(--bg-elevated);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .icon-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .icon-btn.primary:hover { background: var(--accent-hover); color: #fff; }
+
+    /* Container */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 28px 20px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(145deg, var(--bg-elevated) 0%, var(--bg-warm) 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      color: var(--ink);
+    }
+    .hero p {
+      color: var(--ink-secondary);
+      font-size: 0.98rem;
+      margin-bottom: 20px;
+      max-width: 58ch;
+    }
+    .formula-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); text-decoration: none; }
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+    /* Progress Card inside Hero */
+    .progress-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .pct-big {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .progress-bar-wrap {
+      height: 11px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #E99B6B, var(--green));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-box {
+      background: var(--bg-subtle);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: block;
+    }
+    .stat-lbl {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .next-day-preview {
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+    }
+    .next-day-preview strong { color: var(--ink); }
+
+    /* Views */
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    /* Phase Overview Strip */
+    .phase-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .phase-card {
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+      font-family: inherit;
+    }
+    .phase-card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: var(--shadow-sm); }
+    .phase-card.active {
+      border-color: var(--accent);
+      background: var(--bg-warm);
+      box-shadow: var(--shadow-sm);
+    }
+    .phase-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+    .p1 { background: var(--accent-soft); color: var(--accent); }
+    .p2 { background: var(--blue-soft); color: var(--blue); }
+    .p3 { background: var(--purple-soft); color: var(--purple); }
+    .p4 { background: var(--green-soft); color: var(--green); }
+    .phase-card h3 { font-size: 0.96rem; margin-bottom: 4px; color: var(--ink); }
+    .phase-card p { font-size: 0.78rem; color: var(--ink-muted); margin-bottom: 10px; line-height: 1.45; }
+    .phase-mini-bar {
+      height: 5px;
+      background: var(--bg-subtle);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .phase-mini-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s; }
+    .phase-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin-bottom: 5px;
+    }
+
+    /* Filter Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 14px;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--accent); }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    /* Day Cards */
+    .days-list {
+      display: grid;
+      gap: 12px;
+    }
+    .day-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .day-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+    .day-card.completed { border-left: 4px solid var(--green); }
+    .day-card.milestone { background: linear-gradient(to right, var(--bg-elevated), var(--bg-warm)); }
+
+    .day-header {
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .check-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 2px solid var(--border-strong);
+      background: var(--bg);
+      color: transparent;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 0.9rem;
+      transition: all 0.18s;
+    }
+    .day-card.completed .check-btn {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+    .day-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      flex-shrink: 0;
+    }
+    .day-title-wrap { flex: 1; min-width: 0; }
+    .day-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .day-card.completed .day-title { color: var(--ink-secondary); }
+    .day-sub {
+      font-size: 0.81rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .badge-mini {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .day-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .star-btn {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--border-strong);
+      padding: 4px;
+    }
+    .star-btn.starred { color: #E6A119; }
+    .chevron {
+      color: var(--ink-muted);
+      transition: transform 0.2s ease;
+      font-size: 0.85rem;
+    }
+    .day-card.open .chevron { transform: rotate(180deg); }
+
+    .day-body {
+      display: none;
+      padding: 0 18px 20px 18px;
+      border-top: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg-subtle) 35%, var(--bg-elevated));
+    }
+    .day-card.open .day-body { display: block; }
+
+    .time-blocks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .t-block {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+    }
+    .t-block-head {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tb-1 { color: var(--blue); }
+    .tb-2 { color: var(--accent); }
+    .tb-3 { color: var(--green); }
+    .t-block p { font-size: 0.85rem; color: var(--ink-secondary); }
+
+    .resource-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .res-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      transition: all 0.16s;
+    }
+    .res-link:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .res-link.video { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+    .res-link.doc { background: var(--blue-soft); border-color: transparent; color: var(--blue); }
+
+    .prompt-box {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+    }
+    .prompt-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+    .prompt-text {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--ink);
+      white-space: pre-wrap;
+      line-height: 1.55;
+    }
+    .copy-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--ink);
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .note-box label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 6px;
+    }
+    .note-box textarea {
+      width: 100%;
+      min-height: 76px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: var(--bg-elevated);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.86rem;
+      resize: vertical;
+    }
+    .note-box textarea:focus { outline: none; border-color: var(--green); }
+    .day-footer-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* Resource Hub & Trainer Toolkit Grids */
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+    }
+    .section-desc {
+      color: var(--ink-secondary);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .info-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .info-card h3 { font-size: 1rem; color: var(--ink); }
+    .info-card p { font-size: 0.86rem; color: var(--ink-secondary); flex: 1; }
+    .info-card ul {
+      padding-left: 18px;
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      display: grid;
+      gap: 5px;
+    }
+    .card-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    /* Metaphor Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 24px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg-subtle);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-secondary);
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Floating 30-Min Study Timer */
+    .timer-dock {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 100;
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--accent);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      max-width: calc(100vw - 36px);
+    }
+    .timer-stage {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+    }
+    .timer-clock {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .timer-controls {
+      display: flex;
+      gap: 6px;
+    }
+    .t-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .t-btn.go { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .t-btn:hover { opacity: 0.9; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 86px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Mobile Responsive */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 24px 20px; }
+      .phase-strip { grid-template-columns: repeat(2, 1fr); }
+      .time-blocks { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .topbar-inner { flex-wrap: wrap; }
+      .nav-tabs { order: 3; width: 100%; overflow-x: auto; }
+      .phase-strip { grid-template-columns: 1fr; }
+      .day-header { padding: 14px; gap: 10px; }
+      .timer-dock { left: 12px; right: 12px; bottom: 12px; justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">C</div>
+        <div>
+          <div>Claude Mastery 60</div>
+          <div style="font-size:0.72rem; color:var(--ink-muted); font-weight:500;">30 phút/ngày • Từ 0 đến Giảng viên</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Điều hướng chính">
+        <button class="nav-tab active" data-view="roadmap">Lộ trình 60 ngày</button>
+        <button class="nav-tab" data-view="resources">Tài liệu & Video</button>
+        <button class="nav-tab" data-view="trainer">Bộ công cụ Giảng dạy</button>
+      </nav>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="themeToggle" title="Đổi giao diện Sáng/Tối">🌙 Tối</button>
+        <button class="icon-btn primary" id="exportNotesBtn" title="Xuất ghi chú thành giáo trình Markdown">⬇ Giáo trình</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Dashboard -->
+    <section class="hero">
+      <div>
+        <span class="eyebrow">✦ Hệ thống tự học chuẩn Anthropic • 2026</span>
+        <h1>Chinh phục Claude trong 30 phút/ngày — Thành thạo & Đủ bản lĩnh đi dạy</h1>
+        <p>
+          Thiết kế riêng cho người bắt đầu từ con số 0. Mỗi ngày đúng 30 phút chia làm 3 nhịp vàng: học tài liệu/video chuẩn chính chủ, thực hành ngay với Prompt có sẵn và ghi lại 1 ví dụ sư phạm để tích lũy giáo trình đi dạy từ Ngày 1.
+        </p>
+        <div class="formula-pills">
+          <span class="pill">📖 10 phút Đọc / Xem</span>
+          <span class="pill">⚡ 15 phút Thực hành trực tiếp</span>
+          <span class="pill">🎓 5 phút Ghi chú để đi dạy</span>
+        </div>
+        <div class="hero-cta">
+          <button class="btn btn-primary" id="jumpNextBtn">▶ Học bài tiếp theo ngay</button>
+          <a class="btn btn-secondary" href="https://academy.claude.com" target="_blank" rel="noopener">Mở Claude Academy ↗</a>
+          <a class="btn btn-secondary" href="https://claude.ai" target="_blank" rel="noopener">Mở Claude.ai ↗</a>
+        </div>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-top">
+          <span class="rank-badge" id="rankBadge">🌱 Cấp 1: Khởi đầu</span>
+          <span class="pct-big" id="pctText">0%</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <span class="stat-val" id="doneCount">0/60</span>
+            <span class="stat-lbl">Ngày hoàn thành</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val" id="hoursCount">0.0h</span>
+            <span class="stat-lbl">Giờ tích lũy</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val" id="notesCount">0</span>
+            <span class="stat-lbl">Ghi chú giảng dạy</span>
+          </div>
+        </div>
+        <div class="next-day-preview" id="nextDayPreview">
+          Bài tiếp theo: <strong>Ngày 1</strong> — Làm quen hệ sinh thái Claude & chọn đúng Model.
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: 60-DAY ROADMAP -->
+    <section id="view-roadmap" class="view-section active">
+      <div class="phase-strip" id="phaseStrip">
+        <button class="phase-card active" data-phase="all">
+          <span class="phase-tag p1">Tất cả • 60 Ngày</span>
+          <h3>Toàn bộ Lộ trình</h3>
+          <p>4 giai đoạn khép kín: Nền tảng → Tự động hóa → Chuyên gia → Giảng viên.</p>
+          <div class="phase-meta"><span>Tiến độ chung</span><span id="meta-all">0/60</span></div>
+          <div class="phase-mini-bar"><div class="phase-mini-fill" id="bar-all"></div></div>
+        </button>
+        <button class="phase-card" data-phase="1">
+          <span class="phase-tag p1">Giai đoạn 1 • Ngày 1–15</span>
+          <h3>Nền tảng & Prompt chuẩn</h3>
+          <p>Model, tư duy 4D, XML, Few-Shot, Artifacts, Projects, Styles & Research.</p>
+          <div class="phase-meta"><span>7.5 giờ</span><span id="meta-1">0/15</span></div>
+          <div class="phase-mini-bar"><div class="phase-mini-fill" id="bar-1"></div></div>
+        </button>
+        <button class="phase-card" data-phase="2">
+          <span class="phase-tag p2">Giai đoạn 2 • Ngày 16–30</span>
+          <h3>Chuyên sâu & Tự động hóa</h3>
+          <p>Context Engineering, Connectors, MCP, Agent Skills, Evals & Bảo mật.</p>
+          <div class="phase-meta"><span>7.5 giờ</span><span id="meta-2">0/15</span></div>
+          <div class="phase-mini-bar"><div class="phase-mini-fill" id="bar-2"></div></div>
+        </button>
+        <button class="phase-card" data-phase="3">
+          <span class="phase-tag p3">Giai đoạn 3 • Ngày 31–45</span>
+          <h3>Claude Code, API & Agents</h3>
+          <p>Claude Code, CLAUDE.md, Subagents, Platform API, MCP Server & Cookbooks.</p>
+          <div class="phase-meta"><span>7.5 giờ</span><span id="meta-3">0/15</span></div>
+          <div class="phase-mini-bar"><div class="phase-mini-fill" id="bar-3"></div></div>
+        </button>
+      </div>
+
+      <!-- Phase 4 Highlight Banner + Filter -->
+      <div style="margin-bottom:16px;">
+        <button class="phase-card" data-phase="4" style="width:100%; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+          <div>
+            <span class="phase-tag p4">Giai đoạn 4 • Ngày 46–60 • Train-the-Trainer</span>
+            <h3 style="margin-bottom:2px;">🎓 Đóng gói Giáo trình & Trở thành Giảng viên Đào tạo Claude</h3>
+            <p style="margin:0;">Phương pháp Feynman, thiết kế giáo trình 3 cấp độ, 10 bài Lab thực hành, kịch bản Live Demo bất bại, FAQ 30 câu và Pilot Workshop đầu tiên.</p>
+          </div>
+          <div style="min-width:160px;">
+            <div class="phase-meta"><span>7.5 giờ</span><span id="meta-4">0/15</span></div>
+            <div class="phase-mini-bar"><div class="phase-mini-fill" id="bar-4"></div></div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Tìm chủ đề (vd: XML, Artifacts, MCP, Claude Code, Slide, Workshop...)" />
+        </div>
+        <div class="filter-chips">
+          <button class="chip active" data-status="all">Tất cả</button>
+          <button class="chip" data-status="todo">Chưa học</button>
+          <button class="chip" data-status="done">Đã xong</button>
+          <button class="chip" data-status="starred">★ Đánh dấu</button>
+        </div>
+      </div>
+
+      <!-- Days Container -->
+      <div class="days-list" id="daysList"></div>
+    </section>
+
+    <!-- VIEW 2: RESOURCES & VIDEOS -->
+    <section id="view-resources" class="view-section">
+      <h2 class="section-title">Kho Tài liệu Đọc & Video Hướng dẫn Chính thức</h2>
+      <p class="section-desc">Toàn bộ nguồn học dưới đây đều là hệ sinh thái chính chủ Anthropic và các chuỗi video đã xác minh, miễn phí truy cập mọi lúc mọi nơi.</p>
+
+      <h3 style="margin-bottom:12px; font-size:1.05rem;">🎓 1. Khóa học chính chủ miễn phí (Có Video + Bài Quiz)</h3>
+      <div class="card-grid">
+        <article class="info-card">
+          <span class="card-tag p1">Cơ bản & Tư duy</span>
+          <h3>Claude Academy — AI Fluency Track</h3>
+          <p>Nền tảng đào tạo chính thức của Anthropic với khung tư duy 4D (Delegation, Description, Discernment, Diligence), hiểu giới hạn AI và có phiên bản riêng cho Giảng viên (Educators).</p>
+          <ul>
+            <li>AI Fluency: Framework & Foundations (~4 giờ)</li>
+            <li>AI Capabilities and Limitations (~3.5 giờ)</li>
+            <li>Building Effective Human-Agent Teams (~45 phút)</li>
+          </ul>
+          <a class="btn btn-primary" href="https://academy.claude.com" target="_blank" rel="noopener">Học miễn phí trên Claude Academy ↗</a>
+        </article>
+
+        <article class="info-card">
+          <span class="card-tag p3">Chuyên sâu & Agentic</span>
+          <h3>Claude Academy — Claude Code & Skills Track</h3>
+          <p>Chuỗi khóa học video ngắn (30–90 phút/khóa) hướng dẫn làm chủ Claude Code trên dòng lệnh, viết Agent Skills và điều phối nhiều Subagent chạy song song.</p>
+          <ul>
+            <li>Claude Code 101 (~1.5 giờ) & Claude Code in Action (~1 giờ)</li>
+            <li>Introduction to Agent Skills (~1 giờ)</li>
+            <li>Introduction to Subagents (~30 phút)</li>
+          </ul>
+          <a class="btn btn-primary" href="https://academy.claude.com" target="_blank" rel="noopener">Mở khóa học Claude Code ↗</a>
+        </article>
+
+        <article class="info-card">
+          <span class="card-tag p2">Tích hợp & Đo lường</span>
+          <h3>Claude Academy — MCP, API & Evals Track</h3>
+          <p>Học cách xây dựng máy chủ MCP kết nối dữ liệu ngoài, đo lường chất lượng Prompt khoa học (Evals) và ứng dụng Claude API vào hệ thống thực tế.</p>
+          <ul>
+            <li>Claude Platform 101 (~1.5 giờ) & Building with Claude API</li>
+            <li>Build an MCP Server (~2.5 giờ)</li>
+            <li>Introduction to Evals (~1 giờ)</li>
+          </ul>
+          <a class="btn btn-primary" href="https://academy.claude.com" target="_blank" rel="noopener">Mở khóa học MCP & API ↗</a>
+        </article>
+      </div>
+
+      <h3 style="margin-bottom:12px; font-size:1.05rem;">📘 2. Tài liệu Đọc Chuyên sâu (Chuẩn để biên soạn giáo trình)</h3>
+      <div class="card-grid">
+        <article class="info-card">
+          <span class="card-tag p1">Bắt buộc đọc</span>
+          <h3>Prompt Engineering Overview (Official Docs)</h3>
+          <p>Tài liệu gốc quan trọng nhất của Anthropic: hướng dẫn dùng thẻ XML, Few-Shot, Chain of Thought, phân vai, giảm ảo giác và tối ưu prompt cho các dòng model Claude mới nhất.</p>
+          <a class="btn btn-secondary" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener">Đọc Prompt Engineering Docs ↗</a>
+        </article>
+
+        <article class="info-card">
+          <span class="card-tag p2">Tính năng hàng ngày</span>
+          <h3>Claude Support Center (Projects, Artifacts, Styles)</h3>
+          <p>Hướng dẫn từng bước bằng hình ảnh về cách dùng Projects, Artifacts, Styles, Connectors, Claude Desktop và chính sách bảo mật dữ liệu người dùng.</p>
+          <a class="btn btn-secondary" href="https://support.claude.com" target="_blank" rel="noopener">Mở Claude Help Center ↗</a>
+        </article>
+
+        <article class="info-card">
+          <span class="card-tag p3">Kiến trúc chuyên gia</span>
+          <h3>Anthropic Engineering Blog</h3>
+          <p>Các bài viết kinh điển từ đội ngũ kỹ sư Anthropic: <em>Building Effective Agents</em>, <em>Context Engineering</em> và <em>Multi-Agent Systems</em> — nguồn tư duy đẳng cấp cao khi đi dạy.</p>
+          <a class="btn btn-secondary" href="https://www.anthropic.com/engineering" target="_blank" rel="noopener">Đọc Engineering Blog ↗</a>
+        </article>
+
+        <article class="info-card">
+          <span class="card-tag p2">Chuẩn kết nối AI</span>
+          <h3>Model Context Protocol (MCP) Docs</h3>
+          <p>Tài liệu chính thức về giao thức mở MCP — tiêu chuẩn kết nối Claude với kho tài liệu, cơ sở dữ liệu, GitHub và các công cụ doanh nghiệp.</p>
+          <a class="btn btn-secondary" href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Đọc tài liệu MCP ↗</a>
+        </article>
+
+        <article class="info-card">
+          <span class="card-tag p3">Thực chiến CLI</span>
+          <h3>Claude Code Official Documentation</h3>
+          <p>Tài liệu cài đặt, thiết lập <code>CLAUDE.md</code>, quy trình làm việc chuẩn (Common Workflows), Hooks, Subagents và thư viện Prompt cho Claude Code.</p>
+          <a class="btn btn-secondary" href="https://code.claude.com" target="_blank" rel="noopener">Mở Claude Code Docs ↗</a>
+        </article>
+
+        <article class="info-card">
+          <span class="card-tag p4">Thực hành mã nguồn</span>
+          <h3>Anthropic Claude Cookbooks (GitHub)</h3>
+          <p>Kho công thức thực hành chính thức (Jupyter Notebooks & mẫu thiết kế) cho RAG, Tool Use, Prompt Caching, Agents và tự động hóa quy trình.</p>
+          <a class="btn btn-secondary" href="https://github.com/anthropics/claude-cookbooks" target="_blank" rel="noopener">Xem Claude Cookbooks ↗</a>
+        </article>
+      </div>
+
+      <h3 style="margin-bottom:12px; font-size:1.05rem;">🎬 3. Kênh & Video Hướng dẫn YouTube chọn lọc</h3>
+      <div class="card-grid">
+        <article class="info-card">
+          <span class="card-tag p1">Chính chủ Anthropic</span>
+          <h3>Kênh YouTube chính thức @anthropic-ai</h3>
+          <p>Gồm các Playlist chất lượng cao: <em>AI Fluency Course</em>, <em>How Anthropic uses Claude</em>, <em>Developers</em>, <em>Code w/ Claude Conference</em> và giới thiệu tính năng mới.</p>
+          <a class="btn btn-primary" href="https://www.youtube.com/@anthropic-ai/playlists" target="_blank" rel="noopener">Mở Playlists @anthropic-ai ↗</a>
+        </article>
+
+        <article class="info-card">
+          <span class="card-tag p2">Video Từ A–Z</span>
+          <h3>Claude AI 101: Complete Beginner's Guide</h3>
+          <p>Video hướng dẫn trực quan từ giao diện cơ bản, chọn model, Projects, Artifacts, Research Mode cho tới MCP và Claude Code.</p>
+          <a class="btn btn-secondary" href="https://www.youtube.com/results?search_query=Claude+AI+101+Complete+Beginners+Guide+Full+Course" target="_blank" rel="noopener">Tìm & xem trên YouTube ↗</a>
+        </article>
+
+        <article class="info-card">
+          <span class="card-tag p3">Video Thực hành sâu</span>
+          <h3>Claude Code & MCP Full Tutorial</h3>
+          <p>Chuỗi video thực hành cài đặt Claude Code, thiết lập <code>CLAUDE.md</code>, tích hợp MCP Server và xây dựng workflow tự động hóa thực tế.</p>
+          <a class="btn btn-secondary" href="https://www.youtube.com/results?search_query=Claude+Code+full+tutorial+for+beginners+MCP+CLAUDE.md" target="_blank" rel="noopener">Tìm & xem trên YouTube ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- VIEW 3: TRAINER TOOLKIT -->
+    <section id="view-trainer" class="view-section">
+      <h2 class="section-title">Bộ Công cụ Giảng viên Đào tạo Claude (Train-the-Trainer)</h2>
+      <p class="section-desc">Dùng sẵn khi bạn bước vào Giai đoạn 4 (hoặc mở lớp Workshop đầu tiên). Mọi ghi chú hàng ngày của bạn đều có thể xuất ra file Giáo trình Markdown chỉ bằng 1 cú bấm.</p>
+
+      <!-- Cheat Sheet Prompt -->
+      <div class="prompt-box" style="margin-bottom:24px;">
+        <div class="prompt-head">
+          <span>📋 Cheat Sheet: Khung Prompt Chuẩn Anthropic (Tặng học viên 1 trang A4)</span>
+          <button class="copy-btn" onclick="copyText(document.getElementById('masterPrompt').innerText, 'Đã sao chép khung Prompt chuẩn!')">Sao chép</button>
+        </div>
+        <div class="prompt-text" id="masterPrompt">&lt;role&gt;
+Bạn là [vai trò chuyên gia cụ thể, ví dụ: Giảng viên đào tạo kỹ năng ứng dụng AI cho doanh nghiệp SME].
+&lt;/role&gt;
+
+&lt;context&gt;
+Bối cảnh công việc: [mô tả ngắn gọn ngành nghề, đối tượng, mục tiêu].
+Tài liệu tham khảo: [dán dữ liệu hoặc tệp đính kèm].
+&lt;/context&gt;
+
+&lt;task&gt;
+Hãy thực hiện chính xác 3 bước sau:
+1. Phân tích vấn đề cốt lõi từ dữ liệu trên.
+2. Đề xuất 2 phương án thực thi (Nhanh/Tiết kiệm và Chuyên sâu).
+3. Lập bảng checklist hành động chi tiết.
+&lt;/task&gt;
+
+&lt;constraints&gt;
+- Không bịa số liệu; nếu thiếu thông tin hãy ghi rõ "Cần xác minh".
+- Văn phong tự nhiên, ngắn gọn, dễ áp dụng ngay.
+- Trình bày bằng bảng Markdown rõ ràng.
+&lt;/constraints&gt;</div>
+      </div>
+
+      <!-- 5 Metaphors for Teaching -->
+      <h3 style="margin-bottom:10px; font-size:1.05rem;">💡 5 Ẩn dụ Đời thường Giúp Giảng AI Cho Người Không Biết Kỹ Thuật</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Khái niệm kỹ thuật</th>
+              <th>Ẩn dụ đời thường cực dễ hiểu</th>
+              <th>Câu chốt khi giảng trên lớp</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Context Window</strong></td>
+              <td>Mặt bàn làm việc của trợ lý</td>
+              <td>"Bàn rộng thì bày được nhiều hồ sơ, nhưng bày rác quá nhiều thì trợ lý cũng rối — đó là lý do cần Context Engineering."</td>
+            </tr>
+            <tr>
+              <td><strong>Thẻ XML (&lt;task&gt;)</strong></td>
+              <td>Ngăn kéo dán nhãn rõ ràng</td>
+              <td>"Thay vì đổ đống giấy tờ lên bàn, bạn xếp vào từng ngăn: Ngăn Dữ liệu, Ngăn Yêu cầu, Ngăn Ví dụ — Claude hiểu chuẩn ngay lần đầu."</td>
+            </tr>
+            <tr>
+              <td><strong>Projects</strong></td>
+              <td>Phòng làm việc riêng của từng dự án</td>
+              <td>"Bước vào phòng Kế toán đã có sẵn sổ sách & nội quy trên tường, không cần dặn đi dặn lại mỗi sáng."</td>
+            </tr>
+            <tr>
+              <td><strong>Artifacts</strong></td>
+              <td>Bảng trắng đặt cạnh bàn thảo luận</td>
+              <td>"Miệng thì trao đổi bên trái, tay thì vẽ sơ đồ / gõ văn bản hoàn chỉnh bên phải để sửa từng dòng và mang đi dùng ngay."</td>
+            </tr>
+            <tr>
+              <td><strong>MCP (Model Context Protocol)</strong></td>
+              <td>Cổng sạc chuẩn USB-C cho AI</td>
+              <td>"Trước đây mỗi thiết bị một dây cắm riêng; nay có USB-C, Claude cắm thẳng vào Drive, Gmail, kho dữ liệu theo 1 chuẩn duy nhất."</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 3 Ready-to-Teach Syllabi -->
+      <h3 style="margin-bottom:12px; font-size:1.05rem;">🗓️ 3 Khung Giáo trình Mẫu Sẵn sàng Mở lớp</h3>
+      <div class="card-grid">
+        <article class="info-card">
+          <span class="card-tag p1">Cấp độ 1 • 2 Giờ</span>
+          <h3>Workshop: Làm chủ Claude cho Người mới</h3>
+          <ul>
+            <li>20' Tư duy 4D & Phân biệt Claude với công cụ khác</li>
+            <li>30' Thực hành công thức Prompt XML + Role</li>
+            <li>40' Xây 1 Project & 1 Artifact ứng dụng ngay</li>
+            <li>30' Q&A thực chiến & tặng Cheat Sheet A4</li>
+          </ul>
+        </article>
+        <article class="info-card">
+          <span class="card-tag p2">Cấp độ 2 • 4 Buổi (8 Giờ)</span>
+          <h3>Khóa Ứng dụng Claude Nâng cao Hiệu suất</h3>
+          <ul>
+            <li>Buổi 1: Prompt Engineering & Xử lý tài liệu lớn</li>
+            <li>Buổi 2: Projects, Styles & Thư viện Prompt cá nhân</li>
+            <li>Buổi 3: Artifacts tạo Dashboard & Prompt Chaining</li>
+            <li>Buổi 4: Connectors, MCP cơ bản, Bảo mật & Bảo vệ đồ án</li>
+          </ul>
+        </article>
+        <article class="info-card">
+          <span class="card-tag p3">Cấp độ 3 • Doanh nghiệp</span>
+          <h3>Đào tạo Đội ngũ & Tự động hóa với Agent</h3>
+          <ul>
+            <li>Chuẩn hóa SOP doanh nghiệp thành Agent Skills</li>
+            <li>Thiết kế luồng Human-in-the-Loop kiểm soát rủi ro</li>
+            <li>Thực hành Claude Code & kết nối dữ liệu qua MCP</li>
+            <li>Đo lường hiệu quả thực tế (Evals & ROI thời gian)</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Sync / Backup Data Card -->
+      <div class="info-card" style="background: var(--bg-warm);">
+        <span class="card-tag p4">Đồng bộ đa thiết bị (Điện thoại ↔ Máy tính)</span>
+        <h3>Sao lưu & Chuyển tiến độ học của bạn đi bất cứ đâu</h3>
+        <p>Tiến độ học và toàn bộ ghi chú giảng dạy được lưu tự động ngay trên trình duyệt của bạn (hoạt động cả khi mất mạng). Khi đổi máy hoặc muốn chuyển giữa điện thoại và laptop, hãy xuất/nhập tệp sao lưu JSON bên dưới.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:4px;">
+          <button class="btn btn-primary" onclick="exportProgressJSON()">💾 Xuất file sao lưu (.json)</button>
+          <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">📂 Nhập file sao lưu (.json)</button>
+          <button class="btn btn-secondary" onclick="exportTeachingMarkdown()">📝 Xuất Giáo trình Ghi chú (.md)</button>
+          <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importProgressJSON(event)" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating 30-Minute Guided Study Timer -->
+  <aside class="timer-dock" aria-label="Đồng hồ học 30 phút">
+    <div>
+      <span class="timer-stage" id="timerStage">⏱ 30' Sẵn sàng (10' Học • 15' Làm • 5' Ghi)</span>
+      <div class="timer-clock" id="timerClock">30:00</div>
+    </div>
+    <div class="timer-controls">
+      <button class="t-btn go" id="timerToggleBtn">Bắt đầu</button>
+      <button class="t-btn" id="timerResetBtn">Đặt lại</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast">Đã sao chép!</div>
+
+  <script>
+    // =========================================================================
+    // FULL 60-DAY STRUCTURED CURRICULUM (VERIFIED OFFICIAL ANTHROPIC SOURCES)
+    // =========================================================================
+    const URLS = {
+      academy: "https://academy.claude.com",
+      promptDocs: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+      platform: "https://platform.claude.com",
+      support: "https://support.claude.com",
+      claudeCode: "https://code.claude.com",
+      mcp: "https://modelcontextprotocol.io",
+      eng: "https://www.anthropic.com/engineering",
+      cookbooks: "https://github.com/anthropics/claude-cookbooks",
+      download: "https://claude.ai/download",
+      ytOfficial: "https://www.youtube.com/@anthropic-ai/playlists",
+      yt101: "https://www.youtube.com/results?search_query=Claude+AI+101+Complete+Beginners+Guide+Full+Course",
+      ytProjects: "https://www.youtube.com/results?search_query=Claude+AI+Projects+Artifacts+MCP+explained",
+      ytCode: "https://www.youtube.com/results?search_query=Claude+Code+full+tutorial+for+beginners"
+    };
+
+    const CURRICULUM = [
+      // ==================== PHASE 1: DAYS 1 - 15 ====================
+      {
+        day: 1, phase: 1, title: "Hệ sinh thái Claude & Cách chọn đúng Model (Haiku / Sonnet / Opus)",
+        read: "Đăng ký tài khoản Claude.ai và xem mở đầu khóa AI Fluency trên Claude Academy để hiểu điểm khác nhau giữa Haiku (nhanh), Sonnet (cân bằng hằng ngày) và Opus (suy luận sâu).",
+        practice: "Hỏi cùng 1 câu hỏi về công việc của bạn trên 2 model khác nhau, so sánh tốc độ, độ sâu và cách diễn đạt.",
+        teach: "Ghi 3 câu giải thích dễ hiểu nhất về cách chọn đúng model cho người mới.",
+        doc: { label: "Claude Academy — AI Fluency", url: URLS.academy },
+        video: { label: "Video: Claude AI 101 từ A–Z", url: URLS.yt101 },
+        prompt: "Tôi là người mới hoàn toàn với Claude. Hãy giải thích sự khác nhau giữa 3 dòng model Haiku, Sonnet và Opus bằng ví dụ thực tế trong công việc văn phòng, kèm 1 bảng so sánh khi nào nên dùng loại nào."
+      },
+      {
+        day: 2, phase: 1, title: "Tư duy 4D của Anthropic & Hiểu đúng giới hạn của AI",
+        read: "Học khung 4D (Delegation - Giao việc, Description - Mô tả, Discernment - Thẩm định, Diligence - Trách nhiệm) trong khóa AI Capabilities and Limitations.",
+        practice: "Liệt kê 10 đầu việc bạn làm mỗi tuần và nhờ Claude phân loại việc nào nên giao cho AI, việc nào cần con người kiểm duyệt.",
+        teach: "Ghi 1 ví dụ về việc KHÔNG nên giao hoàn toàn cho AI (nguyên tắc Diligence).",
+        doc: { label: "AI Capabilities & Limitations", url: URLS.academy },
+        video: { label: "Playlists chính chủ @anthropic-ai", url: URLS.ytOfficial },
+        prompt: "Đây là 10 công việc hàng tuần của tôi: [liệt kê 10 việc]. Hãy phân loại chúng theo khung 4D (Delegation, Description, Discernment, Diligence) và chỉ rõ ở mỗi việc tôi cần kiểm tra rủi ro gì."
+      },
+      {
+        day: 3, phase: 1, title: "Prompt chuẩn #1: Rõ ràng, Cụ thể & Phân vai (Role Prompting)",
+        read: "Đọc mục Be Clear and Direct và Give Claude a Role trong tài liệu Prompt Engineering chính thức.",
+        practice: "Lấy 1 câu hỏi chung chung bạn hay hỏi AI, viết lại theo công thức: Vai trò + Bối cảnh + Nhiệm vụ + Định dạng đầu ra.",
+        teach: "Lưu cặp ví dụ Before / After (Prompt dở vs Prompt hay) để chiếu lên slide sau này.",
+        doc: { label: "Prompt Engineering Overview", url: URLS.promptDocs },
+        video: { label: "Anthropic Prompting Videos", url: URLS.ytOfficial },
+        prompt: "Đóng vai một chuyên gia truyền thông nội bộ 10 năm kinh nghiệm. Hãy viết email thông báo thay đổi lịch họp giao ban cho đội ngũ 20 người. Giọng văn tích cực, súc tích dưới 150 từ, có 3 gạch đầu dòng rõ thời gian, địa điểm và việc cần chuẩn bị."
+      },
+      {
+        day: 4, phase: 1, title: "Prompt chuẩn #2: Vũ khí Thẻ XML & Ví dụ mẫu (Few-Shot)",
+        read: "Đọc hướng dẫn Use XML Tags và Multishot Prompting — kỹ thuật đặc trưng giúp Claude hiểu cấu trúc chính xác vượt trội.",
+        practice: "Viết 1 prompt dùng các thẻ <context>, <examples>, <task>, <format> để chuẩn hóa cách viết báo cáo hoặc trả lời khách hàng.",
+        teach: "Ghi ẩn dụ 'Ngăn kéo dán nhãn' để giải thích thẻ XML cho người không biết lập trình.",
+        doc: { label: "XML Tags & Multishot Guide", url: URLS.promptDocs },
+        video: { label: "Video: Prompting với Claude", url: URLS.yt101 },
+        prompt: "<context>\nTôi cần phản hồi tin nhắn khách hàng hỏi giá dịch vụ.\n</context>\n<examples>\nMẫu 1: Cảm ơn anh/chị đã quan tâm... [dán mẫu trả lời tốt nhất của bạn]\n</examples>\n<task>\nHãy viết 3 mẫu phản hồi tương tự theo đúng giọng văn ở trên cho tình huống khách chê giá cao.\n</task>"
+      },
+      {
+        day: 5, phase: 1, title: "Tư duy từng bước (Chain-of-Thought) & Extended Thinking",
+        read: "Đọc hướng dẫn Let Claude Think (Chain-of-Thought) và khi nào nên bật chế độ Extended Thinking cho bài toán chiến lược.",
+        practice: "Đưa 1 bài toán ra quyết định (so sánh phương án tài chính/kế hoạch) và yêu cầu Claude phân tích lập luận từng bước trước khi chốt kết luận.",
+        teach: "Ghi rõ khi nào NÊN và KHÔNG NÊN bật Extended Thinking để tiết kiệm thời gian.",
+        doc: { label: "Chain of Thought Docs", url: URLS.promptDocs },
+        video: { label: "Extended Thinking — @anthropic-ai", url: URLS.ytOfficial },
+        prompt: "Tôi đang cân nhắc giữa 2 phương án: [Phương án A] và [Phương án B]. Trước khi kết luận, hãy phân tích từng bước theo 4 tiêu chí: Chi phí, Thời gian, Rủi ro và Khả năng mở rộng. Cuối cùng lập bảng điểm và khuyến nghị."
+      },
+      {
+        day: 6, phase: 1, title: "Làm việc với PDF, Excel, Word, Ảnh chụp & Context Window",
+        read: "Đọc hướng dẫn tải tệp và phân tích hình ảnh trên Claude Support; hiểu khái niệm cửa sổ ngữ cảnh (Context Window).",
+        practice: "Tải lên 1 file PDF báo cáo hoặc ảnh chụp bảng số liệu thật, yêu cầu Claude tóm tắt 5 điểm cốt lõi và kiểm tra điểm bất thường.",
+        teach: "Ghi lưu ý về dung lượng tệp và cách đặt tài liệu dài ở đầu prompt để đạt độ chính xác cao nhất.",
+        doc: { label: "Claude Support — Files & Vision", url: URLS.support },
+        video: { label: "Video: Đọc PDF & tài liệu dài", url: URLS.yt101 },
+        prompt: "Hãy đọc kỹ tài liệu đính kèm. Đừng tóm tắt chung chung — hãy trích xuất thành bảng gồm 3 cột: [Hạng mục quan trọng] | [Số liệu / Điều khoản gốc] | [Rủi ro hoặc điểm cần lưu ý]. Nếu mục nào không có trong tài liệu, ghi rõ 'Không đề cập'."
+      },
+      {
+        day: 7, phase: 1, milestone: true, title: "ÔN TẬP TUẦN 1: Tổng hợp 5 Prompt mẫu & Luyện giảng 3 phút",
+        read: "Đọc lại toàn bộ ghi chú Ngày 1 đến Ngày 6, gạch chân 3 điểm bạn thấy tâm đắc nhất.",
+        practice: "Tạo 5 Prompt chuẩn cho công việc hàng ngày của bạn, chạy thử từng cái và chấm điểm từ 1–10.",
+        teach: "Đặt hẹn giờ 3 phút, nói thành tiếng giải thích cho người chưa biết gì về AI: 'Tại sao dùng XML và Role Prompting lại hiệu quả?'",
+        doc: { label: "Prompt Engineering Checklist", url: URLS.promptDocs },
+        video: { label: "Ôn lại AI Fluency Playlist", url: URLS.ytOfficial },
+        prompt: "Đây là kịch bản 3 phút tôi tự soạn để giải thích cách viết Prompt Claude cho người mới: [dán nội dung]. Hãy đóng vai học viên hoàn toàn chưa biết gì về AI, chỉ ra chỗ nào còn khó hiểu và gợi ý 1 ví dụ đời thường thay thế."
+      },
+      {
+        day: 8, phase: 1, title: "Làm chủ Artifacts — Bảng trắng tạo văn bản, sơ đồ & công cụ",
+        read: "Đọc tài liệu giới thiệu Artifacts trên Claude Support để hiểu cách mở khung xem trước song song, chỉnh sửa trực tiếp và xem lịch sử phiên bản.",
+        practice: "Yêu cầu Claude tạo 2 Artifacts: (1) Một sơ đồ quy trình công việc dạng Mermaid, (2) Một mẫu kế hoạch 1 trang có thể tải về.",
+        teach: "Ghi 3 tình huống demo Artifacts khiến học viên 'ồ lên' ngay trong 5 phút đầu buổi học.",
+        doc: { label: "Claude Support — Artifacts", url: URLS.support },
+        video: { label: "Video: Projects & Artifacts", url: URLS.ytProjects },
+        prompt: "Hãy tạo một Artifact dạng sơ đồ quy trình (Mermaid flowchart) mô tả 6 bước xử lý đơn hàng/yêu cầu khách hàng từ lúc tiếp nhận đến khi nghiệm thu, phân biệt rõ bước tự động và bước cần người duyệt."
+      },
+      {
+        day: 9, phase: 1, title: "Làm chủ Projects — Kho tri thức & Chỉ dẫn dài hạn",
+        read: "Đọc hướng dẫn sử dụng Projects: cách tạo không gian làm việc riêng, nạp tài liệu nền (Project Knowledge) và viết Custom Instructions.",
+        practice: "Tạo 1 Project đầu tiên cho công việc chính của bạn, tải vào 2–3 tài liệu chuẩn và thiết lập Custom Instructions dài 10 dòng.",
+        teach: "So sánh sự khác nhau giữa 'Chat thường' và 'Project' bằng ẩn dụ phòng làm việc riêng.",
+        doc: { label: "Claude Support — Projects", url: URLS.support },
+        video: { label: "Video: Cách dùng Claude Projects", url: URLS.ytProjects },
+        prompt: "Hãy giúp tôi viết bộ Custom Instructions (khoảng 150 từ) cho một Claude Project phục vụ công việc [ghi nghề nghiệp của bạn], quy định rõ giọng văn, cấu trúc câu trả lời chuẩn và quy tắc không được bịa thông tin."
+      },
+      {
+        day: 10, phase: 1, title: "Cá nhân hóa giọng văn với Styles & Memory",
+        read: "Tìm hiểu cách thiết lập Styles (Phong cách viết) và quản lý Preferences/Memory trên Claude để câu chữ không bị 'mùi AI'.",
+        practice: "Cung cấp 2 bài viết/email thật do chính bạn viết, nhờ Claude trích xuất đặc trưng giọng văn và tạo 1 Style cá nhân.",
+        teach: "Ghi bí quyết giúp học viên khử văn phong máy móc của AI chỉ trong 2 phút.",
+        doc: { label: "Claude Support — Styles", url: URLS.support },
+        video: { label: "How Anthropic uses Claude", url: URLS.ytOfficial },
+        prompt: "Dưới đây là 2 đoạn văn do chính tôi viết: [dán 2 đoạn]. Hãy phân tích đặc trưng giọng văn của tôi (độ dài câu, cách mở đầu, mức độ trang trọng, từ ngữ hay dùng) và viết thành 1 bản mô tả Style ngắn gọn để tôi cài đặt cố định."
+      },
+      {
+        day: 11, phase: 1, title: "Web Search, Research Mode & Kỹ thuật Chống ảo giác",
+        read: "Đọc mục Reduce Hallucinations trong Platform Docs và cách kích hoạt tìm kiếm web/nghiên cứu sâu trên Claude.",
+        practice: "Dùng Web Search nghiên cứu 1 chủ đề mới năm 2026, yêu cầu Claude trích dẫn từng nguồn và đối chiếu lại 2 nguồn gốc.",
+        teach: "Ghi 3 câu thần chú chống ảo giác (vd: 'Nếu không chắc chắn hãy nói không biết', 'Trích dẫn nguyên văn từ nguồn').",
+        doc: { label: "Reduce Hallucinations Docs", url: URLS.promptDocs },
+        video: { label: "Video: Research Mode trong Claude", url: URLS.yt101 },
+        prompt: "Hãy tìm kiếm thông tin mới nhất về [chủ đề bạn quan tâm]. Với mỗi số liệu hoặc nhận định quan trọng, bắt buộc kèm link nguồn xác thực. Nếu có thông tin mâu thuẫn giữa các nguồn, hãy liệt kê cả hai thay vì tự chọn."
+      },
+      {
+        day: 12, phase: 1, title: "Prompt Chaining — Chia tác vụ lớn thành chuỗi bước chuẩn xác",
+        read: "Đọc hướng dẫn Chain Complex Prompts để hiểu tại sao tách 1 việc lớn thành 4 bước nhỏ cho kết quả tốt hơn gấp 3 lần 1 prompt khổng lồ.",
+        practice: "Thực hành chuỗi 3 bước để viết 1 bài thuyết trình/kế hoạch: Bước 1 (Lập dàn ý) → Bước 2 (Phản biện lỗ hổng) → Bước 3 (Viết chi tiết).",
+        teach: "Vẽ sơ đồ 3 ô nối tiếp minh họa Prompt Chaining để dùng trong bài giảng.",
+        doc: { label: "Chain Prompts Guide", url: URLS.promptDocs },
+        video: { label: "Developers Playlist — Anthropic", url: URLS.ytOfficial },
+        prompt: "Chúng ta sẽ làm việc theo chuỗi 3 bước, hãy chỉ làm Bước 1 trước và dừng lại chờ tôi duyệt.\nBước 1: Đề xuất dàn ý 5 phần cho chủ đề [tên chủ đề] dành cho đối tượng [người đọc], nêu rõ mục tiêu của từng phần."
+      },
+      {
+        day: 13, phase: 1, title: "Meta-Prompting — Dùng chính Claude nâng cấp Prompt của bạn",
+        read: "Tìm hiểu tư duy Meta-Prompting: để Claude phỏng vấn ngược lại bạn trước khi làm việc và tự tối ưu hóa câu lệnh.",
+        practice: "Đưa 1 prompt bạn hay dùng nhất và yêu cầu Claude chấm điểm trên thang 100 rồi viết lại phiên bản chuẩn XML.",
+        teach: "Ghi lại 'Prompt phỏng vấn ngược' — công cụ cứu cánh cực mạnh cho học viên mới.",
+        doc: { label: "Prompt Engineering Best Practices", url: URLS.promptDocs },
+        video: { label: "AI Fluency Course — YouTube", url: URLS.ytOfficial },
+        prompt: "Tôi muốn giao cho bạn nhiệm vụ: [mô tả sơ bộ]. Trước khi thực hiện, hãy hỏi tôi đúng 5 câu hỏi quan trọng nhất để làm rõ yêu cầu, sau đó dùng câu trả lời của tôi để viết thành 1 Prompt chuẩn cấu trúc XML."
+      },
+      {
+        day: 14, phase: 1, title: "Cài đặt & Làm chủ ứng dụng Claude Desktop",
+        read: "Truy cập trang tải Claude Desktop (Windows/macOS) và xem hướng dẫn phím tắt nhanh, chụp màn hình gửi thẳng cho Claude.",
+        practice: "Cài đặt Claude Desktop trên máy tính, thiết lập phím tắt gọi nhanh và thử chụp 1 vùng màn hình bảng số liệu để nhờ phân tích.",
+        teach: "Liệt kê 3 lợi ích vượt trội của Claude Desktop so với mở tab trình duyệt.",
+        doc: { label: "Tải Claude Desktop chính thức", url: URLS.download },
+        video: { label: "Video: Claude Desktop Workflows", url: URLS.ytProjects },
+        prompt: "Hãy gợi ý cho tôi 5 thói quen thao tác nhanh với Claude Desktop trong 1 ngày làm việc (sáng lập kế hoạch, trưa đọc tài liệu, chiều tổng hợp báo cáo) để tiết kiệm ít nhất 45 phút mỗi ngày."
+      },
+      {
+        day: 15, phase: 1, milestone: true, title: "DỰ ÁN GIAI ĐOẠN 1: Trợ lý Công việc Cá nhân hoàn chỉnh",
+        read: "Rà soát lại toàn bộ kỹ năng Giai đoạn 1: Model, 4D, XML, Projects, Artifacts, Styles và Chaining.",
+        practice: "Hoàn thiện 1 Claude Project thực chiến (có tên rõ ràng, 3 tài liệu gốc, Custom Instructions chuẩn XML và 3 mẫu đầu ra đã kiểm chứng).",
+        teach: "Viết 1 đoạn tóm tắt 5 dòng mô tả Project này giải quyết nỗi đau gì — đây sẽ là mẫu Demo #1 khi bạn đi dạy!",
+        doc: { label: "Tổng hợp Claude Support", url: URLS.support },
+        video: { label: "How Anthropic uses Claude", url: URLS.ytOfficial },
+        prompt: "Hãy kiểm tra lại bộ Custom Instructions và danh sách tài liệu trong Project này của tôi. Chỉ ra 3 điểm có thể gây hiểu nhầm cho AI và đề xuất cách tinh chỉnh ngắn gọn hơn."
+      },
+
+      // ==================== PHASE 2: DAYS 16 - 30 ====================
+      {
+        day: 16, phase: 2, title: "Xây dựng Mini-App & Dashboard tương tác bằng Artifacts (No-code)",
+        read: "Tìm hiểu cách biến Artifacts thành công cụ tính toán, thẻ học Flashcards hoặc Dashboard lọc dữ liệu tương tác trực tiếp.",
+        practice: "Yêu cầu Claude tạo 1 ứng dụng web mini 1 trang (ví dụ: Máy tính báo giá, Bảng theo dõi KPI, hoặc Quiz ôn tập) và chỉnh sửa qua 2 vòng phản hồi.",
+        teach: "Ghi quy tắc 3 bước tạo Mini-App cho người không biết code: Mô tả người dùng → Liệt kê 3 chức năng → Chỉnh giao diện.",
+        doc: { label: "Claude Support — Interactive Artifacts", url: URLS.support },
+        video: { label: "Video: Tạo ứng dụng bằng Artifacts", url: URLS.ytProjects },
+        prompt: "Hãy tạo một Artifact HTML/JS tương tác: Ứng dụng tính chi phí & biên lợi nhuận cho 1 dự án gồm tối đa 5 hạng mục, tự động tính tổng, hiển thị biểu đồ thanh trực quan và có nút xuất kết quả dạng văn bản."
+      },
+      {
+        day: 17, phase: 2, title: "Context Engineering — Nghệ thuật quản trị ngữ cảnh sạch",
+        read: "Đọc bài viết về Context Engineering trên Anthropic Engineering Blog: tối đa hóa tín hiệu, tối thiểu hóa nhiễu trong hội thoại dài.",
+        practice: "Nhận diện dấu hiệu 1 cuộc chat bị 'loãng ngữ cảnh' và thực hành kỹ thuật tóm tắt chuyển giao sang cuộc chat mới sạch sẽ.",
+        teach: "Ghi sự khác biệt cốt lõi giữa Prompt Engineering (viết 1 câu lệnh) và Context Engineering (quản lý toàn bộ trí nhớ làm việc).",
+        doc: { label: "Anthropic Engineering Blog", url: URLS.eng },
+        video: { label: "Anthropic Engineering Talks", url: URLS.ytOfficial },
+        prompt: "Cuộc hội thoại này đã khá dài. Hãy tạo một bản 'Hồ sơ bàn giao ngữ cảnh' dưới 300 từ gồm: (1) Mục tiêu chính, (2) Các quyết định đã chốt, (3) Dữ liệu quan trọng, (4) Việc cần làm tiếp — để tôi mở phiên chat mới sạch sẽ."
+      },
+      {
+        day: 18, phase: 2, title: "Connectors & Integrations — Kết nối công cụ làm việc hàng ngày",
+        read: "Tìm hiểu danh sách Connectors chính thức của Claude (Google Drive, Gmail, Calendar, Notion, Slack...) và nguyên tắc phân quyền đọc/ghi.",
+        practice: "Kết nối thử 1 công cụ an toàn (như Google Drive hoặc Calendar) và thử yêu cầu Claude tìm & tóm tắt 1 tài liệu cụ thể.",
+        teach: "Ghi lưu ý an toàn khi kết nối dữ liệu công ty vào AI để nhắc học viên doanh nghiệp.",
+        doc: { label: "Claude Support — Connectors", url: URLS.support },
+        video: { label: "Video: Connectors trong Claude", url: URLS.yt101 },
+        prompt: "Hãy hướng dẫn tôi quy trình 5 bước kiểm tra an toàn trước khi bật bất kỳ Connector nào (Google Drive, Gmail, Notion) trong Claude cho môi trường làm việc doanh nghiệp."
+      },
+      {
+        day: 19, phase: 2, title: "Nhập môn MCP (Model Context Protocol) — Cổng USB-C của AI",
+        read: "Đọc trang giới thiệu kiến trúc trên modelcontextprotocol.io: hiểu rõ 3 thành phần MCP Host, MCP Client và MCP Server.",
+        practice: "Vẽ sơ đồ trên giấy hoặc nhờ Claude vẽ Artifact mô tả cách Claude Desktop nói chuyện với thư mục máy tính và cơ sở dữ liệu qua MCP.",
+        teach: "Tập giải thích MCP trong đúng 60 giây không dùng từ chuyên môn khó hiểu.",
+        doc: { label: "Model Context Protocol Official", url: URLS.mcp },
+        video: { label: "Video: MCP Explained dễ hiểu", url: URLS.ytProjects },
+        prompt: "Hãy giải thích Model Context Protocol (MCP) cho một chủ doanh nghiệp không biết lập trình bằng ẩn dụ đời thường, nêu 3 bài toán thực tế MCP giải quyết được mà trước đây copy-paste rất mất công."
+      },
+      {
+        day: 20, phase: 2, title: "Thực hành cấu hình MCP Server đầu tiên trên Claude Desktop",
+        read: "Đọc mục Quickstart cho Claude Desktop Users trên modelcontextprotocol.io (hiểu file cấu hình JSON và cơ chế xin phép người dùng).",
+        practice: "Tìm hiểu quy trình thêm 1 MCP Server đọc thư mục thử nghiệm riêng (Filesystem) hoặc xem demo cấu hình mẫu để nắm chắc cơ chế.",
+        teach: "Ghi lại 3 lỗi cấu hình phổ biến nhất (sai đường dẫn JSON, thiếu Node.js, chưa khởi động lại app) để hỗ trợ học viên khi bị vướng.",
+        doc: { label: "MCP Quickstart Guide", url: URLS.mcp },
+        video: { label: "Video: Cài đặt MCP trên Desktop", url: URLS.ytCode },
+        prompt: "Hãy giải thích từng dòng trong đoạn cấu hình JSON của một MCP Filesystem Server trên Windows, và chỉ rõ 3 lỗi hay gặp khiến Claude Desktop không nhận được server."
+      },
+      {
+        day: 21, phase: 2, milestone: true, title: "ÔN TẬP TUẦN 3: Tự động hóa 1 luồng Đọc → Tóm tắt → Báo cáo",
+        read: "Xem lại kiến thức Ngày 16–20 (Interactive Artifacts, Context Engineering, Connectors, MCP).",
+        practice: "Thiết kế và chạy thử 1 luồng công việc hoàn chỉnh từ dữ liệu đầu vào thật tới báo cáo/dashboard đầu ra trong dưới 10 phút.",
+        teach: "Ghi lại số phút tiết kiệm được so với làm thủ công — con số thực tế luôn thuyết phục học viên nhất.",
+        doc: { label: "Anthropic Use Cases", url: URLS.eng },
+        video: { label: "How Anthropic uses Claude", url: URLS.ytOfficial },
+        prompt: "Dưới đây là quy trình thủ công tôi đang tốn 2 giờ mỗi tuần: [mô tả quy trình]. Hãy thiết kế lại quy trình này bằng sự kết hợp giữa Projects, Artifacts và Connectors/MCP để rút xuống còn 20 phút."
+      },
+      {
+        day: 22, phase: 2, title: "Khám phá Agent Skills — Đóng gói quy trình SOP thành kỹ năng AI",
+        read: "Học khóa Introduction to Agent Skills trên Claude Academy để hiểu cách dạy Claude thực hiện nhất quán các quy trình chuyên môn lặp đi lặp lại.",
+        practice: "Liệt kê 5 quy trình chuẩn (SOP) trong công việc/doanh nghiệp của bạn xứng đáng đóng gói thành Skill (vd: duyệt hợp đồng, viết bài chuẩn thương hiệu, kiểm tra báo giá).",
+        teach: "Phân biệt rõ khi nào dùng Prompt thường, khi nào dùng Project, và khi nào cần đóng gói thành Skill.",
+        doc: { label: "Academy: Introduction to Agent Skills", url: URLS.academy },
+        video: { label: "Video: Claude Skills Workflow", url: URLS.yt101 },
+        prompt: "Hãy lập bảng so sánh 3 cơ chế: Custom Instructions trong Project vs Styles vs Agent Skills (tiêu chí: Phạm vi áp dụng, Khả năng tái sử dụng, Khi nào nên dùng)."
+      },
+      {
+        day: 23, phase: 2, title: "Thực hành viết Skill đầu tiên (Cấu trúc SKILL.md chuẩn)",
+        read: "Xem tiếp phần thực hành cấu trúc file SKILL.md trong khóa Introduction to Agent Skills (Mô tả kích hoạt, Quy trình từng bước, Quy tắc cấm, Mẫu đầu ra).",
+        practice: "Soạn thảo hoàn chỉnh 1 file SKILL.md cho 1 tác vụ cụ thể của bạn và chạy thử kiểm chứng độ nhất quán qua 3 tình huống khác nhau.",
+        teach: "Giữ file SKILL.md này làm tài liệu mẫu tặng học viên trong khóa nâng cao.",
+        doc: { label: "Claude Academy — Agent Skills", url: URLS.academy },
+        video: { label: "Video: Tạo Custom Skills", url: URLS.ytCode },
+        prompt: "Hãy giúp tôi viết một file SKILL.md chuẩn cho nhiệm vụ: [tên nhiệm vụ, vd: Rà soát hợp đồng / Soạn kế hoạch bài giảng]. Bắt buộc có 4 mục: Khi nào kích hoạt, Quy trình 5 bước, Danh sách lỗi cấm vi phạm, Định dạng kết quả đầu ra."
+      },
+      {
+        day: 24, phase: 2, title: "Phân tích dữ liệu & Bảng tính chuyên sâu với Claude",
+        read: "Xem các ví dụ phân tích dữ liệu tài chính/vận hành trên kênh YouTube @anthropic-ai (How Anthropic uses Claude).",
+        practice: "Đưa 1 file CSV/Excel (đã ẩn thông tin nhạy cảm) yêu cầu Claude phát hiện xu hướng, điểm bất thường và vẽ biểu đồ trực quan bằng Artifact.",
+        teach: "Ghi nguyên tắc vàng: 'Luôn kiểm tra lại công thức và tổng cộng trên dữ liệu gốc, không tin mù quáng phép tính nhẩm'.",
+        doc: { label: "Claude Support — Analysis Tool", url: URLS.support },
+        video: { label: "How Anthropic uses Claude", url: URLS.ytOfficial },
+        prompt: "Tôi đính kèm bảng số liệu [mô tả bảng]. Hãy: (1) Kiểm tra dữ liệu thiếu hoặc bất thường, (2) Tính 3 chỉ số quan trọng nhất, (3) Đề xuất 3 hành động cải thiện dựa trên con số thực tế."
+      },
+      {
+        day: 25, phase: 2, title: "Bảo mật, Quyền riêng tư & An toàn dữ liệu doanh nghiệp",
+        read: "Đọc kỹ chính sách Privacy & Data Handling trên support.claude.com (cách tắt/bật huấn luyện dữ liệu, khác biệt giữa gói Free/Pro và Team/Enterprise/API).",
+        practice: "Tạo bộ 'Quy tắc An toàn AI 1 trang' gồm 5 loại dữ liệu tuyệt đối không đưa lên bản công cộng và cách ẩn danh dữ liệu trước khi hỏi AI.",
+        teach: "Đây là câu hỏi học viên doanh nghiệp HỎI NHIỀU NHẤT — ghi thật chắc và chính xác nguồn chính thức.",
+        doc: { label: "Claude Privacy & Support", url: URLS.support },
+        video: { label: "Anthropic AI Safety & Fluency", url: URLS.ytOfficial },
+        prompt: "Hãy giúp tôi soạn 1 bảng hướng dẫn 'Ẩn danh hóa dữ liệu trước khi dùng AI' gồm 5 ví dụ thực tế (Hợp đồng, Bảng lương, Danh sách khách hàng, Báo cáo tài chính, Mật khẩu/API key) với cột: Dữ liệu gốc nhạy cảm → Cách thay thế an toàn."
+      },
+      {
+        day: 26, phase: 2, title: "Introduction to Evals — Đo lường chất lượng Prompt khoa học",
+        read: "Học khóa Introduction to Evals (4 bài ngắn) trên Claude Academy để biết cách đánh giá Prompt bằng bộ dữ liệu kiểm thử thay vì cảm tính.",
+        practice: "Thiết kế 5 tình huống test (gồm cả ca dễ, ca thiếu dữ liệu và ca bẫy) để chấm điểm 2 phiên bản Prompt của cùng 1 công việc.",
+        teach: "Giải thích cho học viên: 'Chuyên nghiệp hơn người thường ở chỗ biết kiểm thử Prompt trước khi đưa vào vận hành thật'.",
+        doc: { label: "Academy: Introduction to Evals", url: URLS.academy },
+        video: { label: "Anthropic Developers — Evals", url: URLS.ytOfficial },
+        prompt: "Tôi có 1 Prompt dùng để [mục đích]. Hãy giúp tôi tạo bộ 5 tình huống kiểm thử (Test Cases) gồm: 2 ca chuẩn, 2 ca biên/thiếu thông tin, 1 ca bẫy — kèm thang chấm điểm 100 theo 4 tiêu chí rõ ràng."
+      },
+      {
+        day: 27, phase: 2, title: "Xây dựng Thư viện Prompt Cá nhân (5 nhóm cốt lõi)",
+        read: "Tham khảo cách phân loại trong Prompt Library chính thức của Anthropic trên Platform Docs.",
+        practice: "Chuẩn hóa 15 Prompt chất lượng cao nhất của bạn vào 5 nhóm: (1) Viết & Giao tiếp, (2) Phân tích & Tổng hợp, (3) Lập kế hoạch, (4) Sáng tạo/Artifact, (5) Học tập & Giảng dạy.",
+        teach: "Thư viện này sau này sẽ trở thành quà tặng cực giá trị cho học viên đăng ký lớp của bạn.",
+        doc: { label: "Claude Platform Docs", url: URLS.platform },
+        video: { label: "Prompt Library Tips", url: URLS.ytOfficial },
+        prompt: "Hãy tạo cấu trúc bảng chuẩn hóa cho Thư viện Prompt cá nhân gồm các cột: Mã Prompt | Nhóm công việc | Tình huống sử dụng | Biến cần điền [ ] | Mẫu đầu ra mong đợi."
+      },
+      {
+        day: 28, phase: 2, title: "So sánh khách quan Claude vs ChatGPT vs Gemini",
+        read: "Tổng hợp điểm mạnh đặc thù của Claude (viết tự nhiên, lập trình/Artifacts, theo sát chỉ dẫn XML, ngữ cảnh sạch, Claude Code, MCP) dựa trên tài liệu AI Capabilities.",
+        practice: "Lập ma trận chọn công cụ theo tác vụ (viết lách sâu, lập trình, tìm kiếm thời gian thực, tạo ảnh/video, hệ sinh thái Google/Microsoft).",
+        teach: "Giảng viên uy tín KHÔNG thần thánh hóa 1 công cụ — hãy dạy học viên biết chọn đúng công cụ cho đúng việc!",
+        doc: { label: "AI Capabilities & Limitations", url: URLS.academy },
+        video: { label: "AI Fluency Discussions", url: URLS.ytOfficial },
+        prompt: "Hãy lập bảng so sánh khách quan và công bằng giữa Claude, ChatGPT và Gemini theo 6 tiêu chí thực tế (Viết tiếng Việt tự nhiên, Tư duy cấu trúc/Code, Đọc tài liệu dài, Tạo hình ảnh/Video, Hệ sinh thái tích hợp, Phù hợp với ai)."
+      },
+      {
+        day: 29, phase: 2, title: "Thiết kế Workflow hoàn chỉnh theo tư duy Anthropic",
+        read: "Đọc phần đầu bài Building Effective Agents trên Anthropic Engineering: phân biệt rõ Workflow (luồng định sẵn) và Agent (tự chủ).",
+        practice: "Vẽ sơ đồ 1 Workflow gồm 4 chặng: Thu thập đầu vào → Xử lý bằng Claude → Bước tự kiểm tra chất lượng → Người duyệt cuối.",
+        teach: "Nhấn mạnh nguyên tắc vàng của Anthropic: 'Luôn bắt đầu bằng giải pháp đơn giản nhất đạt hiệu quả trước khi phức tạp hóa'.",
+        doc: { label: "Building Effective Agents", url: URLS.eng },
+        video: { label: "Anthropic Engineering Playlist", url: URLS.ytOfficial },
+        prompt: "Dựa trên bài viết Building Effective Agents của Anthropic, hãy giúp tôi chuyển quy trình [tên quy trình] thành 1 Workflow đơn giản nhất gồm tối đa 4 bước, chỉ rõ bước nào nên tự động và bước nào bắt buộc con người kiểm duyệt."
+      },
+      {
+        day: 30, phase: 2, milestone: true, title: "DỰ ÁN GIAI ĐOẠN 2: Đóng gói Case Study Tiết kiệm 5 giờ/tuần",
+        read: "Rà soát toàn bộ thành quả 30 ngày đầu tiên (đã đạt 15 giờ thực học!).",
+        practice: "Đóng gói hoàn chỉnh 1 bộ giải pháp thực tế gồm: 1 Project + 1 Skill + 1 Artifact/Workflow + kết quả đo thời gian trước và sau.",
+        teach: "Viết 1 trang mô tả Case Study theo cấu trúc: Bài toán → Cách làm cũ → Giải pháp Claude → Kết quả đo được.",
+        doc: { label: "Claude Academy Hub", url: URLS.academy },
+        video: { label: "How Anthropic uses Claude", url: URLS.ytOfficial },
+        prompt: "Hãy giúp tôi biên tập câu chuyện Case Study ứng dụng Claude từ dữ liệu thực tế sau: [mô tả dự án ngày 30]. Viết gọn trong 1 trang theo cấu trúc: Nỗi đau → Giải pháp 3 bước → Kết quả định lượng → Bài học rút ra cho người mới."
+      },
+
+      // ==================== PHASE 3: DAYS 31 - 45 ====================
+      {
+        day: 31, phase: 3, title: "Nhập môn Claude Code — Trợ lý Agentic trên Terminal/IDE",
+        read: "Học phần mở đầu khóa Claude Code 101 trên Claude Academy và đọc trang chủ code.claude.com để hiểu cách Claude Code đọc, sửa file và chạy lệnh trực tiếp.",
+        practice: "Tìm hiểu quy trình cài đặt (yêu cầu Node.js / tài khoản) và khởi chạy thử trong một thư mục thực hành trống an toàn.",
+        teach: "Ghi cách phân biệt Claude Web (trò chuyện/tài liệu) với Claude Code (trực tiếp làm việc trên thư mục dự án thật).",
+        doc: { label: "Claude Code Docs & Academy", url: URLS.claudeCode },
+        video: { label: "Video: Claude Code Full Tutorial", url: URLS.ytCode },
+        prompt: "Hãy giải thích Claude Code là gì cho người chưa từng dùng Terminal (dòng lệnh), so sánh nó với Claude trên web và nêu 3 công việc phi lập trình (như xử lý hàng loạt file, tạo web cá nhân, tổ chức thư mục) mà Claude Code làm cực tốt."
+      },
+      {
+        day: 32, phase: 3, title: "Thiết lập bộ nhớ dự án dài hạn với file CLAUDE.md",
+        read: "Đọc hướng dẫn sử dụng CLAUDE.md trong tài liệu Claude Code: cách lưu quy ước, cấu trúc thư mục, tiêu chuẩn chất lượng để AI nhớ mãi qua mọi phiên.",
+        practice: "Tự viết một file CLAUDE.md mẫu cho 1 dự án web hoặc kho tài liệu cá nhân (dưới 50 dòng, ngắn gọn, súc tích, giàu tín hiệu).",
+        teach: "Ghi mẹo quan trọng: CLAUDE.md càng gọn và cụ thể càng hiệu quả — tránh nhồi nhét dài dòng.",
+        doc: { label: "Claude Code — CLAUDE.md Guide", url: URLS.claudeCode },
+        video: { label: "Video: CLAUDE.md Best Practices", url: URLS.ytCode },
+        prompt: "Hãy viết mẫu một file CLAUDE.md chuẩn, gọn dưới 40 dòng cho một dự án xây dựng trang web tài liệu học tập, bao gồm: Mục tiêu dự án, Quy chuẩn giao diện, Quy tắc an toàn (không tự xóa file) và Cách kiểm thử sau khi sửa."
+      },
+      {
+        day: 33, phase: 3, title: "Quy trình cốt lõi: Plan Mode, Chỉnh sửa đa file & Slash Commands",
+        read: "Đọc mục Common Workflows trên code.claude.com: tư duy 'Lập kế hoạch trước, thực thi sau' (Plan Mode) và các lệnh gạch chéo tích hợp.",
+        practice: "Thực hành yêu cầu Claude phân tích 1 thư mục dự án mẫu, lập kế hoạch thay đổi từng bước rồi mới duyệt cho chỉnh sửa.",
+        teach: "Nhấn mạnh thói quen vàng khi làm việc với Agent: 'Khám phá → Lập kế hoạch → Duyệt → Thực thi → Kiểm chứng'.",
+        doc: { label: "Claude Code Common Workflows", url: URLS.claudeCode },
+        video: { label: "Code w/ Claude Conference", url: URLS.ytOfficial },
+        prompt: "Hãy lập bảng tóm tắt 8 Slash Commands hữu ích nhất trong Claude Code (như /init, /compact, /clear, /help, /review...) kèm mục đích và tình huống sử dụng thực tế."
+      },
+      {
+        day: 34, phase: 3, title: "Claude Code in Action — Quản trị phiên dài & An toàn thực thi",
+        read: "Học khóa Claude Code in Action trên Claude Academy: cách giữ ngữ cảnh sắc nét (/compact, /clear), kiểm soát quyền phê duyệt và hoàn tác với Git.",
+        practice: "Thực hành chia 1 yêu cầu nâng cấp lớn thành 3 lượt nhỏ có checkpoint lưu phiên bản rõ ràng sau mỗi lượt.",
+        teach: "Ghi 3 nguyên tắc an toàn tuyệt đối khi dùng công cụ agent trên máy cá nhân (luôn sao lưu/Git, đọc kỹ lệnh trước khi duyệt, không chạy ở thư mục hệ thống).",
+        doc: { label: "Academy: Claude Code in Action", url: URLS.academy },
+        video: { label: "Claude Code Demos — @anthropic-ai", url: URLS.ytOfficial },
+        prompt: "Hãy tạo một danh sách kiểm tra an toàn (Safety Checklist) gồm 7 quy tắc bắt buộc cho người mới khi bắt đầu dùng Claude Code trên máy tính cá nhân."
+      },
+      {
+        day: 35, phase: 3, title: "Hooks & Custom Slash Commands — Tự động hóa thao tác lặp",
+        read: "Đọc phần Hooks và Custom Commands trong tài liệu Claude Code (cách tạo lệnh tắt riêng cho quy trình kiểm tra hoặc xuất báo cáo).",
+        practice: "Thiết kế 1 lệnh tùy chỉnh (ví dụ: lệnh tự động rà soát chính tả, định dạng và liên kết cho toàn bộ tài liệu trong thư mục).",
+        teach: "Dùng ví dụ 'Chốt kiểm tra tự động ở cổng ra vào' để giải thích Hooks cho học viên.",
+        doc: { label: "Claude Code Docs — Hooks", url: URLS.claudeCode },
+        video: { label: "Video: Claude Code Skills & Hooks", url: URLS.ytCode },
+        prompt: "Hãy giải thích khái niệm Hooks và Custom Slash Commands trong Claude Code bằng ví dụ thực tế dễ hiểu, sau đó viết mẫu 1 Custom Command giúp kiểm tra chất lượng bài viết Markdown."
+      },
+      {
+        day: 36, phase: 3, title: "Subagents & Parallel Workflows — Điều phối đội ngũ tác tử",
+        read: "Học khóa Introduction to Subagents (4 bài, ~30 phút) trên Claude Academy để hiểu khi nào cần tách nhiệm vụ cho nhiều tác tử chuyên biệt.",
+        practice: "Thiết kế kịch bản 1 Agent Chỉ huy giao việc cho 3 Subagent: (1) Nghiên cứu tài liệu, (2) Soạn bài giảng, (3) Phản biện lỗ hổng.",
+        teach: "Ghi 3 lý do thực sự nên dùng Multi-Agent theo Anthropic: Giảm nhiễu ngữ cảnh, Chạy song song, Chuyên môn hóa vai trò.",
+        doc: { label: "Academy: Introduction to Subagents", url: URLS.academy },
+        video: { label: "Anthropic Multi-Agent Talks", url: URLS.ytOfficial },
+        prompt: "Hãy thiết kế sơ đồ phối hợp giữa 1 Lead Agent và 3 Subagents (Nghiên cứu, Biên soạn, Kiểm định) để xây dựng trọn bộ 1 khóa đào tạo ngắn hạn, nêu rõ đầu vào và đầu ra của từng Subagent."
+      },
+      {
+        day: 37, phase: 3, milestone: true, title: "ÔN TẬP TUẦN 5: Tự tay xây 1 sản phẩm hoàn chỉnh bằng Claude Code",
+        read: "Xem lại ghi chú Ngày 31–36 về Claude Code, CLAUDE.md, Plan Mode và Subagents.",
+        practice: "Dùng Claude (Web Artifacts hoặc Claude Code) tạo 1 công cụ hữu ích thật sự (ví dụ: Trang hồ sơ cá nhân hoặc Công cụ tạo giáo trình nhanh).",
+        teach: "Ghi lại toàn bộ nhật ký các prompt bạn đã dùng để tạo ra sản phẩm đó — đây là tư liệu dạy thực chiến cực đắt giá.",
+        doc: { label: "Claude Code Overview", url: URLS.claudeCode },
+        video: { label: "Video: Build App with Claude Code", url: URLS.ytCode },
+        prompt: "Tôi muốn xây dựng một trang web cá nhân giới thiệu dịch vụ đào tạo AI (gồm: Giới thiệu, Lộ trình khóa học, Cảm nhận học viên, Form đăng ký). Hãy lập kế hoạch 4 bước theo chuẩn Plan Mode trước khi viết bất kỳ dòng code nào."
+      },
+      {
+        day: 38, phase: 3, title: "Nhập môn Claude Platform & API (Token, Chi phí & Kiến trúc)",
+        read: "Học phần đầu khóa Claude Platform 101 trên Claude Academy: phân biệt gói đăng ký Claude.ai (trả theo tháng) và API (trả theo lượng Token sử dụng).",
+        practice: "Tham quan giao diện platform.claude.com, hiểu cách tính 1.000 token tiếng Việt và ước tính chi phí 1 tác vụ thực tế.",
+        teach: "Giải thích cho học viên chủ doanh nghiệp khi nào nên mua gói Pro/Team và khi nào nên tích hợp API.",
+        doc: { label: "Academy: Claude Platform 101", url: URLS.academy },
+        video: { label: "Developers Playlist — Anthropic", url: URLS.ytOfficial },
+        prompt: "Hãy giải thích sự khác nhau giữa Claude Pro/Team và Claude API cho chủ doanh nghiệp nhỏ, kèm 1 ví dụ ước tính chi phí dễ hiểu khi xử lý 100 tài liệu/tháng bằng API."
+      },
+      {
+        day: 39, phase: 3, title: "Thực hành Prompt Workbench trên Claude Console",
+        read: "Đọc tài liệu về Workbench và Prompt Generator trên platform.claude.com: công cụ tạo prompt tự động, quản lý phiên bản và xuất mã mẫu.",
+        practice: "Thử nhập 1 yêu cầu đơn giản vào tư duy Workbench: tách System Prompt (chỉ dẫn hệ thống) riêng với User Message (dữ liệu từng lần chạy).",
+        teach: "Nhấn mạnh tầm quan trọng của việc tách System Prompt vs User Prompt khi xây dựng hệ thống chuyên nghiệp.",
+        doc: { label: "Claude Platform Console Docs", url: URLS.platform },
+        video: { label: "Anthropic Console Walkthrough", url: URLS.ytOfficial },
+        prompt: "Hãy tách yêu cầu 'Chấm điểm bài tập của học viên theo 5 tiêu chí và viết nhận xét khích lệ' thành 2 phần riêng biệt: (1) System Prompt cố định, (2) User Prompt chứa biến {{bai_lam_hoc_vien}}."
+      },
+      {
+        day: 40, phase: 3, title: "Tool Use (Function Calling) & Prompt Caching (Tiết kiệm 90%)",
+        read: "Xem tổng quan 2 tính năng mạnh nhất của khóa Building with the Claude API: Tool Use (cho AI gọi công cụ bên ngoài) và Prompt Caching (tái sử dụng ngữ cảnh dài).",
+        practice: "Mô phỏng luồng Tool Use trên giấy: Người dùng hỏi tồn kho → Claude yêu cầu gọi hàm tra kho → Hệ thống trả số liệu → Claude trả lời khách.",
+        teach: "Ghi 2 câu giải thích dễ hiểu về Prompt Caching: 'Đọc sách 1 lần rồi giữ trang đã mở sẵn trên bàn thay vì đọc lại từ trang 1 mỗi lần hỏi'.",
+        doc: { label: "Academy: Building with Claude API", url: URLS.academy },
+        video: { label: "Anthropic API Deep Dives", url: URLS.ytOfficial },
+        prompt: "Hãy minh họa cơ chế Tool Use (Function Calling) và Prompt Caching bằng 1 kịch bản chăm sóc khách hàng thực tế, giải thích vì sao Prompt Caching giúp giảm mạnh chi phí và độ trễ."
+      },
+      {
+        day: 41, phase: 3, title: "Hiểu sâu kiến trúc Build an MCP Server",
+        read: "Xem cấu trúc khóa Build an MCP Server trên Claude Academy: hiểu 3 thành phần cốt lõi mà 1 MCP Server cung cấp (Tools, Resources, Prompts).",
+        practice: "Lên bản thiết kế ý tưởng cho 1 MCP Server nội bộ cho ngành nghề của bạn (nêu rõ cần những Tool nào và quyền giới hạn ra sao).",
+        teach: "Nắm chắc 3 khái niệm Tools / Resources / Prompts của MCP giúp bạn tự tin trả lời cả học viên IT chuyên sâu.",
+        doc: { label: "Academy: Build an MCP Server", url: URLS.academy },
+        video: { label: "MCP Architecture — YouTube", url: URLS.ytProjects },
+        prompt: "Hãy giải thích 3 trụ cột của một MCP Server (Tools, Resources, Prompts) bằng ví dụ về một trợ lý quản lý khóa học đào tạo, nêu rõ chức năng cụ thể của từng trụ cột."
+      },
+      {
+        day: 42, phase: 3, title: "5 Mô hình Kiến trúc Effective Agents của Anthropic",
+        read: "Đọc trọn vẹn 5 mẫu thiết kế kinh điển trong bài Building Effective Agents: Prompt Chaining, Routing, Parallelization, Orchestrator-Workers và Evaluator-Optimizer.",
+        practice: "Ánh xạ mỗi mô hình vào 1 bài toán thực tế ngoài đời để nhớ lâu không bao giờ quên.",
+        teach: "Bộ 5 mô hình này là phần kiến thức 'đẳng cấp chuyên gia' giúp giáo trình nâng cao của bạn khác biệt hẳn thị trường.",
+        doc: { label: "Building Effective Agents Blog", url: URLS.eng },
+        video: { label: "Code w/ Claude Talks", url: URLS.ytOfficial },
+        prompt: "Hãy lập bảng tóm tắt 5 mẫu thiết kế Agent của Anthropic (Prompt Chaining, Routing, Parallelization, Orchestrator-Workers, Evaluator-Optimizer) gồm: Cơ chế hoạt động | Ví dụ đời thường | Khi nào nên dùng | Rủi ro cần tránh."
+      },
+      {
+        day: 43, phase: 3, title: "Building Effective Human-Agent Teams (Con người làm chủ AI)",
+        read: "Học trọn khóa Building Effective Human-Agent Teams (~45 phút, chia 2 ngày hoặc đọc trọng tâm trong 30 phút) trên Claude Academy.",
+        practice: "Xây dựng ma trận phân quyền Người – AI cho quy trình làm việc của bạn (AI tự làm / AI đề xuất – Người duyệt / Tuyệt đối Người tự quyết).",
+        teach: "Thông điệp cốt lõi để truyền cảm hứng cho học viên: 'AI không thay thế con người — Con người biết dẫn dắt đội ngũ AI sẽ tạo ra giá trị vượt trội'.",
+        doc: { label: "Academy: Human-Agent Teams", url: URLS.academy },
+        video: { label: "AI Fluency Course — YouTube", url: URLS.ytOfficial },
+        prompt: "Hãy giúp tôi lập Ma trận Phân quyền 3 cấp độ giữa Con người và Claude Agent cho một nhóm làm việc 5 người: (1) AI tự động thực thi, (2) AI chuẩn bị – Con người phê duyệt, (3) Danh sách cấm AI tự quyết."
+      },
+      {
+        day: 44, phase: 3, title: "Giải phẫu kho Claude Cookbooks chính thức trên GitHub",
+        read: "Duyệt kho github.com/anthropics/claude-cookbooks, khám phá các danh mục: Skills, Classification, Summarization, RAG, Tool Use, Vision và Agents.",
+        practice: "Chọn 2 bài hướng dẫn (recipe) gần gũi nhất với lĩnh vực bạn muốn đi dạy, đọc kỹ cách Anthropic cấu trúc prompt và xử lý kết quả.",
+        teach: "Lưu link 2 recipe này làm tài liệu tham khảo nâng cao cho học viên muốn tự đào sâu thêm.",
+        doc: { label: "GitHub: Claude Cookbooks", url: URLS.cookbooks },
+        video: { label: "Anthropic Developers Channel", url: URLS.ytOfficial },
+        prompt: "Hãy gợi ý 5 chủ đề ứng dụng thực tế hay nhất từ kho tài liệu Claude Cookbooks phù hợp để minh họa trong khóa đào tạo ứng dụng AI cho doanh nghiệp vừa và nhỏ."
+      },
+      {
+        day: 45, phase: 3, milestone: true, title: "DỰ ÁN GIAI ĐOẠN 3 (CAPSTONE): Đóng gói Giải pháp Chuyên gia",
+        read: "Nhìn lại chặng đường 45 ngày (22.5 giờ học đều đặn) — bạn đã vượt qua 95% người dùng phổ thông!",
+        practice: "Hoàn thiện 1 sản phẩm Capstone tổng hợp (Project + Skill + Artifact/Claude Code + Workflow kiểm duyệt) sẵn sàng trình diễn trực tiếp trong 10 phút.",
+        teach: "Ghi kịch bản thuyết trình 10 phút cho Capstone: Bối cảnh → Demo sống → Giải thích kiến trúc bên dưới → Cách học viên tự làm theo.",
+        doc: { label: "Anthropic Engineering Hub", url: URLS.eng },
+        video: { label: "Code w/ Claude Showcase", url: URLS.ytOfficial },
+        prompt: "Đây là sản phẩm Capstone tôi vừa hoàn thiện: [mô tả sản phẩm]. Hãy giúp tôi viết kịch bản thuyết trình demo dài đúng 10 phút, chia rõ mốc từng phút để trình diễn ấn tượng trước lớp học."
+      },
+
+      // ==================== PHASE 4: DAYS 46 - 60 ====================
+      {
+        day: 46, phase: 4, title: "Tư duy Train-the-Trainer & Tâm lý người học AI từ con số 0",
+        read: "Tham khảo phiên bản AI Fluency for Educators trên Claude Academy để hiểu cách sư phạm hóa kiến thức AI an toàn, không gây choáng ngợp.",
+        practice: "Nhớ lại chính mình ở Ngày 1: liệt kê 10 nỗi sợ hoặc rào cản lớn nhất của người mới (sợ tiếng Anh, sợ công nghệ, sợ bịa số liệu, không biết hỏi gì).",
+        teach: "Ghi 3 nguyên tắc vàng khi dạy người mới: Không khoe thuật ngữ, Thắng nhanh trong 15 phút đầu, Thực hành trên việc thật của chính họ.",
+        doc: { label: "Academy: AI Fluency for Educators", url: URLS.academy },
+        video: { label: "AI Fluency Education — YouTube", url: URLS.ytOfficial },
+        prompt: "Tôi chuẩn bị dạy Claude cho nhóm học viên [mô tả đối tượng, vd: nhân sự văn phòng / chủ doanh nghiệp] chưa biết gì về AI. Hãy liệt kê 8 rào cản tâm lý phổ biến nhất và cách tháo gỡ ngay trong 10 phút khai giảng."
+      },
+      {
+        day: 47, phase: 4, title: "Thiết kế Khung Giáo trình 3 Cấp độ (Workshop / Cơ bản / Chuyên sâu)",
+        read: "Rà soát lại mục tiêu đầu ra (Learning Outcomes) rõ ràng cho từng nhóm học viên khác nhau.",
+        practice: "Chọn 1 sản phẩm đào tạo đầu tiên bạn muốn dạy nhất (khuyên bắt đầu bằng Workshop 2 giờ hoặc Khóa Cơ bản 4 buổi) và viết đề cương chi tiết.",
+        teach: "Mỗi buổi học phải chốt rõ: 'Học xong buổi này, học viên cầm về được thành phẩm cụ thể gì?'.",
+        doc: { label: "Xem Tab Bộ công cụ Giảng dạy", url: "#view-trainer" },
+        video: { label: "AI Fluency Course Structure", url: URLS.ytOfficial },
+        prompt: "Hãy thiết kế đề cương chi tiết cho 1 khóa học 'Làm chủ Claude trong 4 buổi (2 giờ/buổi)' dành cho [đối tượng mục tiêu]. Mỗi buổi ghi rõ: Mục tiêu đầu ra, Tỷ lệ 20% lý thuyết / 80% thực hành, và Thành phẩm học viên mang về."
+      },
+      {
+        day: 48, phase: 4, title: "Phương pháp Feynman & Bộ 5 Ẩn dụ Đời thường",
+        read: "Xem lại bảng 5 Ẩn dụ đời thường trong tab Bộ công cụ Giảng dạy và điều chỉnh cho hợp ngôn ngữ của đối tượng học viên mục tiêu.",
+        practice: "Viết lại giải thích ngắn (dưới 3 câu/khái niệm) cho: Token, Context Window, Role Prompting, XML, Projects, Artifacts, MCP, Agent.",
+        teach: "Đọc to từng đoạn giải thích — nếu còn câu nào nghe giống 'sách giáo khoa IT', viết lại cho bình dân hơn!",
+        doc: { label: "AI Capabilities & Limitations", url: URLS.academy },
+        video: { label: "Anthropic Explainer Videos", url: URLS.ytOfficial },
+        prompt: "Hãy kiểm tra 5 đoạn giải thích khái niệm AI tôi tự viết dưới đây: [dán 5 đoạn]. Hãy chấm điểm độ dễ hiểu cho học sinh cấp 3 / người đi làm không chuyên công nghệ và sửa lại những chỗ còn quá hàn lâm."
+      },
+      {
+        day: 49, phase: 4, title: "Thiết kế Bộ Slide & Cheat Sheet 1 trang A4 bằng Claude Artifacts",
+        read: "Nguyên tắc thiết kế Slide đào tạo AI: tối đa 30 chữ/slide, ưu tiên sơ đồ trực quan và ảnh Before/After của Prompt.",
+        practice: "Dùng Claude Artifacts tạo ngay 1 bản Cheat Sheet 1 trang A4 ('Bí kíp Prompt Claude trong 5 phút') đẹp mắt có thể in PDF tặng học viên.",
+        teach: "Tài liệu phát tay 1 trang luôn được học viên giữ lại trên bàn làm việc lâu nhất!",
+        doc: { label: "Claude Support — Artifacts", url: URLS.support },
+        video: { label: "Video: Tạo Slide & Tài liệu đẹp", url: URLS.ytProjects },
+        prompt: "Hãy tạo một Artifact HTML chuẩn in khổ A4 (gọn 1 trang duy nhất): 'Bí kíp làm chủ Claude cho người mới' gồm Công thức Prompt 4 phần, 4 thẻ XML hay dùng nhất, 3 mẹo chống ảo giác và Checklist bảo mật."
+      },
+      {
+        day: 50, phase: 4, title: "Thiết kế 10 Bài tập Thực hành (Hands-on Labs) theo ngành nghề",
+        read: "Xem lại Thư viện Prompt cá nhân bạn đã tổng hợp ở Ngày 27.",
+        practice: "Soạn 10 đề bài thực hành ngắn (mỗi bài làm trong 10 phút ngay tại lớp) kèm dữ liệu mẫu và đáp án tham khảo cho: Văn phòng, Bán hàng, Marketing, Quản lý, Giáo dục.",
+        teach: "Sắp xếp bài Lab theo độ khó tăng dần để học viên nào cũng làm được ngay bài số 1.",
+        doc: { label: "Prompt Engineering Examples", url: URLS.promptDocs },
+        video: { label: "How Anthropic uses Claude", url: URLS.ytOfficial },
+        prompt: "Hãy thiết kế 10 bài tập thực hành nhanh (10 phút/bài) cho lớp học Claude dành cho người đi làm. Mỗi bài gồm: Tình huống thực tế, Dữ liệu đầu vào giả lập ngắn, Yêu cầu thực hành và Tiêu chí hoàn thành."
+      },
+      {
+        day: 51, phase: 4, title: "Kịch bản Live Demo Bất bại & Phương án Dự phòng khi Đứng lớp",
+        read: "Kinh nghiệm thực chiến khi dạy AI trực tiếp: mạng chậm, AI trả lời hơi khác lúc tập ở nhà, hoặc hết hạn mức miễn phí giữa giờ.",
+        practice: "Lập bộ 'Kịch bản Demo 3 lớp bảo vệ': (1) Prompt dán sẵn trong file ghi chú, (2) Tab kết quả đã chạy thành công từ trước, (3) Video quay màn hình dự phòng 2 phút.",
+        teach: "Ghi mẹo tâm lý cực hay: Nếu AI lỡ trả lời sai ngay trên lớp, biến nó thành bài học trực quan về 'cách kiểm chứng và sửa lỗi Prompt'!",
+        doc: { label: "Claude Support — Usage Limits", url: URLS.support },
+        video: { label: "Code w/ Claude Live Demos", url: URLS.ytOfficial },
+        prompt: "Hãy lập một Checklist 10 mục chuẩn bị kỹ thuật trước khi đứng lớp dạy Live Demo Claude (trực tiếp hoặc qua Zoom), bao gồm cách xử lý khi mất mạng, lỗi tài khoản hoặc AI trả lời lệch ý."
+      },
+      {
+        day: 52, phase: 4, milestone: true, title: "ÔN TẬP TUẦN 8: Tập giảng thử 15 phút & Phản biện sư phạm",
+        read: "Chọn 1 bài cốt lõi nhất (ví dụ: 'Công thức Prompt chuẩn XML + Artifacts') để tập giảng thử.",
+        practice: "Bật điện thoại quay video hoặc ghi âm chính bạn giảng bài đó trong 15 phút như đang đứng trước lớp thật.",
+        teach: "Xem lại video của mình: kiểm tra tốc độ nói, ánh mắt, thời gian chờ học viên thực hành và nhờ Claude góp ý kịch bản.",
+        doc: { label: "AI Fluency for Educators", url: URLS.academy },
+        video: { label: "Anthropic Education Talks", url: URLS.ytOfficial },
+        prompt: "Đây là dàn ý và lời thoại tôi vừa tập giảng thử 15 phút: [dán nội dung]. Hãy đóng vai một chuyên gia huấn luyện giảng viên, chỉ ra 3 điểm mạnh cần giữ và 3 điểm cần chỉnh để lớp học cuốn hút và dễ theo kịp hơn."
+      },
+      {
+        day: 53, phase: 4, title: "Xây dựng Bộ 30 Câu hỏi Thường gặp (FAQ) & Xử lý Tình huống khó",
+        read: "Rà soát lại các câu hỏi học viên hay hỏi: 'Dùng bản miễn phí có đủ không?', 'AI có làm mất việc không?', 'Sao kết quả của em khác của thầy?', 'Có bị lộ dữ liệu công ty không?'.",
+        practice: "Soạn bộ câu trả lời ngắn gọn, trung thực, có dẫn chứng thực tế cho 15 câu hỏi phổ biến nhất (và mở rộng dần lên 30 câu).",
+        teach: "Quy tắc vàng của giảng viên: Câu nào chưa chắc chắn, nói thẳng 'Tôi sẽ kiểm tra lại nguồn chính thức và gửi lớp sau buổi học' — tuyệt đối không đoán mò!",
+        doc: { label: "Claude Help Center FAQ", url: URLS.support },
+        video: { label: "AI Fluency Q&A", url: URLS.ytOfficial },
+        prompt: "Hãy tổng hợp 20 câu hỏi hóc búa hoặc phổ biến nhất mà học viên Việt Nam thường hỏi trong lớp học về Claude AI (về chi phí, bảo mật, bản quyền, tiếng Việt, so sánh với ChatGPT) và viết câu trả lời mẫu ngắn gọn, trung thực."
+      },
+      {
+        day: 54, phase: 4, title: "Thiết kế Hệ thống Đánh giá & Bài tập Cuối khóa cho Học viên",
+        read: "Ứng dụng tư duy Evals (Ngày 26) vào chấm điểm bài tập cuối khóa của học viên một cách công bằng và khách quan.",
+        practice: "Tạo 1 Thang chấm điểm (Rubric 100 điểm) cho sản phẩm cuối khóa của học viên gồm: Đúng bài toán (30đ), Cấu trúc Prompt (25đ), Tính ứng dụng thực tế (25đ), Kiểm chứng an toàn (20đ).",
+        teach: "Gửi Rubric cho học viên ngay từ buổi đầu để họ biết rõ đích đến cần đạt.",
+        doc: { label: "Academy: Introduction to Evals", url: URLS.academy },
+        video: { label: "Anthropic Evals Overview", url: URLS.ytOfficial },
+        prompt: "Hãy tạo một Phiếu chấm điểm (Rubric thang 100) dành cho học viên nộp dự án cuối khóa 'Ứng dụng Claude vào công việc thực tế', có mô tả rõ ràng mức Xuất sắc / Đạt / Cần cải thiện cho từng tiêu chí."
+      },
+      {
+        day: 55, phase: 4, title: "Chiến lược Hỗ trợ Sau khóa học & Cập nhật Kiến thức AI",
+        read: "AI thay đổi rất nhanh: thiết lập thói quen 15 phút mỗi Chủ nhật đọc tin cập nhật trên anthropic.com và platform.claude.com để giáo trình luôn mới.",
+        practice: "Lên kế hoạch chăm sóc học viên 30 ngày sau khóa học (nhóm hỗ trợ Zalo/Facebook, 1 buổi hỏi đáp Q&A online, kho Prompt cập nhật).",
+        teach: "Học viên thành công và áp dụng được sau khóa học chính là kênh giới thiệu uy tín nhất của bạn.",
+        doc: { label: "Anthropic Engineering & News", url: URLS.eng },
+        video: { label: "Theo dõi @anthropic-ai", url: URLS.ytOfficial },
+        prompt: "Hãy thiết kế kế hoạch 4 tuần đồng hành sau khóa học (mỗi tuần 1 thử thách thực hành nhỏ 15 phút + 1 bài chia sẻ mẹo hay) để giúp học viên duy trì thói quen dùng Claude thật sự."
+      },
+      {
+        day: 56, phase: 4, title: "Xây dựng Thương hiệu Cá nhân Giảng viên AI từ Hành trình 60 Ngày",
+        read: "Ghi nhớ nguyên tắc 'Learn in Public': chia sẻ những điều bạn đã tự kiểm chứng và làm được thật — chân thành, dễ hiểu, không thổi phồng.",
+        practice: "Lên dàn ý cho chuỗi 10 bài viết hoặc video ngắn 60 giây ghi lại các bí kíp thực tế bạn rút ra trong 60 ngày học Claude.",
+        teach: "Mỗi bài chia sẻ chỉ cần giải quyết thật tốt ĐÚNG 1 vấn đề nhỏ của người đọc.",
+        doc: { label: "Xuất ghi chú của bạn (.md)", url: "#view-trainer" },
+        video: { label: "How Anthropic uses Claude", url: URLS.ytOfficial },
+        prompt: "Hãy lên kế hoạch 10 bài đăng ngắn (Facebook/LinkedIn/Zalo) hoặc kịch bản video 60 giây chia sẻ kinh nghiệm thực chiến học và dùng Claude cho người mới, giọng văn chân thành, thực tế, không giật tít quá đà."
+      },
+      {
+        day: 57, phase: 4, title: "Tạo Trang Giới thiệu Khóa học & Form Khảo sát Nhu cầu Học viên",
+        read: "Khảo sát đầu vào giúp bạn hiểu đúng trình độ và công việc của học viên trước ngày khai giảng để chuẩn bị ví dụ trúng đích.",
+        practice: "Tạo 1 bộ 6 câu hỏi khảo sát trước khóa học và 1 bản thảo trang giới thiệu Workshop đầu tiên bằng Claude.",
+        teach: "Dùng chính câu trả lời khảo sát của học viên để tùy biến 3 ví dụ Demo trong lớp!",
+        doc: { label: "Claude Support — Artifacts", url: URLS.support },
+        video: { label: "Video: Xây Landing Page bằng Claude", url: URLS.ytProjects },
+        prompt: "Hãy thiết kế: (1) Bộ 6 câu hỏi khảo sát đầu vào ngắn gọn trước khi học viên tham gia Workshop Claude, và (2) Nội dung trang giới thiệu Workshop 2 giờ tập trung vào lợi ích thực tế."
+      },
+      {
+        day: 58, phase: 4, title: "Tổ chức Pilot Workshop (Buổi dạy thử nghiệm đầu tiên)",
+        read: "Mời 3–5 đồng nghiệp, bạn bè hoặc đối tác tham gia buổi dạy thử miễn phí (60–90 phút) để lấy trải nghiệm thực chiến đầu đời.",
+        practice: "Thực hiện buổi dạy thử nghiệm theo đúng kịch bản đã chuẩn bị, chú trọng quan sát chỗ nào học viên thao tác bị chậm hoặc hay hỏi lại.",
+        teach: "Gửi phiếu góp ý ẩn danh 3 câu ngay cuối buổi: (1) Thích nhất phần nào? (2) Khó hiểu nhất chỗ nào? (3) Muốn học thêm gì?",
+        doc: { label: "Bộ công cụ Giảng dạy", url: "#view-trainer" },
+        video: { label: "AI Fluency Showcase", url: URLS.ytOfficial },
+        prompt: "Hãy viết mẫu tin nhắn mời 5 người bạn/đồng nghiệp tham gia buổi Pilot Workshop 'Làm chủ Claude trong 60 phút' thân thiện, rõ lịch trình và kèm 3 câu hỏi xin phản hồi sau buổi học."
+      },
+      {
+        day: 59, phase: 4, title: "Rút kinh nghiệm & Tối ưu Giáo trình Phiên bản V1.0",
+        read: "Đọc kỹ toàn bộ phản hồi thật từ buổi Pilot Workshop Ngày 58.",
+        practice: "Cắt bớt 20% lý thuyết dư thừa, tăng thời lượng thực hành trực tiếp và cập nhật thêm những câu hỏi thực tế học viên vừa nêu vào bộ FAQ.",
+        teach: "Giáo trình tốt nhất không phải giáo trình viết trong phòng kín — mà là giáo trình được mài giũa từ phản hồi của học viên thật.",
+        doc: { label: "Xuất Giáo trình Ghi chú", url: "#view-trainer" },
+        video: { label: "Anthropic AI Fluency", url: URLS.ytOfficial },
+        prompt: "Đây là phản hồi thực tế sau buổi dạy thử đầu tiên của tôi: [dán phản hồi]. Hãy phân tích 3 điểm cần cải thiện ưu tiên nhất về nhịp độ, bài tập thực hành và cách giải thích để nâng cấp giáo trình lên bản V1.0."
+      },
+      {
+        day: 60, phase: 4, milestone: true, title: "🎓 TỐT NGHIỆP NGÀY 60: Ra mắt Giảng viên Đào tạo Claude!",
+        read: "Bấm nút '⬇ Giáo trình' ở góc trên phải để xuất toàn bộ 60 ghi chú giảng dạy bạn đã tích lũy suốt 2 tháng thành cuốn cẩm nang mang dấu ấn riêng.",
+        practice: "Kiểm tra trọn bộ Teaching Kit: Giáo trình V1.0, Slide + Cheat Sheet A4, 10 Bài Lab, Bộ 30 FAQ, Portfolio Case Study & Ấn định ngày khai giảng lớp chính thức đầu tiên!",
+        teach: "Viết 1 lời cam kết và thông điệp mở lớp chính thức đầu tiên của bạn. Chúc mừng bạn đã đi trọn hành trình từ Con số 0 đến Giảng viên Claude!",
+        doc: { label: "Claude Academy — Tiếp tục nâng cấp", url: URLS.academy },
+        video: { label: "Cập nhật mới tại @anthropic-ai", url: URLS.ytOfficial },
+        prompt: "Tôi vừa hoàn thành trọn vẹn 60 ngày học và thực hành Claude (30 phút/ngày) cùng buổi dạy thử nghiệm đầu tiên. Hãy giúp tôi viết 1 bài công bố ra mắt khóa học/workshop chính thức đầu tiên ngắn gọn, chân thành, truyền cảm hứng và nêu rõ giá trị thực chiến học viên sẽ nhận được."
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT (LocalStorage — Works Offline on Any Device)
+    // =========================================================================
+    const STORAGE_KEY = "claude_mastery_60_v1";
+    let state = {
+      completed: {},
+      starred: {},
+      notes: {},
+      theme: "light"
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) state = { ...state, ...JSON.parse(saved) };
+    } catch (e) {}
+
+    let activePhase = "all";
+    let activeStatus = "all";
+    let searchQuery = "";
+    let openDays = new Set([1]);
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      updateStats();
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("themeToggle").textContent = state.theme === "dark" ? "☀️ Sáng" : "🌙 Tối";
+    }
+
+    // =========================================================================
+    // RENDER & STATS
+    // =========================================================================
+    function updateStats() {
+      const total = CURRICULUM.length;
+      const doneCount = Object.values(state.completed).filter(Boolean).length;
+      const notesCount = Object.values(state.notes).filter(v => v && v.trim().length > 0).length;
+      const pct = Math.round((doneCount / total) * 100);
+      const hours = (doneCount * 0.5).toFixed(1);
+
+      document.getElementById("pctText").textContent = pct + "%";
+      document.getElementById("progressBar").style.width = pct + "%";
+      document.getElementById("doneCount").textContent = `${doneCount}/${total}`;
+      document.getElementById("hoursCount").textContent = `${hours}h`;
+      document.getElementById("notesCount").textContent = notesCount;
+
+      let rank = "🌱 Cấp 1: Khởi đầu";
+      if (doneCount >= 60) rank = "🏆 Giảng viên Claude Chuyên nghiệp";
+      else if (doneCount >= 45) rank = "🎓 Cấp 4: Chuẩn bị Giảng dạy";
+      else if (doneCount >= 30) rank = "🚀 Cấp 3: Chuyên gia & Agent";
+      else if (doneCount >= 15) rank = "⚡ Cấp 2: Ứng dụng Chuyên sâu";
+      document.getElementById("rankBadge").textContent = rank;
+
+      // Next uncompleted day
+      const nextItem = CURRICULUM.find(d => !state.completed[d.day]);
+      const previewEl = document.getElementById("nextDayPreview");
+      if (nextItem) {
+        previewEl.innerHTML = `Bài tiếp theo: <strong>Ngày ${nextItem.day}</strong> — ${escapeHtml(nextItem.title)}`;
+      } else {
+        previewEl.innerHTML = `🎉 <strong>Xuất sắc!</strong> Bạn đã hoàn thành trọn bộ 60 ngày và sẵn sàng mở lớp!`;
+      }
+
+      // Phase mini bars
+      document.getElementById("meta-all").textContent = `${doneCount}/60`;
+      document.getElementById("bar-all").style.width = `${pct}%`;
+      for (let p = 1; p <= 4; p++) {
+        const pDays = CURRICULUM.filter(d => d.phase === p);
+        const pDone = pDays.filter(d => state.completed[d.day]).length;
+        const pPct = Math.round((pDone / pDays.length) * 100);
+        document.getElementById(`meta-${p}`).textContent = `${pDone}/${pDays.length}`;
+        document.getElementById(`bar-${p}`).style.width = `${pPct}%`;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function phaseLabel(p) {
+      return {
+        1: { text: "GĐ 1 • Nền tảng", cls: "p1" },
+        2: { text: "GĐ 2 • Tự động hóa", cls: "p2" },
+        3: { text: "GĐ 3 • Chuyên gia", cls: "p3" },
+        4: { text: "GĐ 4 • Giảng viên", cls: "p4" }
+      }[p];
+    }
+
+    function renderDays() {
+      const container = document.getElementById("daysList");
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = CURRICULUM.filter(item => {
+        if (activePhase !== "all" && item.phase !== Number(activePhase)) return false;
+        if (activeStatus === "done" && !state.completed[item.day]) return false;
+        if (activeStatus === "todo" && state.completed[item.day]) return false;
+        if (activeStatus === "starred" && !state.starred[item.day]) return false;
+        if (q) {
+          const hay = `${item.day} ${item.title} ${item.read} ${item.practice} ${item.teach} ${item.prompt}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="info-card" style="text-align:center; padding:32px;">
+          <h3>Không tìm thấy bài học phù hợp</h3>
+          <p>Thử xóa từ khóa tìm kiếm hoặc chọn bộ lọc "Tất cả".</p>
+        </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const isDone = !!state.completed[item.day];
+        const isStar = !!state.starred[item.day];
+        const isOpen = openDays.has(item.day);
+        const pInfo = phaseLabel(item.phase);
+        const noteVal = state.notes[item.day] || "";
+        const isInternalLink = item.doc.url.startsWith("#");
+
+        return `
+          <article class="day-card ${isDone ? "completed" : ""} ${item.milestone ? "milestone" : ""} ${isOpen ? "open" : ""}" id="day-${item.day}">
+            <div class="day-header" onclick="toggleOpen(${item.day})">
+              <button class="check-btn" title="Đánh dấu hoàn thành" onclick="event.stopPropagation(); toggleDone(${item.day})">${isDone ? "✓" : ""}</button>
+              <span class="day-num">NGÀY ${String(item.day).padStart(2, "0")}</span>
+              <div class="day-title-wrap">
+                <div class="day-title">${escapeHtml(item.title)}</div>
+                <div class="day-sub">
+                  <span class="badge-mini ${pInfo.cls}">${pInfo.text}</span>
+                  <span>⏱ 30 phút</span>
+                  ${item.milestone ? `<span class="badge-mini" style="background:var(--amber-soft); color:var(--amber);">★ Cột mốc quan trọng</span>` : ""}
+                  ${noteVal.trim() ? `<span style="color:var(--green); font-weight:600;">✎ Đã ghi chú</span>` : ""}
+                </div>
+              </div>
+              <div class="day-actions">
+                <button class="star-btn ${isStar ? "starred" : ""}" title="Đánh dấu xem lại" onclick="event.stopPropagation(); toggleStar(${item.day})">${isStar ? "★" : "☆"}</button>
+                <span class="chevron">▼</span>
+              </div>
+            </div>
+
+            <div class="day-body">
+              <div class="time-blocks">
+                <div class="t-block">
+                  <div class="t-block-head tb-1"><span>📖 10 Phút • Đọc & Xem</span></div>
+                  <p>${escapeHtml(item.read)}</p>
+                </div>
+                <div class="t-block">
+                  <div class="t-block-head tb-2"><span>⚡ 15 Phút • Thực hành</span></div>
+                  <p>${escapeHtml(item.practice)}</p>
+                </div>
+                <div class="t-block">
+                  <div class="t-block-head tb-3"><span>🎓 5 Phút • Ghi chú Giảng dạy</span></div>
+                  <p>${escapeHtml(item.teach)}</p>
+                </div>
+              </div>
+
+              <div class="resource-row">
+                ${isInternalLink
+                  ? `<button class="res-link doc" onclick="switchView('trainer')">📘 ${escapeHtml(item.doc.label)}</button>`
+                  : `<a class="res-link doc" href="${item.doc.url}" target="_blank" rel="noopener">📘 Tài liệu: ${escapeHtml(item.doc.label)} ↗</a>`
+                }
+                <a class="res-link video" href="${item.video.url}" target="_blank" rel="noopener">🎬 Video: ${escapeHtml(item.video.label)} ↗</a>
+                <a class="res-link" href="https://claude.ai" target="_blank" rel="noopener">⚡ Mở Claude.ai thực hành ↗</a>
+              </div>
+
+              <div class="prompt-box">
+                <div class="prompt-head">
+                  <span>💬 Prompt thực hành mẫu Ngày ${item.day}</span>
+                  <button class="copy-btn" onclick="copyDayPrompt(${item.day})">Sao chép Prompt</button>
+                </div>
+                <div class="prompt-text">${escapeHtml(item.prompt)}</div>
+              </div>
+
+              <div class="note-box">
+                <label for="note-${item.day}">✍️ Nhật ký Giảng viên (3 ý chính + 1 ví dụ để sau này đi dạy — tự động lưu):</label>
+                <textarea id="note-${item.day}" placeholder="Ghi nhanh cách bạn sẽ giảng bài Ngày ${item.day} cho học viên mới..." oninput="saveNote(${item.day}, this.value)">${escapeHtml(noteVal)}</textarea>
+              </div>
+
+              <div class="day-footer-actions">
+                <button class="btn btn-secondary" style="padding:8px 14px; font-size:0.83rem;" onclick="startTimerForDay(${item.day})">⏱ Bấm giờ 30 phút cho bài này</button>
+                <button class="btn ${isDone ? "btn-secondary" : "btn-primary"}" style="padding:8px 16px; font-size:0.83rem;" onclick="toggleDone(${item.day})">
+                  ${isDone ? "✓ Đã hoàn thành (Bỏ chọn)" : "✓ Hoàn thành Ngày " + item.day}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // INTERACTIONS
+    // =========================================================================
+    function toggleOpen(day) {
+      if (openDays.has(day)) openDays.delete(day);
+      else openDays.add(day);
+      renderDays();
+    }
+
+    function toggleDone(day) {
+      state.completed[day] = !state.completed[day];
+      saveState();
+      renderDays();
+      if (state.completed[day]) showToast(`🎉 Tuyệt vời! Đã hoàn thành Ngày ${day}/60.`);
+    }
+
+    function toggleStar(day) {
+      state.starred[day] = !state.starred[day];
+      saveState();
+      renderDays();
+    }
+
+    function saveNote(day, val) {
+      state.notes[day] = val;
+      saveState();
+    }
+
+    function copyDayPrompt(day) {
+      const item = CURRICULUM.find(d => d.day === day);
+      if (item) copyText(item.prompt, `Đã sao chép Prompt Ngày ${day}! Dán vào Claude.ai ngay.`);
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(msg);
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function switchView(viewName) {
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === viewName);
+      });
+      document.querySelectorAll(".view-section").forEach(sec => {
+        sec.classList.toggle("active", sec.id === "view-" + viewName);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // 30-MINUTE GUIDED TIMER (10' READ -> 15' PRACTICE -> 5' TEACH-BACK)
+    // =========================================================================
+    const TOTAL_SECONDS = 30 * 60;
+    let remaining = TOTAL_SECONDS;
+    let timerInterval = null;
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.5);
+      } catch (e) {}
+    }
+
+    function updateTimerUI() {
+      const m = Math.floor(remaining / 60);
+      const s = remaining % 60;
+      document.getElementById("timerClock").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+
+      const elapsed = TOTAL_SECONDS - remaining;
+      const stageEl = document.getElementById("timerStage");
+      if (remaining === TOTAL_SECONDS && !timerInterval) {
+        stageEl.textContent = "⏱ 30' Sẵn sàng (10' Học • 15' Làm • 5' Ghi)";
+      } else if (remaining === 0) {
+        stageEl.textContent = "🎉 Hoàn tất phiên học 30 phút!";
+      } else if (elapsed < 10 * 60) {
+        stageEl.textContent = "📖 Chặng 1/3: Đọc tài liệu / Xem video (10')";
+      } else if (elapsed < 25 * 60) {
+        stageEl.textContent = "⚡ Chặng 2/3: Thực hành trên Claude (15')";
+      } else {
+        stageEl.textContent = "🎓 Chặng 3/3: Ghi chú để đi dạy (5')";
+      }
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById("timerToggleBtn");
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = "Tiếp tục";
+      } else {
+        if (remaining === 0) remaining = TOTAL_SECONDS;
+        btn.textContent = "Tạm dừng";
+        timerInterval = setInterval(() => {
+          remaining--;
+          if (remaining === 20 * 60) { playChime(); showToast("⚡ Hết 10 phút đọc/xem! Chuyển sang 15 phút Thực hành ngay."); }
+          if (remaining === 5 * 60) { playChime(); showToast("🎓 Còn 5 phút cuối! Ghi lại 3 ý chính để sau này đi dạy."); }
+          if (remaining <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            remaining = 0;
+            btn.textContent = "Bắt đầu";
+            playChime();
+            showToast("🎉 Chúc mừng bạn hoàn thành phiên học 30 phút hôm nay!");
+          }
+          updateTimerUI();
+        }, 1000);
+        updateTimerUI();
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      remaining = TOTAL_SECONDS;
+      document.getElementById("timerToggleBtn").textContent = "Bắt đầu";
+      updateTimerUI();
+    }
+
+    function startTimerForDay(day) {
+      resetTimer();
+      toggleTimer();
+      showToast(`⏱ Bắt đầu đồng hồ 30 phút cho Ngày ${day}!`);
+    }
+
+    // =========================================================================
+    // EXPORT / IMPORT PROGRESS & TEACHING HANDBOOK
+    // =========================================================================
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportProgressJSON() {
+      downloadFile("claude-mastery-60-backup.json", JSON.stringify(state, null, 2), "application/json");
+      showToast("💾 Đã tải xuống file sao lưu tiến độ (.json)!");
+    }
+
+    function importProgressJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          state = { ...state, ...parsed };
+          saveState();
+          applyTheme();
+          renderDays();
+          showToast("✅ Đã khôi phục tiến độ và ghi chú thành công!");
+        } catch (err) {
+          showToast("⚠️ File sao lưu không hợp lệ.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function exportTeachingMarkdown() {
+      let md = `# SỔ TAY GIÁO TRÌNH GIẢNG DẠY CLAUDE (TÍCH LŨY 60 NGÀY)\n\n`;
+      md += `- Ngày xuất: ${new Date().toLocaleDateString("vi-VN")}\n`;
+      const doneCount = Object.values(state.completed).filter(Boolean).length;
+      md += `- Tiến độ hiện tại: ${doneCount}/60 ngày (${(doneCount * 0.5).toFixed(1)} giờ)\n\n---\n\n`;
+
+      CURRICULUM.forEach(item => {
+        const note = (state.notes[item.day] || "").trim();
+        const doneMark = state.completed[item.day] ? "[x]" : "[ ]";
+        md += `## ${doneMark} Ngày ${item.day}: ${item.title}\n`;
+        md += `- **Giai đoạn:** ${phaseLabel(item.phase).text}\n`;
+        md += `- **Tài liệu:** ${item.doc.label} (${item.doc.url})\n`;
+        md += `- **Ghi chú giảng dạy của tôi:** ${note || "_(Chưa ghi chú)_"}\n\n`;
+      });
+
+      downloadFile("giao-trinh-giang-day-claude-60-ngay.md", md, "text/markdown;charset=utf-8");
+      showToast("📝 Đã xuất file Sổ tay Giáo trình (.md)!");
+    }
+
+    // =========================================================================
+    // WIRE UP EVENTS
+    // =========================================================================
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    document.querySelectorAll(".phase-card").forEach(card => {
+      card.addEventListener("click", () => {
+        activePhase = card.dataset.phase;
+        document.querySelectorAll(".phase-card").forEach(c => c.classList.toggle("active", c.dataset.phase === activePhase));
+        renderDays();
+      });
+    });
+
+    document.querySelectorAll(".chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        activeStatus = chip.dataset.status;
+        document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.status === activeStatus));
+        renderDays();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderDays();
+    });
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      saveState();
+      applyTheme();
+    });
+
+    document.getElementById("exportNotesBtn").addEventListener("click", exportTeachingMarkdown);
+    document.getElementById("timerToggleBtn").addEventListener("click", toggleTimer);
+    document.getElementById("timerResetBtn").addEventListener("click", resetTimer);
+
+    document.getElementById("jumpNextBtn").addEventListener("click", () => {
+      switchView("roadmap");
+      activePhase = "all";
+      activeStatus = "all";
+      searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      document.querySelectorAll(".phase-card").forEach(c => c.classList.toggle("active", c.dataset.phase === "all"));
+      document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.status === "all"));
+
+      const next = CURRICULUM.find(d => !state.completed[d.day]) || CURRICULUM[0];
+      openDays.add(next.day);
+      renderDays();
+      setTimeout(() => {
+        const el = document.getElementById(`day-${next.day}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 80);
+    });
+
+    // Init
+    applyTheme();
+    updateStats();
+    renderDays();
+    updateTimerUI();
+  </script>
+</body>
+</html>
