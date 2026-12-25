@@ -126,3 +126,23 @@
 | 58 | Tổ chức **Pilot Workshop (60–90 phút)** cho 3–5 học viên đầu tiên | Toàn bộ Teaching Kit | Dạy thử thực tế và thu phiếu đánh giá ẩn danh |
 | 59 | Tối ưu giáo trình sau Pilot Workshop (Cắt thừa, tăng thực hành 80%) | Phiếu góp ý từ Ngày 58 | Chỉnh sửa Slide, rút gọn lý thuyết, bổ sung ví dụ dễ hiểu hơn |
 | 60 | **TỐT NGHIỆP & RA MẮT GIẢNG VIÊN CLAUDE** | Toàn bộ Portfolio & Teaching Kit | Hoàn tất Bộ Giáo trình V1.0 và ấn định lịch khai giảng khóa đầu tiên! |
+
+---
+
+## PHỤ LỤC: BỘ 10 BÀI TẬP THỰC HÀNH (HANDS-ON LABS) ĐÀO TẠO NHÂN SỰ NGÀNH NHÔM KÍNH
+
+*(Bám sát 5 khối phòng ban thực tế: Kinh doanh & MKT, Kỹ thuật & Vật tư, Sản xuất Xưởng, Thi công Lắp đặt, Hành chính – Kế toán – Quản lý. Chi tiết dữ liệu giả lập & Prompt mẫu XML sao chép 1 chạm nằm tại tab **🪟 10 Lab Nhôm Kính** trên Landing Page [docs/hoc-claude/index.html](file:///d:/AI%20TBG/AI%20AUTO/docs/hoc-claude/index.html)).*
+
+| Lab | Phòng ban / Đối tượng | Tên bài thực hành | Thành phẩm học viên mang về |
+|:---:|---|---|---|
+| **Lab 01** | Kinh doanh & Tư vấn | Tư vấn chọn hệ nhôm & kính cho biệt thự hướng Tây, gần đường lớn | Bảng so sánh 2 gói cấu hình + tin nhắn Zalo hẹn khảo sát (không bịa giá) |
+| **Lab 02** | Kỹ thuật & Vật tư | Đọc bảng danh mục cửa thô & kiểm tra thiếu thông số trước khi bóc tách | Bảng chuẩn hóa diện tích (m²) + danh sách câu hỏi ngược + cảnh báo vách cao 6.2m |
+| **Lab 03** | Kỹ thuật & Vật tư | Lập ma trận đánh giá & phân tầng Nhà cung cấp thanh nhôm/phụ kiện | Ma trận chấm điểm thang 100 + 5 câu hỏi đàm phán chính sách xưởng |
+| **Lab 04** | Kinh doanh & Hợp đồng | Rà soát rủi ro 4 điều khoản Hợp đồng thi công nhôm kính | Bảng phân loại rủi ro (tạm ứng, mốc tiến độ, trần phạt, bảo hành) + đề xuất thương lượng |
+| **Lab 05** | Sản xuất Xưởng (KCS) | Tạo Phiếu Kiểm tra KCS Xuất xưởng & Đóng gói 1 trang A4 (Artifacts) | Mẫu phiếu KCS 12 điểm chuẩn in khổ A4, ký xác nhận 3 bên |
+| **Lab 06** | Thi công & Hiện trạng | Lập Phiếu khảo sát ô chờ (±0.000) & Checklist An toàn vách cao >5m | Bộ phiếu khảo sát thực địa + 8 điều kiện an toàn + mẫu biên bản chờ mặt bằng |
+| **Lab 07** | Hành chính & Kế toán | Kiểm soát chi phí công trình tuần & phát hiện lệch định mức / thiếu chứng từ | Báo cáo phân tích chênh lệch % dự toán + cảnh báo vượt định mức >15% |
+| **Lab 08** | Marketing & CSKH | Viết bài truyền thông Quiet Luxury & kịch bản CSKH bảo trì 6 tháng sau bàn giao | Bài đăng thương hiệu tinh tế + tin nhắn CSKH tăng tỷ lệ giới thiệu |
+| **Lab 09** | Quản lý & Vận hành | Đóng gói SOP 5 chốt bàn giao công trình thành `SKILL.md` / Claude Project | File `SKILL.md` tự kiểm soát thiếu hồ sơ và cảnh báo chặn chuyển khâu |
+| **Lab 10** | Capstone (Tất cả) | Tạo Công cụ tính khối lượng m² & theo dõi tiến độ 5 công đoạn (Artifacts) | Mini-App HTML chạy ngay trên điện thoại/máy tính, có nút xuất file CSV |
+

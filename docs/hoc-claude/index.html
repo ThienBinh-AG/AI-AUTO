@@ -861,6 +861,7 @@
 
       <nav class="nav-tabs" aria-label="Điều hướng chính">
         <button class="nav-tab active" data-view="roadmap">Lộ trình 60 ngày</button>
+        <button class="nav-tab" data-view="labs">🪟 10 Lab Nhôm Kính</button>
         <button class="nav-tab" data-view="resources">Tài liệu & Video</button>
         <button class="nav-tab" data-view="trainer">Bộ công cụ Giảng dạy</button>
       </nav>
@@ -888,6 +889,7 @@
         </div>
         <div class="hero-cta">
           <button class="btn btn-primary" id="jumpNextBtn">▶ Học bài tiếp theo ngay</button>
+          <button class="btn btn-secondary" onclick="switchView('labs')">🪟 10 Lab Nhôm Kính</button>
           <a class="btn btn-secondary" href="https://academy.claude.com" target="_blank" rel="noopener">Mở Claude Academy ↗</a>
           <a class="btn btn-secondary" href="https://claude.ai" target="_blank" rel="noopener">Mở Claude.ai ↗</a>
         </div>
@@ -985,6 +987,41 @@
 
       <!-- Days Container -->
       <div class="days-list" id="daysList"></div>
+    </section>
+
+    <!-- VIEW 1.5: 10 ALUMINUM & GLASS TRAINING LABS -->
+    <section id="view-labs" class="view-section">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:14px; margin-bottom:18px;">
+        <div>
+          <span class="eyebrow" style="margin-bottom:8px;">🪟 Chuyên đề Đào tạo Nhân sự Ngành Nhôm Kính</span>
+          <h2 class="section-title" style="margin-bottom:4px;">Bộ 10 Bài tập Thực hành (Hands-on Labs) Ngành Nhôm Kính</h2>
+          <p class="section-desc" style="margin-bottom:0;">
+            Thiết kế riêng cho 5 khối phòng ban thực tế: Kinh doanh, Kỹ thuật &amp; Vật tư, Sản xuất xưởng, Thi công lắp đặt và Hành chính – Kế toán – Quản lý. Mỗi Lab thực hành trong 15–20 phút ngay tại lớp.
+          </p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <span class="rank-badge" id="labsProgressBadge">✓ 0/10 Lab đã thực hành</span>
+          <button class="btn btn-primary" style="padding:9px 15px; font-size:0.84rem;" onclick="exportAluLabsMarkdown()">⬇ Xuất 10 Lab đi dạy (.md)</button>
+        </div>
+      </div>
+
+      <div class="info-card" style="background:var(--amber-soft); border-color:color-mix(in srgb, var(--amber) 35%, var(--border)); margin-bottom:18px; padding:14px 18px;">
+        <div style="font-size:0.86rem; color:var(--ink);">
+          <strong>⚠️ Nguyên tắc bảo mật lớp học (nhắc học viên trước khi thực hành):</strong> Toàn bộ số liệu trong 10 Lab dưới đây là <strong>dữ liệu mẫu giả lập</strong> phục vụ thực hành. Khi ứng dụng thực tế trên bản AI công cộng, nhân sự tuyệt đối <strong>không dán bảng giá gốc, định mức chiết khấu NCC, thông tin mật khách hàng hay hợp đồng nguyên bản chưa ẩn danh</strong>.
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-chips" id="labDeptFilters">
+          <button class="chip active" data-dept="all">Tất cả (10 Lab)</button>
+          <button class="chip" data-dept="kd">Kinh doanh &amp; MKT (3)</button>
+          <button class="chip" data-dept="kt">Kỹ thuật &amp; Vật tư (2)</button>
+          <button class="chip" data-dept="sxtc">Sản xuất &amp; Thi công (2)</button>
+          <button class="chip" data-dept="ql">Kế toán &amp; Quản lý (3)</button>
+        </div>
+      </div>
+
+      <div class="days-list" id="labsList"></div>
     </section>
 
     <!-- VIEW 2: RESOURCES & VIDEOS -->
@@ -1710,13 +1747,13 @@ Hãy thực hiện chính xác 3 bước sau:
         prompt: "Hãy tạo một Artifact HTML chuẩn in khổ A4 (gọn 1 trang duy nhất): 'Bí kíp làm chủ Claude cho người mới' gồm Công thức Prompt 4 phần, 4 thẻ XML hay dùng nhất, 3 mẹo chống ảo giác và Checklist bảo mật."
       },
       {
-        day: 50, phase: 4, title: "Thiết kế 10 Bài tập Thực hành (Hands-on Labs) theo ngành nghề",
-        read: "Xem lại Thư viện Prompt cá nhân bạn đã tổng hợp ở Ngày 27.",
-        practice: "Soạn 10 đề bài thực hành ngắn (mỗi bài làm trong 10 phút ngay tại lớp) kèm dữ liệu mẫu và đáp án tham khảo cho: Văn phòng, Bán hàng, Marketing, Quản lý, Giáo dục.",
-        teach: "Sắp xếp bài Lab theo độ khó tăng dần để học viên nào cũng làm được ngay bài số 1.",
-        doc: { label: "Prompt Engineering Examples", url: URLS.promptDocs },
+        day: 50, phase: 4, title: "Thiết kế 10 Bài tập Thực hành (Hands-on Labs) Ngành Nhôm Kính",
+        read: "Mở tab '🪟 10 Lab Nhôm Kính' ngay trên trang này để rà soát trọn bộ 10 bài thực hành chuyên sâu cho 5 phòng ban ngành nhôm kính.",
+        practice: "Chạy thử ít nhất 3 Lab sát nhất với nhóm học viên sắp dạy (Kinh doanh, Kỹ thuật/Vật tư, Sản xuất, Thi công, Kế toán) và tinh chỉnh dữ liệu mẫu nếu cần.",
+        teach: "Sắp xếp bài Lab theo độ khó tăng dần để học viên phi kỹ thuật làm thành công ngay Lab 01 trong 15 phút đầu.",
+        doc: { label: "Mở Bộ 10 Lab Nhôm Kính", url: "#view-labs" },
         video: { label: "How Anthropic uses Claude", url: URLS.ytOfficial },
-        prompt: "Hãy thiết kế 10 bài tập thực hành nhanh (10 phút/bài) cho lớp học Claude dành cho người đi làm. Mỗi bài gồm: Tình huống thực tế, Dữ liệu đầu vào giả lập ngắn, Yêu cầu thực hành và Tiêu chí hoàn thành."
+        prompt: "Hãy xem bộ 10 bài Lab đào tạo nhân sự ngành nhôm kính tôi đang chuẩn bị. Hãy gợi ý cách chia 10 Lab này thành 2 lộ trình riêng: (1) Lớp 2 giờ cho khối Kinh doanh – Văn phòng, và (2) Lớp 2 giờ cho khối Kỹ thuật – Xưởng – Thi công."
       },
       {
         day: 51, phase: 4, title: "Kịch bản Live Demo Bất bại & Phương án Dự phòng khi Đứng lớp",
@@ -1811,6 +1848,142 @@ Hãy thực hiện chính xác 3 bước sau:
     ];
 
     // =========================================================================
+    // 10 HANDS-ON TRAINING LABS FOR ALUMINUM & GLASS INDUSTRY PERSONNEL
+    // =========================================================================
+    const ALUGLASS_LABS = [
+      {
+        id: 1,
+        dept: "kd",
+        deptLabel: "Kinh doanh & Tư vấn",
+        badgeCls: "p1",
+        level: "Cơ bản • 15 phút",
+        title: "Tư vấn chọn hệ nhôm & kính theo nhu cầu chủ nhà (Không nói sai kỹ thuật)",
+        scenario: "Khách hàng xây biệt thự vườn 3 tầng hướng Tây (nắng gắt, gần trục đường lớn ồn), muốn cửa trượt khổ lớn nhìn ra sân vườn nhưng phân vân giữa hệ nhôm tiêu chuẩn và hệ nhôm cao cấp cách nhiệt/phụ kiện đồng bộ.",
+        mockData: "[Dữ liệu mẫu thực hành]\n- Công trình: Biệt thự vườn 3 tầng, mặt tiền hướng Tây, độ ồn cao.\n- Yêu cầu khách: Cửa đi mở trượt khổ lớn phòng khách, cửa sổ phòng ngủ chống ồn/chống nóng tốt, thẩm mỹ hiện đại.\n- Nhóm sản phẩm công ty có: Hệ nhôm phổ thông (Xingfa hệ 55/93), Hệ nhôm cao cấp bề mặt Anodize ED (Maxpro.JP / Xingfa Class A / PMI), Kính hộp cách âm cách nhiệt (Low-E / kính hộp 2 lớp), Phụ kiện đồng bộ (CMECH / BOGO / Kinlong).",
+        prompt: "<role>\nBạn là chuyên viên tư vấn kỹ thuật – kinh doanh cửa vách nhôm kính chuyên nghiệp.\n</role>\n<context>\nDữ liệu khách hàng: [dán dữ liệu mẫu ở trên].\n</context>\n<task>\n1. Phân tích 3 nỗi đau lớn nhất của công trình hướng Tây & gần đường lớn (nhiệt, ồn, độ cứng vững cửa khổ lớn).\n2. Đề xuất 2 gói cấu hình so sánh (Gói Tiêu chuẩn tối ưu ngân sách vs Gói Cao cấp cách âm/cách nhiệt vượt trội) gồm: Hệ nhôm gợi ý, Chủng loại kính, Nhóm phụ kiện.\n3. Viết 1 tin nhắn Zalo tư vấn ngắn gọn (dưới 180 từ) hẹn lịch khảo sát thực tế, giọng văn chân thành, chuyên gia.\n</task>\n<constraints>\n- TUYỆT ĐỐI không tự bịa đơn giá hay mức chiết khấu; ghi rõ '[Chờ khảo sát & bóc tách kích thước thực tế để báo giá]'.\n- Trình bày bằng bảng so sánh dễ đọc trên điện thoại.\n</constraints>",
+        outcome: "Học viên tạo ra bảng so sánh 2 cấu hình thuyết phục + tin nhắn Zalo chuẩn, không bịa giá.",
+        pitfall: "Lỗi hay gặp: Học viên quên thêm ràng buộc cấm bịa giá khiến AI tự đoán giá m² sai thực tế thị trường."
+      },
+      {
+        id: 2,
+        dept: "kt",
+        deptLabel: "Kỹ thuật & Vật tư",
+        badgeCls: "p2",
+        level: "Cơ bản • 20 phút",
+        title: "Đọc bảng danh mục cửa & Kiểm tra thiếu thông số trước khi bóc tách",
+        scenario: "Kinh doanh gửi về một danh sách cửa thô ghi tay/chụp ảnh từ khách hàng nhưng thiếu nhiều thông số quan trọng (độ dày kính, hướng mở, màu sơn, loại phụ kiện, vị trí tầng). Kỹ thuật cần rà soát nhanh để lập bảng hỏi lại trong 3 phút.",
+        mockData: "[Dữ liệu mẫu thực hành — Danh mục cửa thô]\n1. D1 - Cửa đi chính 4 cánh: Rộng 3200 x Cao 2600 - SL: 1 bộ (không ghi mở quay hay xếp trượt)\n2. D2 - Cửa đi ban công 2 cánh: Rộng 1600 x Cao 2400 - SL: 3 bộ - Nhôm màu xám\n3. V1 - Vách kính thông tầng cầu thang: Rộng 2800 x Cao 6200 - SL: 1 vách (chưa có kết cấu xương thép/mặt dựng hay kính cường lực/dán an toàn)\n4. S1 - Cửa sổ phòng ngủ: Rộng 1200 x Cao 1400 - SL: 6 bộ",
+        prompt: "<role>\nBạn là Kỹ sư Kỹ thuật & Vật tư ngành cửa vách nhôm kính.\n</role>\n<context>\nDưới đây là bảng danh mục cửa thô nhận từ khách hàng:\n[dán dữ liệu mẫu ở trên]\n</context>\n<task>\n1. Chuẩn hóa lại thành bảng gồm: Mã cửa | Kích thước (mm) | SL | Diện tích tạm tính (m²).\n2. Lập bảng 'Thông số còn thiếu bắt buộc phải làm rõ' trước khi bóc tách vật tư & báo giá.\n3. Đánh dấu CẢNH BÁO KỸ THUẬT đặc biệt cho hạng mục rủi ro cao (chú ý vách thông tầng cao 6.2m).\n</task>\n<constraints>\n- Không suy đoán độ dày nhôm/kính khi đề bài không nêu; ghi rõ 'Cần xác minh'.\n- Kiểm tra lại phép nhân diện tích (Rộng/1000 * Cao/1000 * SL).\n</constraints>",
+        outcome: "Học viên nhận được bảng chuẩn hóa diện tích + danh sách câu hỏi ngược chuẩn xác + cảnh báo kết cấu vách cao 6.2m.",
+        pitfall: "Lỗi hay gặp: Tin ngay phép cộng tổng m² của AI mà không đối chiếu nhanh lại bằng máy tính/Excel."
+      },
+      {
+        id: 3,
+        dept: "kt",
+        deptLabel: "Kỹ thuật & Vật tư",
+        badgeCls: "p2",
+        level: "Trung cấp • 20 phút",
+        title: "Lập ma trận đánh giá Nhà cung cấp Thanh nhôm & Phụ kiện",
+        scenario: "Trưởng phòng Vật tư cần tổng hợp tài liệu catalogue của 3 nhà cung cấp phụ kiện hoặc thanh nhôm để trình Giám đốc chọn phân tầng đối tác (Phân khúc Phổ thông / Trung cấp / Cao cấp).",
+        mockData: "[Dữ liệu mẫu thực hành — Thông tin tóm tắt 3 dòng phụ kiện giả lập]\n- Hãng A (Phân khúc Cao cấp): Công nghệ xử lý bề mặt kháng muối biển, bảo hành bề mặt dài hạn, thời gian đặt hàng màu đặc biệt 10-14 ngày, giá cao nhất.\n- Hãng B (Phân khúc Trung-Cao): Đồng bộ rãnh C châu Âu, có sẵn kho Hà Nội/TP.HCM, mẫu mã hiện đại, giá trung bình khá.\n- Hãng C (Phân khúc Phổ thông): Hàng phổ biến dễ thay thế, sẵn kho 100%, giá cạnh tranh nhất, cần kiểm soát chặt hàng giả/hàng nhái.",
+        prompt: "<role>\nBạn là Trưởng phòng Cung ứng & Vật tư công ty nhôm kính.\n</role>\n<context>\nThông tin 3 nhóm nhà cung cấp giả lập:\n[dán dữ liệu mẫu ở trên]\n</context>\n<task>\n1. Lập Ma trận so sánh theo 5 tiêu chí (trọng số tổng 100 điểm): Chất lượng & độ bền (30đ), Độ sẵn kho & tiến độ (25đ), Tính đồng bộ kỹ thuật (20đ), Rủi ro hàng giả/bảo hành (15đ), Tính cạnh tranh chi phí (10đ).\n2. Đề xuất chiến lược phân tầng: Hãng nào dùng cho nhà phố, biệt thự, công trình ven biển?\n3. Liệt kê 5 câu hỏi bắt buộc phải hỏi NCC khi đàm phán chính sách xưởng.\n</task>\n<constraints>\n- Chỉ đánh giá dựa trên dữ liệu cung cấp; tiêu chí nào thiếu thông số ghi rõ 'Cần kiểm tra CO/CQ & test mẫu thực tế'.\n</constraints>",
+        outcome: "Ma trận chấm điểm minh bạch thang 100 + bộ câu hỏi đàm phán NCC sẵn sàng dùng trong thực tế.",
+        pitfall: "Lỗi hay gặp: Để AI tự đánh giá thương hiệu thật bằng dữ liệu cũ trên mạng thay vì bám vào bảng tiêu chí và catalogue thực tế."
+      },
+      {
+        id: 4,
+        dept: "kd",
+        deptLabel: "Kinh doanh & Hợp đồng",
+        badgeCls: "p1",
+        level: "Trung cấp • 15 phút",
+        title: "Rà soát rủi ro điều khoản Hợp đồng thi công nhôm kính",
+        scenario: "Nhân viên kinh doanh nhận bản dự thảo hợp đồng từ chủ đầu tư/nhà thầu chính. Cần dùng Claude kiểm tra nhanh các điều khoản bất lợi về tiến độ, tạm ứng, nghiệm thu phát sinh và bảo hành trước khi trình Giám đốc xem xét.",
+        mockData: "[Dữ liệu mẫu thực hành — 4 điều khoản trích giả lập]\n- Điều 3 (Thanh toán): Tạm ứng 20% sau ký HĐ, thanh toán 50% sau khi lắp xong toàn bộ và nghiệm thu bàn giao, giữ lại 30% bảo hành 24 tháng.\n- Điều 5 (Tiến độ): Giao hàng và lắp đặt trong 15 ngày kể từ ngày ký HĐ, phạt chậm 1%/ngày không giới hạn trần phạt.\n- Điều 7 (Khối lượng): Nghiệm thu theo bản vẽ thiết kế ban đầu, không tính phát sinh nếu ô chờ thay đổi dưới 10%.\n- Điều 9 (Bảo hành): Bảo hành toàn bộ cửa, kính và phụ kiện 5 năm bao gồm cả vỡ kính do tác động ngoại lực.",
+        prompt: "<role>\nBạn là chuyên viên pháp lý thương mại hỗ trợ doanh nghiệp thi công nhôm kính.\n</role>\n<context>\nDưới đây là 4 điều khoản trích từ dự thảo hợp đồng giả lập:\n[dán dữ liệu mẫu ở trên]\n</context>\n<task>\nHãy rà soát và lập bảng 4 cột:\n| Điều khoản | Mức độ rủi ro (Cao/TB/Thấp) | Phân tích rủi ro cho nhà thầu nhôm kính | Phương án đề xuất thương lượng lại |\n</task>\n<constraints>\n- Chỉ đề xuất phương án để Giám đốc/Pháp chế xem xét; nhắc rõ không tự ý sửa và gửi trực tiếp cho khách.\n- Chú ý đặc biệt tới: tỷ lệ giữ bảo hành, mốc tính tiến độ (phải tính từ ngày chốt kích thước ô chờ thực tế + nhận tạm ứng), trần phạt, và loại trừ vỡ kính ngoại lực.\n</constraints>",
+        outcome: "Phát hiện đủ 4 bẫy hợp đồng kinh điển trong ngành nhôm kính và có câu chữ thương lượng lịch sự, chặt chẽ.",
+        pitfall: "Lỗi hay gặp: Nhân viên gửi thẳng bản AI viết cho khách mà không qua duyệt của Giám đốc/Pháp chế."
+      },
+      {
+        id: 5,
+        dept: "sxtc",
+        deptLabel: "Sản xuất Xưởng (KCS)",
+        badgeCls: "p3",
+        level: "Cơ bản • 15 phút",
+        title: "Tạo Phiếu Kiểm tra KCS Xuất xưởng & Đóng gói bằng Claude Artifacts",
+        scenario: "Xưởng thường xảy ra lỗi sót phụ kiện nhỏ (nắp thoát nước, vít inox, gioăng góc), trầy xước sơn khi vận chuyển hoặc nhầm mã cửa giữa các tầng. Quản đốc cần 1 mẫu Phiếu KCS 1 trang in đẹp, dễ tick tay tại xưởng.",
+        mockData: "[Dữ liệu mẫu thực hành]\n- Công trình: Nhà phố mẫu - Mã đơn SX-2026-08.\n- Sản phẩm xuất đợt 1: 4 bộ cửa đi mở quay, 6 bộ cửa sổ mở hất, 2 vách kính cố định.\n- Các lỗi xưởng hay bị khách phản hồi: Góc ép ke hở >0.5mm, xước bề mặt profile, quên tem dán mã vị trí cửa, thiếu nắp bịt lỗ khoan & chìa khóa dự phòng.",
+        prompt: "<role>\nBạn là Quản đốc Xưởng Sản xuất & Kiểm soát Chất lượng (KCS) cửa nhôm kính.\n</role>\n<context>\nThông tin đợt xuất xưởng mẫu: [dán dữ liệu mẫu ở trên].\n</context>\n<task>\nHãy tạo một Artifact HTML chuẩn in khổ A4: 'PHIẾU KIỂM TRA KCS & BÀN GIAO XUẤT XƯỞNG' gồm:\n1. Thông tin đơn hàng & mã công trình.\n2. Bảng checklist 12 điểm kiểm tra bắt buộc (Góc ép ke, Dung sai kích thước ±1mm, Gioăng EPDM, Bề mặt sơn, Phụ kiện & khóa test đóng mở, Tem nhãn mã cửa, Bọc xốp/màng PE chống xước, Phụ kiện rời đóng hộp niêm phong).\n3. Khu vực ký xác nhận 3 bên: Tổ trưởng SX – KCS Xưởng – Đội trưởng Vận chuyển/Thi công.\n</task>",
+        outcome: "1 mẫu Phiếu KCS chuyên nghiệp hiển thị ngay bên khung Artifact, có thể in ra giấy A4 dùng ngay tại xưởng.",
+        pitfall: "Lỗi hay gặp: Checklist quá dài (30–40 dòng) khiến công nhân xưởng ngại tick; nên giữ gọn 10–12 điểm trọng yếu nhất."
+      },
+      {
+        id: 6,
+        dept: "sxtc",
+        deptLabel: "Thi công & Hiện trạng",
+        badgeCls: "p3",
+        level: "Trung cấp • 20 phút",
+        title: "Lập Phiếu Khảo sát Ô chờ & Checklist An toàn Lắp đặt Vách cao",
+        scenario: "Đội thi công chuẩn bị đi đo đạc ô chờ thực tế và lên phương án lắp đặt công trình có vách kính thông tầng cao trên 5m. Cần bộ biểu mẫu chuẩn hóa để tránh sai số đo đạc và chặn sớm rủi ro mất an toàn lao động.",
+        mockData: "[Dữ liệu mẫu thực hành]\n- Hiện trạng công trình: Đã trát thô 80%, nền tầng 1 chưa cán cốt hoàn thiện (chưa có mực cốt ±0.000), khu vực thông tầng cao 6.2m chưa có giàn giáo chuẩn.\n- Yêu cầu thi công: Đo kích thước ô chờ chính xác để xưởng cắt nhôm, kiểm tra độ thẳng đứng tường/dầm và điều kiện thi công an toàn.",
+        prompt: "<role>\nBạn là Chỉ huy trưởng Thi công Nhôm Kính (có quyền CHẶN thi công nếu mất an toàn hoặc thiếu mặt bằng).\n</role>\n<context>\nHiện trạng giả lập: [dán dữ liệu mẫu ở trên].\n</context>\n<task>\n1. Liệt kê 6 hạng mục bắt buộc phải đo & xác nhận bằng văn bản với chủ nhà/nhà thầu xây dựng (cốt nền ±0.000, độ nghiêng ô chờ 3 điểm trên-giữa-dưới, kết cấu bắt vít tường gạch rỗng/bê tông, vị trí đường điện/ống nước âm tường).\n2. Lập Checklist 8 điều kiện An toàn Lao động bắt buộc cho thi công vách kính cao >5m (giàn giáo/xe nâng, dây đai an toàn, hít kính chân không kiểm tải, rào chắn phía dưới).\n3. Soạn mẫu 'Biên bản Tạm dừng / Chờ đủ điều kiện mặt bằng' lịch sự, chuyên nghiệp để bảo vệ đội thi công.\n</task>",
+        outcome: "Bộ phiếu khảo sát thực địa + tiêu chuẩn an toàn + mẫu biên bản xác nhận mặt bằng giảm 90% lỗi đo sai & tai nạn.",
+        pitfall: "Lỗi hay gặp: Thiếu xác nhận cốt nền hoàn thiện (±0.000) dẫn đến cửa làm xong bị kích gạch lát hoặc hở chân cửa."
+      },
+      {
+        id: 7,
+        dept: "ql",
+        deptLabel: "Hành chính & Kế toán",
+        badgeCls: "p4",
+        level: "Trung cấp • 15 phút",
+        title: "Kiểm soát chi phí công trình & Phát hiện lệch định mức / thiếu chứng từ",
+        scenario: "Kế toán công trình nhận bảng kê chi phí phát sinh trong tuần (vật tư phụ, keo silicone, vận chuyển, nhân công lắp đặt tăng ca) và cần rà soát nhanh khoản nào vượt dự toán hoặc thiếu hóa đơn/chứng từ duyệt chi.",
+        mockData: "[Dữ liệu mẫu thực hành — Bảng kê chi phí tuần giả lập (đơn vị: triệu đồng)]\n- Hạng mục 1: Keo silicone trung tính + vít inox | Dự toán: 8.5 | Thực chi: 11.2 | Chứng từ: Phiếu thu viết tay\n- Hạng mục 2: Thuê xe cẩu kính thông tầng | Dự toán: 6.0 | Thực chi: 6.0 | Chứng từ: Hóa đơn VAT + BB nghiệm thu ca máy\n- Hạng mục 3: Nhân công tăng ca lắp đặt | Dự toán: 10.0 | Thực chi: 14.5 | Chứng từ: Chưa có bảng chấm công xác nhận Chỉ huy trưởng\n- Hạng mục 4: Vật tư phụ phát sinh (keo bọt, gioăng) | Dự toán: 3.0 | Thực chi: 2.8 | Chứng từ: Hóa đơn bán lẻ + Phiếu xuất kho",
+        prompt: "<role>\nBạn là Kế toán trưởng doanh nghiệp sản xuất và thi công nhôm kính.\n</role>\n<context>\nBảng kê chi phí tuần giả lập:\n[dán dữ liệu mẫu ở trên]\n</context>\n<task>\n1. Tính % chênh lệch Thực chi vs Dự toán của từng hạng mục và tổng cộng.\n2. Phân loại từng khoản vào 3 nhóm: [Đủ điều kiện quyết toán] | [Cần bổ sung chứng từ] | [Cảnh báo vượt định mức >15% cần giải trình].\n3. Viết 3 câu hỏi ngắn gọn gửi Chỉ huy trưởng/Thủ kho để làm rõ các khoản bất thường.\n</task>\n<constraints>\n- Kiểm tra kỹ phép cộng/trừ số liệu. Không tự duyệt chi.\n</constraints>",
+        outcome: "Báo cáo kiểm soát chi phí rõ ràng, phát hiện ngay 2 khoản thiếu chứng từ & vượt định mức >30%.",
+        pitfall: "Lỗi hay gặp: Đưa file bảng lương/số liệu thuế thật của công ty lên bản AI miễn phí thay vì ẩn danh tên công trình & mã số thuế."
+      },
+      {
+        id: 8,
+        dept: "kd",
+        deptLabel: "Marketing & CSKH",
+        badgeCls: "p1",
+        level: "Cơ bản • 15 phút",
+        title: "Viết nội dung truyền thông Quiet Luxury & Kịch bản CSKH sau bàn giao",
+        scenario: "Đội Marketing & CSKH cần chuyển từ lối viết quảng cáo 'giá rẻ, xả kho' sang phong cách kiến trúc tinh tế (nhấn mạnh ánh sáng, cách âm, độ kín khít, bền vững) và chăm sóc khách hàng 6 tháng sau bàn giao để tăng tỷ lệ giới thiệu.",
+        mockData: "[Dữ liệu mẫu thực hành]\n- Dự án vừa bàn giao: Biệt thự hiện đại sử dụng hệ nhôm cao cấp sơn kháng muối, kính hộp cách âm và phụ kiện đồng bộ.\n- Thông điệp cốt lõi: Cửa không chỉ để đóng mở, mà là ranh giới điều hòa ánh sáng, tĩnh lặng và giữ giá trị kiến trúc hàng chục năm.\n- Mục tiêu CSKH: Nhắn tin hỏi thăm sau 6 tháng sử dụng, mời kiểm tra miễn phí bản lề/khóa/rãnh thoát nước trước mùa mưa bão.",
+        prompt: "<role>\nBạn là Giám đốc Nội dung Thương hiệu cho doanh nghiệp cửa vách nhôm kính phân khúc trung – cao cấp.\n</role>\n<context>\n[dán dữ liệu mẫu ở trên]\n</context>\n<task>\n1. Viết 1 bài đăng Facebook/Zalo khoảng 220 từ theo phong cách tinh tế (Quiet Luxury): tập trung vào trải nghiệm sống (yên tĩnh, kín nước mùa mưa, vận hành êm nhẹ), không dùng từ ngữ giật gân hay hô hào giảm giá.\n2. Viết 1 tin nhắn Zalo CSKH ngắn gọn (dưới 100 từ) gửi khách hàng sau 6 tháng bàn giao để hẹn lịch bảo trì miễn phí định kỳ.\n</task>\n<constraints>\n- Văn phong tiếng Việt tự nhiên, sang trọng, chân thành.\n- Chừa sẵn chỗ trống [Hotline / Tên công ty] để nhân sự điền.\n</constraints>",
+        outcome: "Bài viết nâng tầm hình ảnh thương hiệu + kịch bản CSKH thực tế giúp giữ chân khách cũ và tạo nguồn giới thiệu mới.",
+        pitfall: "Lỗi hay gặp: Để AI viết sáo rỗng đầy sáo ngữ ('đẳng cấp thượng lưu', 'hoàn hảo tuyệt đối') — cần dạy học viên cách tinh chỉnh giọng văn bằng Styles."
+      },
+      {
+        id: 9,
+        dept: "ql",
+        deptLabel: "Quản lý & Vận hành",
+        badgeCls: "p4",
+        level: "Nâng cao • 20 phút",
+        title: "Đóng gói SOP công trình nhôm kính thành Claude Project & SKILL.md",
+        scenario: "Mỗi công trình phải đi qua 5 bộ phận (Kinh doanh → Kỹ thuật → Sản xuất → Thi công → Kế toán) nên rất hay bị tam sao thất bản hoặc sót hồ sơ bàn giao giữa các khâu. Quản lý muốn đóng gói quy trình chuẩn thành 1 Skill dùng chung cho cả công ty.",
+        mockData: "[Dữ liệu mẫu thực hành — 5 chốt bàn giao bắt buộc]\n- Chốt 1 (KD → KT): Bản vẽ kiến trúc + Nhu cầu khách + Hợp đồng đã ký.\n- Chốt 2 (KT → SX): Bản vẽ Shopdrawing đã duyệt + Phiếu đo ô chờ thực tế + Bảng cắt tối ưu.\n- Chốt 3 (SX → TC): Phiếu KCS xuất xưởng đủ chữ ký + Danh mục đóng gói theo tầng.\n- Chốt 4 (TC → KH): Biên bản nghiệm thu vận hành & thử nước + Hướng dẫn sử dụng/bảo trì.\n- Chốt 5 (TC → Kế toán): Hồ sơ hoàn công + Phiếu phát sinh có chữ ký chủ đầu tư.",
+        prompt: "<role>\nBạn là Chuyên gia Chuẩn hóa Quy trình Vận hành (SOP) & Thiết kế Agent Skills trên Claude.\n</role>\n<context>\n5 chốt bàn giao nội bộ ngành nhôm kính:\n[dán dữ liệu mẫu ở trên]\n</context>\n<task>\nHãy viết một file hướng dẫn SKILL.md hoàn chỉnh (gọn, rõ ràng) tên là 'kiem-soat-ban-giao-cong-trinh' để bất kỳ quản lý hay điều phối nào chỉ cần dán tình trạng hiện tại của công trình, Claude sẽ:\n1. Xác định công trình đang ở Chốt nào (1–5).\n2. Kiểm tra thiếu chứng từ/đầu việc nào bắt buộc phải bổ sung.\n3. Phát cảnh báo 'CHẶN CHUYỂN KHÂU' nếu thiếu hồ sơ an toàn hoặc thiếu chữ ký chốt kích thước.\n4. Xuất 1 thông báo giao việc ngắn gọn gửi đúng phòng ban phụ trách.\n</task>",
+        outcome: "1 file SKILL.md / Custom Instructions dùng thật trong Claude Projects cho ban điều phối công trình.",
+        pitfall: "Lỗi hay gặp: Viết SOP quá chung chung không có 'điều kiện chặn' (Gatekeeper) nên AI dễ bỏ qua lỗi thiếu hồ sơ."
+      },
+      {
+        id: 10,
+        dept: "ql",
+        deptLabel: "Capstone • Tất cả Phòng ban",
+        badgeCls: "p4",
+        level: "Nâng cao • 20 phút",
+        title: "Tạo Công cụ Tính diện tích & Theo dõi Tiến độ 5 Khâu bằng Claude Artifacts",
+        scenario: "Bài tập tổng kết cuối khóa giúp nhân sự ngành nhôm kính (không biết lập trình) tự tay tạo ra 1 ứng dụng web mini chạy ngay trên trình duyệt để nhập danh sách cửa (Rộng × Cao × SL), tự tính tổng m² kính/cửa và theo dõi trạng thái 5 công đoạn công trình.",
+        mockData: "[Dữ liệu mẫu thực hành để test ứng dụng]\n- D1: 3200 x 2600 mm | SL: 1 | Trạng thái: Đang gia công\n- D2: 1600 x 2400 mm | SL: 3 | Trạng thái: Đã KCS\n- S1: 1200 x 1400 mm | SL: 6 | Trạng thái: Đang lắp đặt\n- V1: 2800 x 6200 mm | SL: 1 | Trạng thái: Chờ khảo sát ô chờ",
+        prompt: "<role>\nBạn là Kỹ sư thiết kế giao diện ứng dụng công cụ văn phòng thực dụng, dễ dùng trên cả điện thoại và máy tính.\n</role>\n<task>\nHãy tạo một Artifact HTML/CSS/JS độc lập: 'BẢNG TÍNH KHỐI LƯỢNG & THEO DÕI TIẾN ĐỘ CÔNG TRÌNH NHÔM KÍNH' với các chức năng:\n1. Form thêm nhanh mã cửa (Mã cửa, Rộng mm, Cao mm, Số lượng, Trạng thái 5 bước: Khảo sát / Thiết kế / Gia công / Lắp đặt / Nghiệm thu).\n2. Nạp sẵn 4 dòng dữ liệu mẫu [dán dữ liệu mẫu ở trên] để xem thử ngay.\n3. Tự động tính diện tích từng mã (m²), Tổng số bộ, Tổng diện tích (m²) và thanh tiến độ % hoàn thành.\n4. Nút xuất bảng tổng hợp sang định dạng CSV để mở bằng Excel.\n</task>\n<constraints>\n- Giao diện tiếng Việt sạch sẽ, nút bấm rõ ràng, không dùng thư viện nặng bên ngoài.\n</constraints>",
+        outcome: "Mỗi học viên tự tay xuất bản được 1 công cụ thực tế mang về dùng ngay tại công ty — tạo khoảnh khắc 'Wow!' bùng nổ cuối khóa.",
+        pitfall: "Lỗi hay gặp: Nhồi quá nhiều tính năng (như tính giá thành phức tạp, tính tối ưu cắt thanh 6m) vào 1 lần prompt — hãy hướng dẫn học viên làm bản đơn giản chạy chuẩn trước rồi nâng cấp dần."
+      }
+    ];
+
+    // =========================================================================
     // STATE MANAGEMENT (LocalStorage — Works Offline on Any Device)
     // =========================================================================
     const STORAGE_KEY = "claude_mastery_60_v1";
@@ -1818,6 +1991,7 @@ Hãy thực hiện chính xác 3 bước sau:
       completed: {},
       starred: {},
       notes: {},
+      labsDone: {},
       theme: "light"
     };
 
@@ -1830,6 +2004,8 @@ Hãy thực hiện chính xác 3 bước sau:
     let activeStatus = "all";
     let searchQuery = "";
     let openDays = new Set([1]);
+    let activeLabDept = "all";
+    let openLabs = new Set([1]);
 
     function saveState() {
       try {
@@ -1974,7 +2150,7 @@ Hãy thực hiện chính xác 3 bước sau:
 
               <div class="resource-row">
                 ${isInternalLink
-                  ? `<button class="res-link doc" onclick="switchView('trainer')">📘 ${escapeHtml(item.doc.label)}</button>`
+                  ? `<button class="res-link doc" onclick="switchView('${item.doc.url.replace('#view-', '')}')">📘 ${escapeHtml(item.doc.label)}</button>`
                   : `<a class="res-link doc" href="${item.doc.url}" target="_blank" rel="noopener">📘 Tài liệu: ${escapeHtml(item.doc.label)} ↗</a>`
                 }
                 <a class="res-link video" href="${item.video.url}" target="_blank" rel="noopener">🎬 Video: ${escapeHtml(item.video.label)} ↗</a>
@@ -2036,6 +2212,121 @@ Hãy thực hiện chính xác 3 bước sau:
     function copyDayPrompt(day) {
       const item = CURRICULUM.find(d => d.day === day);
       if (item) copyText(item.prompt, `Đã sao chép Prompt Ngày ${day}! Dán vào Claude.ai ngay.`);
+    }
+
+    // =========================================================================
+    // RENDER & INTERACTIONS: 10 ALUMINUM & GLASS LABS
+    // =========================================================================
+    function renderAluLabs() {
+      const container = document.getElementById("labsList");
+      if (!container) return;
+      if (!state.labsDone) state.labsDone = {};
+
+      const doneTotal = ALUGLASS_LABS.filter(l => state.labsDone[l.id]).length;
+      const badge = document.getElementById("labsProgressBadge");
+      if (badge) badge.textContent = `✓ ${doneTotal}/${ALUGLASS_LABS.length} Lab đã thực hành`;
+
+      const filtered = ALUGLASS_LABS.filter(l => activeLabDept === "all" || l.dept === activeLabDept);
+
+      container.innerHTML = filtered.map(lab => {
+        const isDone = !!state.labsDone[lab.id];
+        const isOpen = openLabs.has(lab.id);
+        return `
+          <article class="day-card ${isDone ? "completed" : ""} ${isOpen ? "open" : ""}" id="lab-${lab.id}">
+            <div class="day-header" onclick="toggleLabOpen(${lab.id})">
+              <button class="check-btn" title="Đánh dấu đã thực hành Lab này" onclick="event.stopPropagation(); toggleLabDone(${lab.id})">${isDone ? "✓" : ""}</button>
+              <span class="day-num">LAB ${String(lab.id).padStart(2, "0")}</span>
+              <div class="day-title-wrap">
+                <div class="day-title">${escapeHtml(lab.title)}</div>
+                <div class="day-sub">
+                  <span class="badge-mini ${lab.badgeCls}">${escapeHtml(lab.deptLabel)}</span>
+                  <span>⏱ ${escapeHtml(lab.level)}</span>
+                </div>
+              </div>
+              <div class="day-actions">
+                <span class="chevron">▼</span>
+              </div>
+            </div>
+
+            <div class="day-body">
+              <div class="time-blocks">
+                <div class="t-block">
+                  <div class="t-block-head tb-1"><span>🏢 Tình huống thực tế</span></div>
+                  <p>${escapeHtml(lab.scenario)}</p>
+                </div>
+                <div class="t-block">
+                  <div class="t-block-head tb-3"><span>✅ Thành phẩm học viên nộp</span></div>
+                  <p>${escapeHtml(lab.outcome)}</p>
+                </div>
+                <div class="t-block">
+                  <div class="t-block-head tb-2"><span>⚠️ Lỗi phổ biến cần nhắc</span></div>
+                  <p>${escapeHtml(lab.pitfall)}</p>
+                </div>
+              </div>
+
+              <div class="prompt-box" style="background:var(--bg-subtle);">
+                <div class="prompt-head">
+                  <span>📄 Dữ liệu mẫu thực hành Lab ${lab.id} (Giả lập — An toàn bảo mật)</span>
+                  <button class="copy-btn" onclick="copyLabField(${lab.id}, 'mockData')">Sao chép dữ liệu</button>
+                </div>
+                <div class="prompt-text">${escapeHtml(lab.mockData)}</div>
+              </div>
+
+              <div class="prompt-box">
+                <div class="prompt-head">
+                  <span>💬 Prompt mẫu chuẩn XML cho học viên Lab ${lab.id}</span>
+                  <button class="copy-btn" onclick="copyLabField(${lab.id}, 'prompt')">Sao chép Prompt</button>
+                </div>
+                <div class="prompt-text">${escapeHtml(lab.prompt)}</div>
+              </div>
+
+              <div class="day-footer-actions">
+                <a class="btn btn-secondary" style="padding:8px 14px; font-size:0.83rem;" href="https://claude.ai" target="_blank" rel="noopener">⚡ Mở Claude.ai chạy thử Lab ${lab.id} ↗</a>
+                <button class="btn ${isDone ? "btn-secondary" : "btn-primary"}" style="padding:8px 16px; font-size:0.83rem;" onclick="toggleLabDone(${lab.id})">
+                  ${isDone ? "✓ Đã thực hành Lab này (Bỏ chọn)" : "✓ Đánh dấu đã thực hành Lab " + lab.id}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function toggleLabOpen(id) {
+      if (openLabs.has(id)) openLabs.delete(id);
+      else openLabs.add(id);
+      renderAluLabs();
+    }
+
+    function toggleLabDone(id) {
+      if (!state.labsDone) state.labsDone = {};
+      state.labsDone[id] = !state.labsDone[id];
+      saveState();
+      renderAluLabs();
+      if (state.labsDone[id]) showToast(`🪟 Đã đánh dấu thực hành xong Lab ${id}/10!`);
+    }
+
+    function copyLabField(id, field) {
+      const lab = ALUGLASS_LABS.find(l => l.id === id);
+      if (!lab) return;
+      const label = field === "mockData" ? `Dữ liệu mẫu Lab ${id}` : `Prompt mẫu Lab ${id}`;
+      copyText(lab[field], `Đã sao chép ${label}!`);
+    }
+
+    function exportAluLabsMarkdown() {
+      let md = `# BỘ 10 BÀI TẬP THỰC HÀNH (HANDS-ON LABS) ĐÀO TẠO CLAUDE CHO NHÂN SỰ NGÀNH NHÔM KÍNH\n\n`;
+      md += `> **Lưu ý bảo mật:** Toàn bộ số liệu trong 10 bài tập là dữ liệu mẫu giả lập phục vụ đào tạo. Không dán bảng giá gốc, chiết khấu NCC hay hồ sơ khách hàng chưa ẩn danh lên bản AI công cộng.\n\n---\n\n`;
+      ALUGLASS_LABS.forEach(lab => {
+        md += `## LAB ${String(lab.id).padStart(2, "0")}: ${lab.title}\n`;
+        md += `- **Phòng ban / Đối tượng:** ${lab.deptLabel} (${lab.level})\n`;
+        md += `- **Tình huống thực tế:** ${lab.scenario}\n`;
+        md += `- **Thành phẩm đạt chuẩn:** ${lab.outcome}\n`;
+        md += `- **Lỗi cần tránh:** ${lab.pitfall}\n\n`;
+        md += `### Dữ liệu mẫu thực hành\n\`\`\`text\n${lab.mockData}\n\`\`\`\n\n`;
+        md += `### Prompt mẫu chuẩn XML\n\`\`\`xml\n${lab.prompt}\n\`\`\`\n\n---\n\n`;
+      });
+      downloadFile("10-lab-dao-tao-claude-nganh-nhom-kinh.md", md, "text/markdown;charset=utf-8");
+      showToast("🪟 Đã xuất trọn bộ 10 Lab Nhôm Kính (.md) để mang đi dạy!");
     }
 
     function copyText(text, msg) {
@@ -2186,6 +2477,7 @@ Hãy thực hiện chính xác 3 bước sau:
           saveState();
           applyTheme();
           renderDays();
+          renderAluLabs();
           showToast("✅ Đã khôi phục tiến độ và ghi chú thành công!");
         } catch (err) {
           showToast("⚠️ File sao lưu không hợp lệ.");
@@ -2228,11 +2520,19 @@ Hãy thực hiện chính xác 3 bước sau:
       });
     });
 
-    document.querySelectorAll(".chip").forEach(chip => {
+    document.querySelectorAll("#view-roadmap .chip").forEach(chip => {
       chip.addEventListener("click", () => {
         activeStatus = chip.dataset.status;
-        document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.status === activeStatus));
+        document.querySelectorAll("#view-roadmap .chip").forEach(c => c.classList.toggle("active", c.dataset.status === activeStatus));
         renderDays();
+      });
+    });
+
+    document.querySelectorAll("#labDeptFilters .chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        activeLabDept = chip.dataset.dept;
+        document.querySelectorAll("#labDeptFilters .chip").forEach(c => c.classList.toggle("active", c.dataset.dept === activeLabDept));
+        renderAluLabs();
       });
     });
 
@@ -2273,6 +2573,7 @@ Hãy thực hiện chính xác 3 bước sau:
     applyTheme();
     updateStats();
     renderDays();
+    renderAluLabs();
     updateTimerUI();
   </script>
 </body>
