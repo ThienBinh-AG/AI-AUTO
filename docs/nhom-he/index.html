@@ -479,6 +479,8 @@
     }
     tr:last-child td { border-bottom: none; }
     tbody tr:hover { background: #f6fcf9; }
+    tbody tr.row-selected { background: #ecfdf5; }
+    tbody tr.row-selected:hover { background: #dcfce7; }
 
     .code-tag {
       font-family: var(--font-mono);
@@ -500,8 +502,31 @@
       font-family: var(--font-mono);
       font-size: 0.82rem;
       text-align: center;
+      font-weight: 700;
     }
-    .add-row-box { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .qty-inline.in-order {
+      border-color: var(--dino);
+      background: #fff;
+      color: var(--dino-dark);
+    }
+    .step-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      line-height: 1;
+    }
+    .step-btn:hover { border-color: var(--dino); color: var(--dino); background: var(--dino-soft); }
+    .add-row-box { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .code-input-row { display: flex; gap: 6px; align-items: center; }
+    .code-input-row input { flex: 1; font-family: var(--font-mono); font-weight: 700; color: var(--brand-dark); }
 
     /* COMPARE */
     .compare-picker {
@@ -911,12 +936,15 @@
         <h3>📋 Thông tin Đơn hàng &amp; Công trình</h3>
         <div class="form-grid">
           <div class="field">
-            <label for="ordCode">Mã đơn hàng</label>
-            <input id="ordCode" type="text" oninput="saveOrderMeta()" />
+            <label for="ordCode">Số đơn hàng (yymmdd-TT)</label>
+            <div class="code-input-row">
+              <input id="ordCode" type="text" placeholder="261229-01" oninput="saveOrderMeta()" />
+              <button class="btn btn-outline btn-sm" type="button" title="Tăng số thứ tự đơn hàng mới" onclick="startNewOrder(false)">+ Số mới</button>
+            </div>
           </div>
           <div class="field">
             <label for="ordDate">Ngày lập đơn</label>
-            <input id="ordDate" type="date" oninput="saveOrderMeta()" />
+            <input id="ordDate" type="date" onchange="onOrderDateChange()" />
           </div>
           <div class="field">
             <label for="ordProject">Tên Công trình / Khách hàng</label>
@@ -956,7 +984,10 @@
       <div class="panel">
         <h3>
           <span>📦 Danh sách Mã Sản Phẩm DINOSTAR Trong Đơn</span>
-          <button class="btn btn-danger btn-sm" onclick="clearOrder()">🗑 Xóa trống giỏ</button>
+          <div style="display:flex; gap:7px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="startNewOrder(true)">➕ Tạo đơn mới (tăng số TT)</button>
+            <button class="btn btn-danger btn-sm" onclick="clearOrder()">🗑 Xóa trống giỏ</button>
+          </div>
         </h3>
 
         <div id="orderTableContainer"></div>
@@ -1076,23 +1107,66 @@
     const SHEETS = window.DINOSTAR_SHEETS || [];
 
     // =========================================================================
-    // STATE & LOCAL STORAGE
+    // STATE & LOCAL STORAGE + ORDER NUMBERING (yymmdd-NN)
     // =========================================================================
     const STORE_KEY = "tbg_dinostar_order_v1";
+    const SEQ_KEY = "tbg_dinostar_seq_v1";
     let activeSystemFilter = "all";
     let activeCatFilter = "all";
     let profileSearch = "";
     let selectedCompareSystems = ["Hệ ND-XF55", "Hệ ND-XF93", "Hệ ND-55 Vát cạnh", "Mặt dựng ND-XF65", "Cửa Thủy Lực"];
 
-    function todayISO() { return new Date().toISOString().slice(0, 10); }
-    function defaultOrderCode() {
+    function todayISO() {
       const d = new Date();
-      return `DH-DINO-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}-01`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function formatDateYYMMDD(isoDate) {
+      const parts = String(isoDate || todayISO()).split("-");
+      if (parts.length === 3 && parts[0].length === 4) {
+        return parts[0].slice(2) + parts[1].padStart(2, "0") + parts[2].padStart(2, "0");
+      }
+      const d = new Date();
+      return String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+    }
+
+    function loadSeqMap() {
+      try { return JSON.parse(localStorage.getItem(SEQ_KEY) || "{}") || {}; } catch (e) { return {}; }
+    }
+    function saveSeqMap(map) {
+      try { localStorage.setItem(SEQ_KEY, JSON.stringify(map)); } catch (e) {}
+    }
+
+    function recordOrderSeq(codeStr) {
+      const m = /^(\d{6})-(\d+)$/.exec(String(codeStr || "").trim());
+      if (!m) return;
+      const map = loadSeqMap();
+      const num = parseInt(m[2], 10);
+      if (!map[m[1]] || num > map[m[1]]) {
+        map[m[1]] = num;
+        saveSeqMap(map);
+      }
+    }
+
+    function allocateOrderCode(isoDate, increment) {
+      const prefix = formatDateYYMMDD(isoDate);
+      const map = loadSeqMap();
+      let seq = map[prefix] || 0;
+      if (increment || seq === 0) {
+        seq = seq + 1;
+        map[prefix] = seq;
+        saveSeqMap(map);
+      }
+      return `${prefix}-${String(seq).padStart(2, "0")}`;
+    }
+
+    function defaultOrderCode(isoDate) {
+      return allocateOrderCode(isoDate || todayISO(), false);
     }
 
     let orderState = {
       meta: {
-        code: defaultOrderCode(),
+        code: defaultOrderCode(todayISO()),
         date: todayISO(),
         project: "",
         phone: "",
@@ -1113,6 +1187,13 @@
         if (Array.isArray(parsed.items)) orderState.items = parsed.items;
       }
     } catch (e) {}
+
+    // Auto-migrate legacy order codes (e.g. DH-DINO-...) to yymmdd-NN format
+    if (!/^\d{6}-\d{2,}$/.test(orderState.meta.code || "")) {
+      orderState.meta.code = defaultOrderCode(orderState.meta.date || todayISO());
+    } else {
+      recordOrderSeq(orderState.meta.code);
+    }
 
     function persistOrder() {
       try { localStorage.setItem(STORE_KEY, JSON.stringify(orderState)); } catch (e) {}
@@ -1182,8 +1263,19 @@
         const barW = p.weight != null ? `${(p.weight * defaultLen).toFixed(2)} kg` : "—";
         const inCart = orderState.items.find(it => it.code === p.code && it.page === p.page);
         const inputId = `qty-dino-${idx}`;
+        const orderCell = inCart
+          ? `<div class="add-row-box">
+               <button class="step-btn" title="Giảm 1 cây" onclick="stepCatalogQty('${esc(p.code)}', ${p.page}, -1)">−</button>
+               <input id="${inputId}" class="qty-inline in-order" type="number" min="1" value="${inCart.qty}" title="Sửa số cây trực tiếp" aria-label="Số cây trong đơn" oninput="setCatalogQty('${esc(p.code)}', ${p.page}, this.value)" />
+               <button class="step-btn" title="Tăng 1 cây" onclick="stepCatalogQty('${esc(p.code)}', ${p.page}, 1)">+</button>
+               <button class="btn btn-danger btn-sm" title="Bỏ chọn khỏi đơn hàng" onclick="deselectCatalogProfile('${esc(p.code)}', ${p.page})">✕ Bỏ chọn</button>
+             </div>`
+          : `<div class="add-row-box">
+               <input id="${inputId}" class="qty-inline" type="number" min="1" value="1" aria-label="Số cây" />
+               <button class="btn btn-primary btn-sm" onclick="addProfileToOrder('${esc(p.code)}', ${p.page}, '${inputId}')">+ Chọn</button>
+             </div>`;
         return `
-          <tr>
+          <tr class="${inCart ? "row-selected" : ""}">
             <td><span class="code-tag">${esc(p.code)}</span></td>
             <td>
               <strong>${esc(p.name)}</strong>
@@ -1196,14 +1288,7 @@
             <td>
               <button class="btn btn-outline btn-sm" onclick="openProfileDrawing('${esc(p.code)}', ${p.page})" title="Phóng to bản vẽ mặt cắt gốc">📐 Mặt cắt</button>
             </td>
-            <td>
-              <div class="add-row-box">
-                <input id="${inputId}" class="qty-inline" type="number" min="1" value="1" aria-label="Số cây" />
-                <button class="btn ${inCart ? "btn-navy" : "btn-primary"} btn-sm" onclick="addProfileToOrder('${esc(p.code)}', ${p.page}, '${inputId}')">
-                  ${inCart ? `✓ +Thêm (${inCart.qty})` : "+ Chọn"}
-                </button>
-              </div>
-            </td>
+            <td>${orderCell}</td>
           </tr>
         `;
       }).join("");
@@ -1272,7 +1357,7 @@
                   <th>Tỷ trọng</th>
                   <th>KL 1 cây (${defaultLen}m)</th>
                   <th>Mặt cắt</th>
-                  <th>Chọn đặt hàng (cây)</th>
+                  <th>Đặt hàng (cây)</th>
                 </tr>
               </thead>
               <tbody>
@@ -1527,6 +1612,66 @@
       showToast(`✓ Đã thêm ${addQty} cây [${p.code}] (DINOSTAR) vào đơn hàng!`);
     }
 
+    function setCatalogQty(code, page, rawVal) {
+      const it = orderState.items.find(x => x.code === code && x.page === page);
+      if (!it) return;
+      if (rawVal === "") return;
+      const n = parseInt(rawVal, 10);
+      if (isNaN(n)) return;
+      if (n <= 0) {
+        deselectCatalogProfile(code, page);
+        return;
+      }
+      it.qty = n;
+      persistOrder();
+    }
+
+    function stepCatalogQty(code, page, delta) {
+      const it = orderState.items.find(x => x.code === code && x.page === page);
+      if (!it) return;
+      const next = it.qty + delta;
+      if (next <= 0) {
+        deselectCatalogProfile(code, page);
+        return;
+      }
+      it.qty = next;
+      persistOrder();
+      renderDinostarCatalog();
+    }
+
+    function deselectCatalogProfile(code, page) {
+      orderState.items = orderState.items.filter(x => !(x.code === code && x.page === page));
+      persistOrder();
+      renderDinostarCatalog();
+      showToast(`Đã bỏ chọn [${code}] khỏi đơn hàng.`);
+    }
+
+    function startNewOrder(clearItemsToo) {
+      if (clearItemsToo && orderState.items.length > 0) {
+        if (!confirm("Tạo đơn hàng mới với số thứ tự tăng dần và xóa danh sách mã hiện tại?")) return;
+        orderState.items = [];
+      }
+      const dateVal = (document.getElementById("ordDate") && document.getElementById("ordDate").value) || todayISO();
+      orderState.meta.date = dateVal;
+      orderState.meta.code = allocateOrderCode(dateVal, true);
+      persistOrder();
+      hydrateOrderForm();
+      renderOrderTable();
+      renderDinostarCatalog();
+      showToast(`🧾 Đã cấp số đơn hàng mới: ${orderState.meta.code}`);
+    }
+
+    function onOrderDateChange() {
+      const newDate = document.getElementById("ordDate").value || todayISO();
+      orderState.meta.date = newDate;
+      const prefix = formatDateYYMMDD(newDate);
+      if (!String(orderState.meta.code || "").startsWith(prefix + "-")) {
+        orderState.meta.code = allocateOrderCode(newDate, false);
+        document.getElementById("ordCode").value = orderState.meta.code;
+      }
+      saveOrderMeta();
+    }
+
     function addCustomOrderLine() {
       orderState.items.push({
         uid: Date.now() + "_custom",
@@ -1599,6 +1744,7 @@
         defaultColor: document.getElementById("ordDefaultColor").value.trim(),
         note: document.getElementById("ordNote").value.trim()
       };
+      recordOrderSeq(orderState.meta.code);
       persistOrder();
     }
 
