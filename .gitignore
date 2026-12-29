@@ -31,6 +31,7 @@ node_modules/
 
 # Kho tư liệu gốc dung lượng lớn (không push lên GitHub để tránh vượt quota)
 NKTHIENBINH/
+NHOM HE/
 *.rar
 *.zip
 *.dwg

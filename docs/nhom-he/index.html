@@ -1,0 +1,2235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiên Bình — Catalog 9 Hãng Nhôm Hệ, So Sánh Thông Số & Tạo Đơn Hàng</title>
+  <meta name="description" content="Hệ thống tra cứu Catalog 9 hãng nhôm hệ (Alvero, Xingfa Class A, Rolan, Vasco, Xingfa Quảng Đông, Dinostar, Trường Thành, BossWindow, Hyundai), so sánh thông số kỹ thuật và lập đơn hàng vật tư in & lưu về máy." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand: #003c75;
+      --brand-dark: #002347;
+      --brand-light: #0058ab;
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --subtle: #edf2f7;
+      --border: #dde4ee;
+      --border-strong: #c2cedf;
+      --gold: #c99a2e;
+      --gold-soft: #fdf6e4;
+      --green: #0f766e;
+      --green-soft: #e6f6f4;
+      --red: #be123c;
+      --red-soft: #ffe4ea;
+      --blue-soft: #e8f1fb;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 44px rgba(0, 35, 71, 0.14);
+      --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-display: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 92px;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      background: var(--brand-dark);
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      padding: 7px 20px;
+    }
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .topbar a { color: #f8fafc; text-decoration: none; font-weight: 600; }
+    .topbar a:hover { color: #facc15; }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
+      border: 1.5px solid var(--gold);
+      flex-shrink: 0;
+    }
+    .brand-title { font-weight: 800; font-size: 0.98rem; line-height: 1.15; color: var(--brand-dark); }
+    .brand-sub { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+
+    .nav-tabs {
+      display: flex;
+      gap: 5px;
+      background: var(--subtle);
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+    }
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s;
+      white-space: nowrap;
+    }
+    .nav-tab.active {
+      background: var(--brand);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+    .cart-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold);
+      color: var(--brand-dark);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .cart-pill:hover { transform: translateY(-1px); background: #faecc6; }
+    .cart-badge {
+      background: var(--brand);
+      color: #fff;
+      font-size: 0.74rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand) 60%, #0d4f8b 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 30px 32px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-lg);
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(201, 154, 46, 0.22);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: #fde68a;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 2.8vw, 2.25rem);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      color: #dbeafe;
+      font-size: 0.92rem;
+      max-width: 62ch;
+      margin-bottom: 16px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .h-stat {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+    .h-stat strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      color: #fde68a;
+      line-height: 1.15;
+    }
+    .h-stat span { font-size: 0.74rem; color: #e2e8f0; }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-primary:hover { background: var(--brand-light); }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-gold:hover { background: #b18422; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-green:hover { background: #0c5e57; }
+    .btn-outline { background: var(--card); color: var(--ink); border-color: var(--border-strong); }
+    .btn-outline:hover { border-color: var(--brand); color: var(--brand); }
+    .btn-danger { background: var(--red-soft); color: var(--red); border-color: #fecdd3; }
+    .btn-danger:hover { background: #fecdd3; }
+    .btn-sm { padding: 5px 10px; font-size: 0.77rem; border-radius: 7px; }
+
+    /* BRAND SELECTOR GRID */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: var(--brand-dark);
+    }
+    .section-head p { font-size: 0.85rem; color: var(--muted); }
+
+    .brand-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .brand-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 13px 14px;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.16s;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .brand-card:hover { border-color: var(--brand-light); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .brand-card.active {
+      border-color: var(--brand);
+      background: linear-gradient(145deg, #ffffff 0%, #eef5fc 100%);
+      box-shadow: 0 0 0 3px rgba(0, 60, 117, 0.12);
+    }
+    .brand-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .brand-card h3 { font-size: 0.94rem; font-weight: 800; color: var(--brand-dark); }
+    .tier-badge {
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .tier-lux { background: var(--gold-soft); color: #92660d; }
+    .tier-pro { background: var(--blue-soft); color: var(--brand); }
+    .tier-std { background: var(--green-soft); color: var(--green); }
+    .brand-card small { font-size: 0.76rem; color: var(--muted); line-height: 1.35; }
+    .brand-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-2);
+      margin-top: 2px;
+    }
+
+    /* BRAND LANDING DETAIL CARD */
+    .brand-detail {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 22px;
+    }
+    .bd-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .bd-header h2 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      color: var(--brand-dark);
+      margin-bottom: 4px;
+    }
+    .bd-origin { font-size: 0.86rem; color: var(--muted); font-weight: 600; }
+    .bd-source {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 0.76rem;
+      color: var(--ink-2);
+      font-family: var(--font-mono);
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .spec-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 13px;
+    }
+    .spec-item label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .spec-item div { font-size: 0.86rem; font-weight: 700; color: var(--ink); }
+
+    /* FILTER TOOLBAR */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink-2);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .search-input {
+      min-width: 240px;
+      flex: 1;
+      max-width: 360px;
+      padding: 8px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      background: var(--card);
+      color: var(--ink);
+    }
+    .search-input:focus { outline: none; border-color: var(--brand); }
+
+    /* DATA TABLES */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: var(--subtle);
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #f8fbff; }
+
+    .code-tag {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--brand-dark);
+      background: var(--blue-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      white-space: nowrap;
+    }
+    .num { font-family: var(--font-mono); font-weight: 600; white-space: nowrap; }
+    .qty-inline {
+      width: 60px;
+      padding: 4px 6px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      text-align: center;
+    }
+    .add-row-box { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+
+    /* COMPARE VIEW */
+    .compare-picker {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    .compare-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .chk-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--card);
+      user-select: none;
+    }
+    .chk-pill.checked {
+      background: var(--blue-soft);
+      border-color: var(--brand);
+      color: var(--brand-dark);
+    }
+    .sticky-col th:first-child,
+    .sticky-col td:first-child {
+      position: sticky;
+      left: 0;
+      background: var(--subtle);
+      font-weight: 800;
+      color: var(--brand-dark);
+      min-width: 175px;
+      z-index: 2;
+      border-right: 1px solid var(--border-strong);
+    }
+
+    /* ORDER BUILDER */
+    .order-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel h3 {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      color: var(--brand-dark);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--ink);
+      background: #fff;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--brand);
+    }
+    .summary-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .sum-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+    .sum-box small { display: block; font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .sum-box strong { font-family: var(--font-display); font-size: 1.35rem; color: var(--brand-dark); }
+    .order-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* FLOATING CART BAR */
+    .floating-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      z-index: 95;
+      background: var(--brand-dark);
+      color: #fff;
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 10px 18px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      max-width: calc(100vw - 24px);
+    }
+    .floating-bar.hidden { display: none; }
+    .fb-info { font-size: 0.84rem; }
+    .fb-info strong { color: #fde68a; font-family: var(--font-mono); }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      right: 20px;
+      top: 76px;
+      background: var(--brand-dark);
+      color: #fff;
+      border-left: 4px solid var(--gold);
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: all 0.22s;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* PRINT SHEET (Hidden on screen, visible on @media print) */
+    #printSheet { display: none; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 22px 18px; }
+      .summary-cards { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .nav-tabs { width: 100%; overflow-x: auto; }
+      .brand-grid { grid-template-columns: 1fr 1fr; }
+      .summary-cards { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; color: #000; }
+      .topbar, .navbar, .container, .floating-bar, .toast { display: none !important; }
+      #printSheet {
+        display: block !important;
+        font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+        color: #111;
+        padding: 8mm;
+      }
+      .ps-head {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 2px solid #003c75;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+      .ps-title { text-align: center; margin: 14px 0; }
+      .ps-title h1 { font-size: 18pt; color: #003c75; letter-spacing: 0.03em; }
+      .ps-meta {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px 20px;
+        font-size: 9.5pt;
+        margin-bottom: 14px;
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        padding: 10px 12px;
+        border-radius: 6px;
+      }
+      .ps-table { width: 100%; border-collapse: collapse; font-size: 9pt; margin-bottom: 14px; }
+      .ps-table th, .ps-table td { border: 1px solid #94a3b8; padding: 6px 7px; text-align: left; }
+      .ps-table th { background: #e2e8f0; font-weight: 700; }
+      .ps-summary {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 20px;
+        font-size: 10pt;
+      }
+      .ps-summary table { width: 320px; border-collapse: collapse; }
+      .ps-summary td { padding: 5px 8px; border-bottom: 1px solid #cbd5e1; }
+      .ps-signs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        text-align: center;
+        margin-top: 28px;
+        font-size: 9.5pt;
+      }
+      .ps-signs .sig-space { height: 68px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div><strong>THIÊN BÌNH</strong> — Cửa Vách Nhôm Kính • "Vững bền kiến trúc — Nâng tầm không gian" • MST: 0107414620</div>
+      <div style="display:flex; gap:16px; align-items:center;">
+        <span>📞 Hotline Kỹ Thuật: <a href="tel:0822121111">0822.121.111</a></span>
+        <a href="../index.html">← Trang chủ Thiên Bình</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#" onclick="switchView('catalog'); return false;">
+        <div class="brand-logo">TBG</div>
+        <div>
+          <div class="brand-title">CATALOG NHÔM HỆ &amp; ĐẶT HÀNG</div>
+          <div class="brand-sub">Dữ liệu trích xuất trực tiếp từ 9 Catalogue gốc tại NHOM HE</div>
+        </div>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Điều hướng chính">
+        <button class="nav-tab active" data-view="catalog">📚 Hãng &amp; Hệ Nhôm (9)</button>
+        <button class="nav-tab" data-view="compare">⚖️ So Sánh Thông Số</button>
+        <button class="nav-tab" data-view="order">🧾 Tạo Đơn Hàng &amp; In</button>
+      </nav>
+
+      <button class="cart-pill" onclick="switchView('order')">
+        🛒 Đơn hàng <span class="cart-badge" id="navCartCount">0 mã</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <span class="hero-eyebrow">✦ Hệ thống tra cứu &amp; lập đơn vật tư chính xác</span>
+        <h1>Tra cứu 9 Hãng Nhôm Hệ, So Sánh Kỹ Thuật &amp; Tạo Đơn Hàng Ngay Tại Chỗ</h1>
+        <p>
+          Toàn bộ mã thanh định hình, độ dày (mm), tỷ trọng (kg/m) và chứng chỉ chất lượng được trích xuất trực tiếp từ bộ Catalogue PDF gốc trong thư mục <code>NHOM HE</code>. Chọn mã thanh theo từng hệ nhôm để lên đơn hàng, in khổ A4 hoặc lưu về máy tính dưới dạng Excel/HTML/JSON.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:9px;">
+          <button class="btn btn-gold" onclick="switchView('compare')">⚖️ So sánh 9 hãng nhôm</button>
+          <button class="btn btn-outline" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.3);" onclick="switchView('order')">🧾 Mở phiếu tạo đơn hàng</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="h-stat"><strong>9</strong><span>Hãng nhôm lớn</span></div>
+        <div class="h-stat"><strong id="statTotalSystems">0</strong><span>Hệ nhôm tiêu biểu</span></div>
+        <div class="h-stat"><strong id="statTotalProfiles">0</strong><span>Mã thanh định hình</span></div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: BRAND & SYSTEM CATALOG -->
+    <section id="view-catalog" class="view active">
+      <div class="section-head">
+        <div>
+          <h2>1. Chọn Hãng Nhôm để xem Landing Page &amp; Mã Thanh Định Hình</h2>
+          <p>Bấm vào từng hãng nhôm bên dưới để xem hồ sơ kỹ thuật, lọc theo hệ nhôm và chọn mã thanh thêm vào đơn hàng.</p>
+        </div>
+      </div>
+
+      <div class="brand-grid" id="brandGrid"></div>
+
+      <!-- Active Brand Detail Landing -->
+      <div class="brand-detail" id="brandDetail"></div>
+    </section>
+
+    <!-- VIEW 2: SPECIFICATION COMPARISON -->
+    <section id="view-compare" class="view">
+      <div class="section-head">
+        <div>
+          <h2>Bảng So Sánh Thông Số Kỹ Thuật Các Hãng &amp; Hệ Nhôm</h2>
+          <p>Chọn 2–5 hãng muốn đối chiếu cạnh nhau hoặc xem bảng ma trận tổng thể cả 9 hãng nhôm trong kho hồ sơ.</p>
+        </div>
+      </div>
+
+      <div class="compare-picker">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="font-size:0.9rem; color:var(--brand-dark);">🔎 Chọn các hãng muốn so sánh cạnh nhau:</strong>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-outline btn-sm" onclick="selectComparePreset('premium')">Cầu cách nhiệt &amp; Cao cấp</button>
+            <button class="btn btn-outline btn-sm" onclick="selectComparePreset('popular')">Phổ thông &amp; Dân dụng</button>
+            <button class="btn btn-outline btn-sm" onclick="selectComparePreset('all')">Chọn tất cả 9 hãng</button>
+          </div>
+        </div>
+        <div class="compare-checks" id="compareChecks"></div>
+      </div>
+
+      <div class="table-wrap sticky-col" id="compareTableWrap" style="margin-bottom:24px;"></div>
+
+      <div class="section-head">
+        <div>
+          <h2>So Sánh Nhanh Các Hệ Nhôm Chủ Lực Theo Loại Cửa</h2>
+          <p>Lọc theo công năng cửa (Mở quay / Mở lùa / Xếp trượt / Mặt dựng / Thủy lực) để chọn nhanh hệ phù hợp công trình.</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="chips" id="sysTypeChips">
+          <button class="chip active" data-type="all">Tất cả loại cửa</button>
+          <button class="chip" data-type="quay">Cửa Mở Quay</button>
+          <button class="chip" data-type="lua">Cửa Mở Lùa / Trượt</button>
+          <button class="chip" data-type="xeptruot">Cửa Xếp Trượt</button>
+          <button class="chip" data-type="matdung">Mặt Dựng / Vách</button>
+          <button class="chip" data-type="thuyluc">Thủy Lực / Nội Thất</button>
+        </div>
+      </div>
+      <div class="table-wrap" id="systemCompareWrap"></div>
+    </section>
+
+    <!-- VIEW 3: ORDER BUILDER -->
+    <section id="view-order" class="view">
+      <div class="section-head">
+        <div>
+          <h2>Phiếu Tạo Đơn Hàng Vật Tư Nhôm Hệ — In A4 &amp; Lưu Về Máy Tính</h2>
+          <p>Tự động tổng hợp các mã thanh bạn đã chọn từ Catalog. Hỗ trợ tùy chỉnh chiều dài cây, màu sắc, đơn giá (nếu có), in khổ A4 và xuất Excel/HTML/JSON.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="switchView('catalog')">+ Chọn thêm mã từ Catalog</button>
+          <button class="btn btn-outline btn-sm" onclick="addCustomOrderLine()">+ Thêm dòng vật tư tự do</button>
+        </div>
+      </div>
+
+      <div class="order-grid">
+        <!-- Customer & Order Info -->
+        <div class="panel">
+          <h3>📋 Thông tin Đơn hàng &amp; Công trình</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="ordCode">Mã đơn hàng</label>
+              <input id="ordCode" type="text" oninput="saveOrderMeta()" />
+            </div>
+            <div class="field">
+              <label for="ordDate">Ngày lập đơn</label>
+              <input id="ordDate" type="date" oninput="saveOrderMeta()" />
+            </div>
+            <div class="field">
+              <label for="ordProject">Tên Công trình / Khách hàng</label>
+              <input id="ordProject" type="text" placeholder="VD: Biệt thự Anh Hùng - Hải Phòng" oninput="saveOrderMeta()" />
+            </div>
+            <div class="field">
+              <label for="ordPhone">Số điện thoại liên hệ</label>
+              <input id="ordPhone" type="text" placeholder="09xx.xxx.xxx" oninput="saveOrderMeta()" />
+            </div>
+            <div class="field">
+              <label for="ordAddress">Địa chỉ giao hàng / Xưởng</label>
+              <input id="ordAddress" type="text" placeholder="Địa chỉ công trình hoặc xưởng nhận hàng" oninput="saveOrderMeta()" />
+            </div>
+            <div class="field">
+              <label for="ordCreator">Người lập đơn</label>
+              <input id="ordCreator" type="text" placeholder="Họ tên nhân sự kỹ thuật / vật tư" oninput="saveOrderMeta()" />
+            </div>
+            <div class="field">
+              <label for="ordDefaultLen">Chiều dài cây mặc định (m)</label>
+              <select id="ordDefaultLen" onchange="saveOrderMeta()">
+                <option value="6">6.0 m / cây (Tiêu chuẩn)</option>
+                <option value="5.8">5.8 m / cây (Nhập khẩu)</option>
+                <option value="5.5">5.5 m / cây</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ordDefaultColor">Màu sắc mặc định</label>
+              <input id="ordDefaultColor" type="text" value="Ghi xám / Theo yêu cầu" oninput="saveOrderMeta()" />
+            </div>
+          </div>
+          <div class="field" style="margin-top:10px;">
+            <label for="ordNote">Ghi chú kỹ thuật / Yêu cầu giao hàng</label>
+            <textarea id="ordNote" rows="2" placeholder="VD: Đề nghị kiểm tra tem chính hãng, bọc xốp chống trầy, kèm chứng chỉ CO/CQ..." oninput="saveOrderMeta()"></textarea>
+          </div>
+        </div>
+
+        <!-- Order Items Table -->
+        <div class="panel">
+          <h3>
+            <span>📦 Danh sách Mã Sản Phẩm Trong Đơn</span>
+            <button class="btn btn-danger btn-sm" onclick="clearOrder()">🗑 Xóa trống giỏ</button>
+          </h3>
+
+          <div id="orderTableContainer"></div>
+
+          <div class="summary-cards">
+            <div class="sum-box"><small>Tổng số mã thanh</small><strong id="sumSku">0</strong></div>
+            <div class="sum-box"><small>Tổng số lượng (cây)</small><strong id="sumBars">0</strong></div>
+            <div class="sum-box"><small>Tổng khối lượng ước tính</small><strong id="sumKg">0.00 kg</strong></div>
+            <div class="sum-box"><small>Thành tiền dự kiến (nếu nhập giá)</small><strong id="sumMoney">0 đ</strong></div>
+          </div>
+
+          <div style="font-size:0.78rem; color:var(--muted);">
+            * Lưu ý: Đơn giá mặc định để trống (<code>0</code>) để đảm bảo không bịa giá; người lập đơn có thể tự nhập đơn giá <code>VNĐ/kg</code> thực tế theo báo giá NCC tại thời điểm đặt hàng. Những mã thanh trong catalogue chưa ghi tỷ trọng kg/m sẽ hiển thị <em>"Cần xác minh"</em> và không cộng vào tổng kg.
+          </div>
+
+          <div class="order-actions">
+            <button class="btn btn-primary" onclick="printOrder()">🖨️ In Đơn Hàng (Khổ A4)</button>
+            <button class="btn btn-green" onclick="exportOrderCSV()">📊 Lưu file Excel (.csv)</button>
+            <button class="btn btn-gold" onclick="exportOrderHTML()">📄 Lưu file Phiếu Đơn (.html)</button>
+            <button class="btn btn-outline" onclick="exportOrderJSON()">💾 Lưu nháp (.json)</button>
+            <button class="btn btn-outline" onclick="document.getElementById('importOrderFile').click()">📂 Mở đơn đã lưu (.json)</button>
+            <input type="file" id="importOrderFile" accept=".json" style="display:none;" onchange="importOrderJSON(event)" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FLOATING CART BAR -->
+  <div class="floating-bar hidden" id="floatingBar">
+    <div class="fb-info">
+      Đã chọn <strong id="fbSku">0</strong> mã • <strong id="fbBars">0</strong> cây • <strong id="fbKg">0.0 kg</strong>
+    </div>
+    <button class="btn btn-gold btn-sm" onclick="switchView('order')">Xem &amp; Xuất Đơn Hàng →</button>
+  </div>
+
+  <!-- PRINTABLE A4 SHEET -->
+  <div id="printSheet"></div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // VERIFIED CATALOG DATASET EXTRACTED DIRECTLY FROM D:\AI TBG\AI AUTO\NHOM HE
+    // Zero fabricated numbers: null weight/thickness displays "Cần xác minh"
+    // =========================================================================
+    const BRANDS = [
+      {
+        id: "alvero",
+        name: "ALVERO",
+        fullName: "ALVERO — Nhôm Cầu Cách Nhiệt Nhật Bản",
+        tier: "lux",
+        tierLabel: "Siêu cao cấp • Cầu cách nhiệt",
+        origin: "Nhật Bản (LIXIL VINA sản xuất / XNK Trung Chính phân phối)",
+        sourceFile: "Catalogue_Alvero_040326_View_V2.pdf (Mar-2026)",
+        standards: "JIS H4100, JIS H8602 Class A1, Qualanod Thụy Sĩ, RoHS, REACH, C/O Nhật Bản",
+        alloy: "Nhôm định hình tiêu chuẩn Nhật Bản + Cầu cách nhiệt Đức (24–28mm)",
+        surface: "Mạ điện phân Anodize ED (chứng nhận TOA SHINTO Nhật Bản)",
+        warranty: ">25 năm độ bền màu (đến >40 năm theo tiêu chuẩn công nghiệp Nhật)",
+        groove: "Rãnh C Châu Âu • Phụ kiện Giesse (Italy) đồng bộ",
+        thermalBreak: "Có (100% cầu cách nhiệt 24mm – 28mm, giảm tới 70% trao đổi nhiệt)",
+        doorThick: "2.0 mm (ER70, AR66)",
+        winThick: "1.4 mm (ER70, AR66)",
+        slideThick: "Theo hệ ETX110 / EPS170 / ASW103 / ASD126 (Cần xác minh chi tiết từng thanh)",
+        performance: "Uw = 2.20 (E-Series) / 2.37 (A-Series) • Cách âm 45 dB • Kín khí 1000 Pa • Kín nước 800 Pa • Chống gió bão Cat 13",
+        segment: "Biệt thự cao cấp, Dinh thự, Resort ven biển, Công trình xanh tiết kiệm năng lượng",
+        highlights: [
+          "Cấu trúc Nhôm – Cầu cách nhiệt Đức – Nhôm, sản xuất và kiểm soát chất lượng tại nhà máy LIXIL VINA (Tập đoàn LIXIL Nhật Bản).",
+          "Nhập khẩu tại chỗ có đầy đủ C/O, COQ (SGS, UKAS) và tờ khai hải quan.",
+          "Hệ Pull & Slide EPS170 (Giesse Italy) và T-REX ETX110 trượt ép kín khít như cửa mở quay."
+        ],
+        systems: [
+          { code: "ER70 (E-Series)", type: "quay", desc: "Cửa đi, cửa sổ mở quay & vách kính cầu cách nhiệt 28mm (Khung 70mm, Cánh 80mm, Kính hộp 19–48mm, Uw=2.20)" },
+          { code: "ETX110 (E-Series)", type: "lua", desc: "Cửa đi mở trượt cầu cách nhiệt T-REX, thoát nước thông minh ngăn tràn ngược" },
+          { code: "EPS170 (E-Series)", type: "lua", desc: "Cửa đi ép trượt Pull & Slide công nghệ Giesse (Italy)" },
+          { code: "AR66 (A-Series)", type: "quay", desc: "Cửa đi, cửa sổ mở quay cầu cách nhiệt 24mm (Khung 66mm, Cánh 76mm, Kính hộp 19–46mm, Uw=2.37)" },
+          { code: "ASW103 / ASD126", type: "lua", desc: "Cửa sổ mở trượt ASW103 (2/3/4 cánh + lưới muỗi) & Cửa đi mở trượt ASD126" },
+          { code: "ASFD80 / ASP125", type: "xeptruot", desc: "Cửa đi xếp trượt ASFD80 & Cửa sổ trượt ép ASP125" }
+        ],
+        profiles: [
+          { code: "223500*", name: "Profile hệ ER70 (Cửa sổ / Cửa đi / Vách kính cầu cách nhiệt)", system: "ER70 (E-Series)", thick: "1.4 - 2.0", weight: null },
+          { code: "530900*", name: "Profile hệ ER70 (Khung / Cánh cửa sổ & vách kính)", system: "ER70 (E-Series)", thick: "1.4 - 2.0", weight: null },
+          { code: "548200", name: "Profile hệ ER70 (Cửa đi & cửa sổ mở quay)", system: "ER70 (E-Series)", thick: "2.0", weight: null },
+          { code: "467400*", name: "Profile hệ ER70 (Cửa đi mở quay 1 & 2 cánh)", system: "ER70 (E-Series)", thick: "2.0", weight: null },
+          { code: "942600", name: "Profile hệ trượt T-REX cầu cách nhiệt", system: "ETX110 (E-Series)", thick: "Cần xác minh", weight: null },
+          { code: "367900*", name: "Profile hệ ép trượt Pull & Slide", system: "EPS170 (E-Series)", thick: "Cần xác minh", weight: null },
+          { code: "495600", name: "Profile khung / cánh ép trượt Pull & Slide", system: "EPS170 (E-Series)", thick: "Cần xác minh", weight: null },
+          { code: "384200", name: "Profile ray / liên kết Pull & Slide", system: "EPS170 (E-Series)", thick: "Cần xác minh", weight: null },
+          { code: "269000", name: "Profile hệ AR66 (Cửa đi & cửa sổ mở quay cầu 24mm)", system: "AR66 (A-Series)", thick: "1.4 - 2.0", weight: null },
+          { code: "479700", name: "Profile cánh / đố hệ AR66", system: "AR66 (A-Series)", thick: "1.4 - 2.0", weight: null },
+          { code: "ASW103-SET", name: "Hệ thanh cửa sổ mở trượt ASW103 (đặt theo bộ / mã chi tiết)", system: "ASW103 / ASD126", thick: "Cần xác minh", weight: null },
+          { code: "ASD126-SET", name: "Hệ thanh cửa đi mở trượt ASD126 (đặt theo bộ / mã chi tiết)", system: "ASW103 / ASD126", thick: "Cần xác minh", weight: null },
+          { code: "ASFD80-SET", name: "Hệ thanh cửa đi xếp trượt ASFD80 (đặt theo bộ / mã chi tiết)", system: "ASFD80 / ASP125", thick: "Cần xác minh", weight: null },
+          { code: "ASP125-SET", name: "Hệ thanh cửa sổ trượt ép ASP125 (kính 5+0.76+5)", system: "ASFD80 / ASP125", thick: "Cần xác minh", weight: null }
+        ]
+      },
+      {
+        id: "xingfa-class-a",
+        name: "XINGFA CLASS A",
+        fullName: "XINGFA NHẬP KHẨU CLASS A (AseanWindow)",
+        tier: "lux",
+        tierLabel: "Cao cấp • Rãnh C Châu Âu",
+        origin: "Quảng Đông, Trung Quốc (Guangdong Xingfa / AseanWindow độc quyền)",
+        sourceFile: "CATALOG XINGFA NHAP KHAU CLASS A..pdf (32 trang)",
+        standards: "Thiết kế rãnh C Châu Âu • Guangdong Xingfa (587 bằng sáng chế)",
+        alloy: "Nhôm hợp kim nguyên sinh cao cấp",
+        surface: "Sơn tĩnh điện cải tiến / PVDF / Công nghệ xử lý bề mặt kháng muối biển (tương thích phụ kiện CMECH)",
+        warranty: "Theo chính sách từng lớp phủ bề mặt (AkzoNobel / PVDF / Anodized-ED)",
+        groove: "Rãnh C chuẩn Châu Âu (tương thích CMECH, BOGO, Sigico...)",
+        thermalBreak: "Không cầu (thiết kế đa khoang, gioăng 3 lớp kín khít)",
+        doorThick: "2.0 – 2.2 mm (Hệ A65)",
+        winThick: "1.6 mm (Hệ A65)",
+        slideThick: "2.0 mm (A115) • 1.4 – 1.6 mm (A72) • 2.0 mm (AC80)",
+        performance: "Bề mặt phẳng không gân chống bám bụi, kháng muối biển, bản cánh chịu lực lớn",
+        segment: "Biệt thự phố, Biệt thự vườn, Resort ven biển, Cửa lùa khổ lớn",
+        highlights: [
+          "Phiên bản cải tiến toàn diện của Xingfa Quảng Đông: chuẩn rãnh C Châu Âu, không gân ngoài.",
+          "Đầy đủ 4 hệ đồng bộ: A65 (Mở quay), A115 (Cửa đi mở lùa), A72 (Cửa sổ mở lùa) và AC80 (Xếp trượt).",
+          "Thông số độ dày, dung sai và tỷ trọng kg/m công bố minh bạch cho từng mã profile."
+        ],
+        systems: [
+          { code: "Hệ A65", type: "quay", desc: "Cửa đi & cửa sổ mở quay rãnh C (Cánh đi dày 2.2mm, khung 2.0mm, cánh sổ 1.6mm)" },
+          { code: "Hệ A115", type: "lua", desc: "Cửa đi mở lùa khổ lớn bản khung 115mm, độ dày 2.0mm, có thanh tăng cứng" },
+          { code: "Hệ A72", type: "lua", desc: "Cửa sổ mở lùa thanh mảnh bản khung 72.4mm, dày 1.4 – 1.6mm, tích hợp lưới chống côn trùng" },
+          { code: "Hệ AC80", type: "xeptruot", desc: "Cửa đi xếp trượt rãnh C bản khung 80mm, độ dày 2.0 – 2.2mm" }
+        ],
+        profiles: [
+          { code: "C78279", name: "Khung cửa đi mở quay (54.8x65.5)", system: "Hệ A65", thick: "2.0 (±0.25)", weight: 1.219 },
+          { code: "C80639", name: "Khung cửa đi mở quay (63.7x65.5)", system: "Hệ A65", thick: "2.0 (±0.25)", weight: 1.447 },
+          { code: "C80649", name: "Khung vách kính (54.8x48)", system: "Hệ A65", thick: "1.6 (±0.24)", weight: 0.910 },
+          { code: "C61058", name: "Khung đảo chiều (62x57.8)", system: "Hệ A65", thick: "1.6 (±0.24)", weight: 1.027 },
+          { code: "C76722", name: "Cánh cửa sổ mở ngoài (63.7x82.2)", system: "Hệ A65", thick: "1.6 (±0.24)", weight: 1.467 },
+          { code: "C78902", name: "Cánh cửa sổ mở ngoài (63.7x82.2)", system: "Hệ A65", thick: "1.6 (±0.24)", weight: 1.288 },
+          { code: "C94013", name: "Đố cố định (72.4x54.8)", system: "Hệ A65", thick: "1.6 (±0.24)", weight: 1.096 },
+          { code: "C89803", name: "Đố cố định tăng cứng", system: "Hệ A65", thick: "1.6 (±0.24)", weight: 1.764 },
+          { code: "C53271", name: "Ốp đáy cánh cửa đi", system: "Hệ A65", thick: "1.5 (±0.12)", weight: 0.541 },
+          { code: "C55414", name: "Đố động (57.8x54.8)", system: "Hệ A65", thick: "1.6 (±0.25)", weight: 1.088 },
+          { code: "D64300", name: "Nối khung", system: "Hệ A65", thick: "1.5 (±0.12)", weight: 0.101 },
+          { code: "C74512X", name: "Cánh cửa đi mở ngoài (63.7x98.4)", system: "Hệ A65", thick: "2.2 (±0.33)", weight: 2.171 },
+          { code: "C76712", name: "Cánh cửa đi mở trong (63.7x98.4)", system: "Hệ A65", thick: "2.2 (±0.33)", weight: 2.171 },
+          { code: "C78912", name: "Cánh cửa đi mở ngoài (63.7x98.4)", system: "Hệ A65", thick: "2.2 (±0.33)", weight: 1.848 },
+          { code: "C78922X", name: "Cánh cửa đi mở trong (63.7x98.4)", system: "Hệ A65", thick: "2.2 (±0.33)", weight: 1.848 },
+          { code: "D63270", name: "Ngưỡng nhôm", system: "Hệ A65", thick: "1.6 (±0.12)", weight: 0.793 },
+          { code: "C86345", name: "Nẹp kính 36.6", system: "Hệ A65", thick: "1.2 (±0.12)", weight: 0.311 },
+          { code: "C86335", name: "Nẹp kính 23.6", system: "Hệ A65", thick: "1.2 (±0.12)", weight: 0.269 },
+          { code: "C86325", name: "Nẹp kính 13.9", system: "Hệ A65", thick: "1.2 (±0.12)", weight: 0.223 },
+          { code: "C57167", name: "Ke góc khung cửa đi", system: "Hệ A65", thick: "3.0 (±0.25)", weight: 4.105 },
+          { code: "C57147", name: "Ke góc cánh cửa đi", system: "Hệ A65", thick: "3.0 (±0.25)", weight: 4.651 },
+          { code: "D66048", name: "Khung đứng, đố chia khung A115 (115x27.3)", system: "Hệ A115", thick: "2.0 (±0.13)", weight: 1.793 },
+          { code: "D69092", name: "Khung ngang dưới A115 (115x35)", system: "Hệ A115", thick: "2.0 (±0.26)", weight: 1.961 },
+          { code: "D63971", name: "Khung ngang trên A115 (115x40)", system: "Hệ A115", thick: "2.0 (±0.26)", weight: 2.426 },
+          { code: "D66346", name: "Cánh cửa lùa A115 (46.5x92.2)", system: "Hệ A115", thick: "2.0 (±0.33)", weight: 1.873 },
+          { code: "D67958", name: "Khung đứng nối tiếp A115", system: "Hệ A115", thick: "2.0 (±0.13)", weight: 0.976 },
+          { code: "D68223", name: "Khung ngang dưới nối tiếp A115", system: "Hệ A115", thick: "2.0 (±0.26)", weight: 0.977 },
+          { code: "D65711", name: "Khung ngang trên nối tiếp A115", system: "Hệ A115", thick: "2.0 (±0.26)", weight: 1.278 },
+          { code: "D66977", name: "Ốp cánh A115", system: "Hệ A115", thick: "2.0 (±0.13)", weight: 0.730 },
+          { code: "D66498", name: "Nẹp đối đầu, ốp khóa khung A115", system: "Hệ A115", thick: "1.8 (±0.13)", weight: 0.359 },
+          { code: "D64320", name: "Ốp khóa cánh A115", system: "Hệ A115", thick: "2.0 (±0.13)", weight: 0.331 },
+          { code: "D65617", name: "Cánh tăng cứng A115", system: "Hệ A115", thick: "2.0 (±0.13)", weight: 1.612 },
+          { code: "D69972", name: "Khung cửa sổ lùa A72 (72.4x49.3)", system: "Hệ A72", thick: "1.4 (±0.24)", weight: 1.331 },
+          { code: "D71452", name: "Khung nối tiếp cửa sổ lùa A72", system: "Hệ A72", thick: "1.4 (±0.24)", weight: 0.794 },
+          { code: "D67136", name: "Cánh cửa sổ lùa A72 (32x72.2)", system: "Hệ A72", thick: "1.4 (±0.24)", weight: 0.885 },
+          { code: "D65577", name: "Cánh tăng cứng A72", system: "Hệ A72", thick: "1.6 (±0.24)", weight: 0.997 },
+          { code: "D66828", name: "Ốp đối đầu cửa sổ lùa A72", system: "Hệ A72", thick: "1.5 (±0.12)", weight: 0.367 },
+          { code: "D64290", name: "Ốp che nước mưa A72", system: "Hệ A72", thick: "1.6 (±0.12)", weight: 0.272 },
+          { code: "D65280", name: "Ray cửa sổ lùa A72", system: "Hệ A72", thick: "4.4 (±0.13)", weight: 0.122 },
+          { code: "D66967", name: "Ốp cánh cửa sổ lùa A72", system: "Hệ A72", thick: "1.6 (±0.12)", weight: 0.454 },
+          { code: "C80679", name: "Khung cửa đi xếp trượt AC80 (80x65.5)", system: "Hệ AC80", thick: "2.0 (±0.26)", weight: 2.205 },
+          { code: "C80689", name: "Cánh cửa đi xếp trượt AC80 (70x76)", system: "Hệ AC80", thick: "2.0 (±0.26)", weight: 2.243 },
+          { code: "D66873", name: "Khung ngang dưới xếp trượt AC80", system: "Hệ AC80", thick: "2.0 (±0.26)", weight: 1.528 },
+          { code: "C53281", name: "Ốp đáy cánh xếp trượt AC80", system: "Hệ AC80", thick: "2.2 (±0.13)", weight: 0.298 },
+          { code: "C55694", name: "Ốp cánh khóa xếp trượt AC80", system: "Hệ AC80", thick: "2.0 (±0.13)", weight: 0.821 },
+          { code: "C80669", name: "Ốp khung khóa xếp trượt AC80", system: "Hệ AC80", thick: "2.0 (±0.13)", weight: 0.835 },
+          { code: "C57157", name: "Ke góc cánh cửa xếp trượt AC80", system: "Hệ AC80", thick: "3.0 (±0.25)", weight: 4.305 }
+        ]
+      },
+      {
+        id: "rolan",
+        name: "ROLAN",
+        fullName: "ROLAN European Aluminium (Nhôm T&C)",
+        tier: "lux",
+        tierLabel: "Cao cấp • Tiêu chuẩn Châu Âu",
+        origin: "Việt Nam — Công ty CP Nhôm T&C (Thiết kế phong cách Italy / Châu Âu)",
+        sourceFile: "CATALOG ROLAN MỚI FILE NHẸ UPDATE T5.2025.pdf (77 trang)",
+        standards: "Thiết kế tiêu chuẩn Châu Âu (Rãnh C) • Cập nhật mới T5/2025",
+        alloy: "Nhôm hợp kim định hình cao cấp",
+        surface: "Sơn tĩnh điện cao cấp / Anode (Cần xác minh bảng màu chi tiết)",
+        warranty: "Theo chính sách Công ty CP Nhôm T&C",
+        groove: "Rãnh C chuẩn Châu Âu",
+        thermalBreak: "Có (Hệ 66, Hệ 120 tích hợp lưới muỗi, Hệ 134 trượt nâng) + Dòng không cầu",
+        doorThick: "2.0 – 2.1 mm (Hệ 66 cầu, Hệ 60)",
+        winThick: "1.5 – 1.6 mm (Hệ 66 cầu, Hệ 60, Hệ 120)",
+        slideThick: "1.8 – 2.5 mm (Hệ 134 trượt nâng) • 1.3 – 1.8 mm (Hệ 100)",
+        performance: "Hệ sinh thái cực kỳ đầy đủ: 3 hệ cầu cách nhiệt + 9 hệ không cầu kể cả Slim 40 nội thất",
+        segment: "Nhà phố cao cấp, Tân cổ điển, Biệt thự vườn, Penthouse, Resort",
+        highlights: [
+          "Đầy đủ cả 2 phân nhánh: Nhôm cầu cách nhiệt (Hệ 66, 120 lưới muỗi, 134) và Không cầu (56, 60, 130, 100, 134, 80, Thủy lực 60, Mặt dựng 65, Slim 40).",
+          "Có thanh cánh vô cực (RC-6616, tỷ trọng 4.93 kg/m) cho kiến trúc hiện đại.",
+          "Hệ Slim nội thất 40 phục vụ cửa lùa / mở quay ngăn phòng siêu mảnh."
+        ],
+        systems: [
+          { code: "Hệ 66 Cầu CN", type: "quay", desc: "Cửa đi & cửa sổ mở quay nhôm cầu cách nhiệt (dày 1.6 – 2.1mm)" },
+          { code: "Hệ 120 Cầu CN", type: "quay", desc: "Cửa sổ mở quay cầu cách nhiệt tích hợp lưới chống muỗi (1.6mm)" },
+          { code: "Hệ 134 Trượt Nâng", type: "lua", desc: "Cửa đi trượt nâng / trượt thường (có cả bản cầu cách nhiệt và không cầu, 1.8 – 2.5mm)" },
+          { code: "Hệ 56 & Hệ 60", type: "quay", desc: "Cửa đi & cửa sổ mở quay không cầu tiêu chuẩn Châu Âu (1.4 – 2.0mm)" },
+          { code: "Hệ 100 & Hệ 80", type: "xeptruot", desc: "Cửa sổ trượt hệ 100 (1.3–1.8mm) & Cửa xếp trượt hệ 80 (2.0mm)" },
+          { code: "Thủy lực 60 & MD 65", type: "matdung", desc: "Cửa thủy lực hệ 60 (2.0mm), Mặt dựng hệ 65 (2.5mm) & Slim nội thất 40" }
+        ],
+        profiles: [
+          { code: "RC-6601", name: "Khung cửa đi cầu cách nhiệt 66", system: "Hệ 66 Cầu CN", thick: "2.1", weight: 1.99 },
+          { code: "RC-6602", name: "Cánh cửa đi mở ngoài cầu CN 66", system: "Hệ 66 Cầu CN", thick: "2.1", weight: 2.53 },
+          { code: "RC-6603", name: "Cánh cửa đi mở trong cầu CN 66", system: "Hệ 66 Cầu CN", thick: "2.1", weight: 2.53 },
+          { code: "RC-6604", name: "Khung cửa sổ cầu cách nhiệt 66", system: "Hệ 66 Cầu CN", thick: "1.6", weight: 1.56 },
+          { code: "RC-6605", name: "Cánh cửa sổ mở ngoài cầu CN 66", system: "Hệ 66 Cầu CN", thick: "1.6", weight: 2.02 },
+          { code: "RC-6606", name: "Cánh cửa sổ mở trong cầu CN 66", system: "Hệ 66 Cầu CN", thick: "1.6", weight: 2.04 },
+          { code: "RC-6607", name: "Đố cố định cầu cách nhiệt 66", system: "Hệ 66 Cầu CN", thick: "1.6", weight: 1.83 },
+          { code: "RC-6608", name: "Đố động cầu cách nhiệt 66", system: "Hệ 66 Cầu CN", thick: "1.6", weight: 1.45 },
+          { code: "RC-6612", name: "Ngưỡng cửa đi cầu cách nhiệt 66", system: "Hệ 66 Cầu CN", thick: "1.6", weight: 1.00 },
+          { code: "RC-6616", name: "Cánh vô cực hệ 66 cầu cách nhiệt", system: "Hệ 66 Cầu CN", thick: "1.8", weight: 4.93 },
+          { code: "RC-1201", name: "Khung cửa sổ lưới muỗi cầu CN 120", system: "Hệ 120 Cầu CN", thick: "1.6", weight: 1.84 },
+          { code: "RC-1204", name: "Thanh cánh / đố hệ 120 cầu CN", system: "Hệ 120 Cầu CN", thick: "1.6", weight: 1.33 },
+          { code: "R-SP134-01", name: "Thanh khung trượt nâng cầu CN 134", system: "Hệ 134 Trượt Nâng", thick: "2.0", weight: 2.46 },
+          { code: "R-SP134-19", name: "Thanh khung/ray trượt nâng cầu CN 134", system: "Hệ 134 Trượt Nâng", thick: "2.0", weight: 3.04 },
+          { code: "R-SP134-20", name: "Thanh khung trượt nâng cầu CN 134", system: "Hệ 134 Trượt Nâng", thick: "2.0", weight: 3.57 },
+          { code: "RT134-001", name: "Khung trượt nâng không cầu 134", system: "Hệ 134 Trượt Nâng", thick: "1.8", weight: 2.47 },
+          { code: "RT134-004", name: "Thanh cánh trượt nâng không cầu 134", system: "Hệ 134 Trượt Nâng", thick: "2.2", weight: 1.41 },
+          { code: "R60-01", name: "Khung bao cửa đi hệ 60", system: "Hệ 56 & Hệ 60", thick: "2.0", weight: 1.33 },
+          { code: "R60-02", name: "Cánh cửa đi hệ 60", system: "Hệ 56 & Hệ 60", thick: "2.0", weight: 2.07 },
+          { code: "R60-04", name: "Khung cửa sổ hệ 60", system: "Hệ 56 & Hệ 60", thick: "1.5", weight: 0.99 },
+          { code: "R60-06", name: "Cánh cửa sổ hệ 60", system: "Hệ 56 & Hệ 60", thick: "1.5", weight: 1.29 },
+          { code: "R-5644", name: "Thanh định hình hệ 56", system: "Hệ 56 & Hệ 60", thick: "1.4", weight: 1.13 },
+          { code: "R-5609", name: "Khung vách hệ 56", system: "Hệ 56 & Hệ 60", thick: "1.4", weight: 0.86 },
+          { code: "RT100-01", name: "Khung cửa sổ trượt hệ 100", system: "Hệ 100 & Hệ 80", thick: "1.3", weight: 1.08 },
+          { code: "RT100-10", name: "Cánh cửa sổ trượt hệ 100", system: "Hệ 100 & Hệ 80", thick: "1.8", weight: 1.21 },
+          { code: "RX80-01", name: "Khung cửa xếp trượt hệ 80", system: "Hệ 100 & Hệ 80", thick: "2.0", weight: 2.12 },
+          { code: "RX80-02", name: "Cánh cửa xếp trượt hệ 80", system: "Hệ 100 & Hệ 80", thick: "2.0", weight: 2.13 },
+          { code: "R-TL004A", name: "Thanh cánh cửa thủy lực hệ 60", system: "Thủy lực 60 & MD 65", thick: "2.0", weight: 2.96 },
+          { code: "RV65-01", name: "Thanh đố đứng mặt dựng hệ 65", system: "Thủy lực 60 & MD 65", thick: "2.5", weight: 2.70 },
+          { code: "RV65-02", name: "Thanh đố ngang mặt dựng hệ 65", system: "Thủy lực 60 & MD 65", thick: "2.5", weight: 2.08 }
+        ]
+      },
+      {
+        id: "vasco",
+        name: "VASCO",
+        fullName: "VASCO — Vietnam Aluminium System (Nhôm T&C)",
+        tier: "pro",
+        tierLabel: "Trung – Cao • Đa phân khúc",
+        origin: "Việt Nam — Công ty CP Nhôm T&C (Dây chuyền nhập khẩu)",
+        sourceFile: "CATALOG VASCO FILE NHẸ (UPDATE T5.2025).pdf (29 trang)",
+        standards: "Thiết kế phù hợp kiến trúc & khí hậu Việt Nam • Update T5/2025",
+        alloy: "Nhôm hợp kim cao cấp",
+        surface: "Sơn tĩnh điện cao cấp đa màu sắc",
+        warranty: "Theo chính sách Công ty CP Nhôm T&C",
+        groove: "Đa chuẩn (Rãnh C Châu Âu ở dòng Premium/Luxury & Vát cạnh 55 VC)",
+        thermalBreak: "Không cầu",
+        doorThick: "1.3 – 1.4 mm (56 Luxury) • 1.8 – 2.0 mm (56 Premium / Thủy lực 60)",
+        winThick: "1.0 – 1.2 mm (56 Luxury / 55 VC)",
+        slideThick: "1.4 mm (80 Premium) • 1.6 – 1.8 mm (120 Premium)",
+        performance: "Có đủ hệ phào chỉ tân cổ điển, hệ cửa đại hội, vát cạnh tiết kiệm & mặt dựng",
+        segment: "Nhà ở dân dụng, Nhà phố có phào chỉ, Khách sạn, Dự án đồng bộ",
+        highlights: [
+          "Phủ kín từ kinh tế (Hệ 55 VC, 56 Luxury) đến cao cấp (56 Premium, Lùa 120 Premium, Xếp trượt 73, Thủy lực 60).",
+          "Nổi bật với Hệ mở quay phào 56 Premium và Hệ phào cửa đại hội đậm phong cách Việt.",
+          "Đầy đủ mặt dựng 65 Premium, mặt dựng VC 52*100, hệ lan can và chắn song."
+        ],
+        systems: [
+          { code: "56 Luxury", type: "quay", desc: "Hệ mở quay & mở lùa tối ưu chi phí (độ dày 1.1 – 1.4mm)" },
+          { code: "56 Premium & Phào", type: "quay", desc: "Hệ mở quay cao cấp dày 1.8 – 2.0mm, có tùy chọn hệ phào & cửa đại hội" },
+          { code: "55 VC (Vát cạnh)", type: "quay", desc: "Hệ vát cạnh mở quay & mở lùa dân dụng kinh tế (1.0 – 1.1mm)" },
+          { code: "80 & 120 Premium", type: "lua", desc: "Cửa mở lùa 80 (1.4mm) và cửa đi mở lùa 120 Premium (1.6 – 1.8mm)" },
+          { code: "Xếp trượt 73 & TL 60", type: "xeptruot", desc: "Cửa xếp trượt 73 Premium (1.8–2.0mm) & Cửa thủy lực 60 Premium (2.0mm)" },
+          { code: "Mặt dựng 65 & Lan can", type: "matdung", desc: "Mặt dựng 65 Premium, VC 52*100 (2.0mm) & Hệ lan can" }
+        ],
+        profiles: [
+          { code: "VL-5601", name: "Khung bao dùng chung 56 Luxury", system: "56 Luxury", thick: "1.3 - 1.4", weight: 0.89 },
+          { code: "VL-5602", name: "Cánh cửa đi 56 Luxury", system: "56 Luxury", thick: "1.3 - 1.4", weight: 1.31 },
+          { code: "VL-5602A", name: "Cánh cửa đi mở ngoài 56 Luxury", system: "56 Luxury", thick: "1.3 - 1.4", weight: 1.30 },
+          { code: "VL-5602B", name: "Cánh cửa đi mở trong 56 Luxury", system: "56 Luxury", thick: "1.3 - 1.4", weight: 1.30 },
+          { code: "VL-5603", name: "Cánh cửa sổ 56 Luxury", system: "56 Luxury", thick: "1.1", weight: 1.08 },
+          { code: "VL-5605", name: "Đố động 56 Luxury", system: "56 Luxury", thick: "1.3", weight: 0.86 },
+          { code: "VL-5609", name: "Khung bao vách 56 Luxury", system: "56 Luxury", thick: "1.4", weight: 0.86 },
+          { code: "VL-5610", name: "Đố khung vách kín 56 Luxury", system: "56 Luxury", thick: "1.4", weight: 1.05 },
+          { code: "VL-5613", name: "Nẹp sập kính đơn", system: "56 Luxury", thick: "1.0", weight: 0.26 },
+          { code: "VL-5614", name: "Nẹp sập kính hộp 26mm", system: "56 Luxury", thick: "1.0", weight: 0.22 },
+          { code: "VP-5622", name: "Cánh cửa đi mở ngoài 56 Premium", system: "56 Premium & Phào", thick: "1.8 - 2.0", weight: 1.67 },
+          { code: "VP-5633", name: "Cánh cửa đi mở trong 56 Premium", system: "56 Premium & Phào", thick: "1.8 - 2.0", weight: 1.62 },
+          { code: "VP-5655", name: "Đố cố định 56 Premium", system: "56 Premium & Phào", thick: "1.4", weight: 1.03 },
+          { code: "VP-5688", name: "Đố tăng cứng vách", system: "56 Premium & Phào", thick: "1.6", weight: 1.56 },
+          { code: "VC-5501", name: "Khung bao vát cạnh 55 VC", system: "55 VC (Vát cạnh)", thick: "1.0", weight: 0.71 },
+          { code: "VC-5503", name: "Cánh cửa sổ vát cạnh 55 VC", system: "55 VC (Vát cạnh)", thick: "1.0", weight: 0.82 },
+          { code: "VC-5504", name: "Đố vách 55 VC", system: "55 VC (Vát cạnh)", thick: "1.1", weight: 0.91 },
+          { code: "VCL-5510", name: "Cánh cửa lùa 55 VC", system: "55 VC (Vát cạnh)", thick: "1.1", weight: 0.75 },
+          { code: "RT80-07", name: "Thanh hệ mở lùa 80 Premium", system: "80 & 120 Premium", thick: "1.4", weight: 1.82 },
+          { code: "RT80-09", name: "Thanh khung/ray lùa 80 Premium", system: "80 & 120 Premium", thick: "1.4", weight: 1.85 },
+          { code: "RT120-01", name: "Khung cửa lùa đi 120 Premium", system: "80 & 120 Premium", thick: "1.8", weight: 1.98 },
+          { code: "RT120-04", name: "Thanh đố cửa lùa 120 Premium", system: "80 & 120 Premium", thick: "1.6", weight: 1.94 },
+          { code: "RT120-05", name: "Ray bằng 2 ray hệ 120 Premium", system: "80 & 120 Premium", thick: "1.6", weight: 1.12 },
+          { code: "RX73-01", name: "Thanh khung xếp trượt 73 Premium", system: "Xếp trượt 73 & TL 60", thick: "1.8", weight: 1.75 },
+          { code: "R-TL005", name: "Đế sập vách thủy lực 60 Premium", system: "Xếp trượt 73 & TL 60", thick: "2.0", weight: 1.95 },
+          { code: "RV65-08", name: "Thanh đút lòng mặt dựng 65 Premium", system: "Mặt dựng 65 & Lan can", thick: "2.0", weight: 1.51 },
+          { code: "VC-52*100", name: "Thanh đứng mặt dựng VC 52*100", system: "Mặt dựng 65 & Lan can", thick: "2.0", weight: 1.71 },
+          { code: "VLC-001", name: "Tay vịn lan can nhôm VASCO", system: "Mặt dựng 65 & Lan can", thick: "2.0", weight: 5.10 }
+        ]
+      },
+      {
+        id: "xingfa-qd",
+        name: "XINGFA QUẢNG ĐÔNG",
+        fullName: "XINGFA NHẬP KHẨU QUẢNG ĐÔNG (Full 76 Trang)",
+        tier: "pro",
+        tierLabel: "Chủ lực • Dân dụng quốc dân",
+        origin: "Quảng Đông, Trung Quốc (Made in Guang Dong China — AseanWindow)",
+        sourceFile: "CATALOG XINFA NHAP KHAU FULL 76 TR.pdf (76 trang)",
+        standards: "Nhôm Xingfa Quảng Đông chính hãng • Đầy đủ bản vẽ & hướng dẫn sản xuất",
+        alloy: "Nhôm định hình 6063-T5",
+        surface: "Sơn tĩnh điện tiêu chuẩn (Đen, Ghi, Nâu, Trắng, Vân gỗ)",
+        warranty: "Theo chính sách nhà phân phối chính hãng (lưu ý kiểm tra tem chống giả)",
+        groove: "Rãnh K phổ thông (tương thích 3H Hehexin, Draho, Kinlong...)",
+        thermalBreak: "Có tùy chọn riêng Hệ 55 Cầu cách nhiệt (trang 31–39)",
+        doorThick: "2.0 mm (Hệ 55 mở quay)",
+        winThick: "1.4 mm (Hệ 55) • 1.2 mm (Vát cạnh)",
+        slideThick: "2.0 mm (Hệ 93) • 1.2 – 1.4 mm (Hệ 55 trượt / Hệ 87)",
+        performance: "Hệ nhôm phổ biến nhất thị trường, thợ dễ gia công, phụ kiện & vật tư thay thế sẵn 100%",
+        segment: "Nhà phố, Chung cư, Biệt thự tiêu chuẩn, Công trình thương mại",
+        highlights: [
+          "Catalogue chuẩn 76 trang đầy đủ nhất: Hệ 55 (mở quay, vát cạnh, bản 100, mở trượt, cầu cách nhiệt), Hệ 63 xếp trượt, Hệ 87/93 mở trượt, Mặt dựng 65 lộ/giấu đố và Lan can kính.",
+          "Hệ mã thanh chuẩn quốc tế (C3328, C3303, C3332, C3209, D1942, GK501...) giúp bóc tách xưởng chính xác tuyệt đối."
+        ],
+        systems: [
+          { code: "Hệ 55 Mở Quay", type: "quay", desc: "Cửa đi dày 2.0mm, cửa sổ & vách kính dày 1.4mm (có cả cánh có gân, không gân & bo cạnh)" },
+          { code: "Hệ 55 Vát Cạnh & Trượt", type: "lua", desc: "Cửa mở quay vát cạnh (1.2mm) & cửa mở trượt hệ 55 (1.2 – 1.4mm)" },
+          { code: "Hệ 55 Cầu Cách Nhiệt", type: "quay", desc: "Phiên bản cầu cách nhiệt hệ 55 mở quay cửa đi & cửa sổ" },
+          { code: "Hệ 87 & Hệ 93 Trượt", type: "lua", desc: "Cửa sổ mở trượt hệ 87 & Cửa đi mở trượt hệ 93 (2 ray / 3 ray / 1 ray)" },
+          { code: "Hệ 63 Xếp Trượt", type: "xeptruot", desc: "Cửa đi xếp trượt ray nổi / ray âm hệ 63" },
+          { code: "Hệ 65 Mặt Dựng & Lan Can", type: "matdung", desc: "Mặt dựng lộ đố / giấu đố hệ 65 & hệ lan can kính" }
+        ],
+        profiles: [
+          { code: "C3328", name: "Khung bao cửa đi hệ 55 (54.8x66)", system: "Hệ 55 Mở Quay", thick: "2.0", weight: 1.257 },
+          { code: "C3303", name: "Cánh cửa đi mở ngoài có gân (54.8x87)", system: "Hệ 55 Mở Quay", thick: "2.0", weight: 1.441 },
+          { code: "C3322", name: "Cánh cửa đi mở ngoài có gân & bo cạnh", system: "Hệ 55 Mở Quay", thick: "2.0", weight: 1.507 },
+          { code: "C3332", name: "Cánh cửa đi mở trong có gân (54.8x68.2)", system: "Hệ 55 Mở Quay", thick: "2.0", weight: 1.442 },
+          { code: "C3304", name: "Cánh cửa đi ngang dưới có gân (138x54.5)", system: "Hệ 55 Mở Quay", thick: "2.0", weight: 2.023 },
+          { code: "C18772", name: "Cánh cửa đi mở ngoài không gân", system: "Hệ 55 Mở Quay", thick: "2.0", weight: 1.431 },
+          { code: "C18782", name: "Cánh cửa đi mở trong không gân", system: "Hệ 55 Mở Quay", thick: "2.0", weight: 1.431 },
+          { code: "C3209", name: "Khung bao vách kính (54.8x50)", system: "Hệ 55 Mở Quay", thick: "1.4", weight: 0.802 },
+          { code: "C3323", name: "Đố động cửa đi và cửa sổ", system: "Hệ 55 Mở Quay", thick: "1.8", weight: 1.086 },
+          { code: "C3310", name: "Nối khung vách kính (101.6x30)", system: "Hệ 55 Mở Quay", thick: "1.6", weight: 1.308 },
+          { code: "C3319", name: "Ngưỡng cửa đi", system: "Hệ 55 Mở Quay", thick: "1.6", weight: 0.689 },
+          { code: "C3295", name: "Nẹp kính hệ 55", system: "Hệ 55 Mở Quay", thick: "1.0", weight: 0.271 },
+          { code: "C40869", name: "Profile hệ 55 vát cạnh", system: "Hệ 55 Vát Cạnh & Trượt", thick: "1.2", weight: 0.701 },
+          { code: "D44329", name: "Khung bao cửa đi + sổ mở trượt 55", system: "Hệ 55 Vát Cạnh & Trượt", thick: "1.2", weight: 0.885 },
+          { code: "D23151", name: "Khung bao cửa trượt 55 (1.4mm)", system: "Hệ 55 Vát Cạnh & Trượt", thick: "1.4", weight: 0.950 },
+          { code: "D23156", name: "Cánh cửa mở trượt 55 (1.4mm)", system: "Hệ 55 Vát Cạnh & Trượt", thick: "1.4", weight: 0.936 },
+          { code: "C1757", name: "Profile cầu cách nhiệt hệ 55", system: "Hệ 55 Cầu Cách Nhiệt", thick: "Cần xác minh", weight: 2.167 },
+          { code: "C25899", name: "Nẹp nối khung cầu cách nhiệt 55", system: "Hệ 55 Cầu Cách Nhiệt", thick: "Cần xác minh", weight: 0.727 },
+          { code: "D1381", name: "Khung bao ngang trên hệ 87", system: "Hệ 87 & Hệ 93 Trượt", thick: "Cần xác minh", weight: 0.885 },
+          { code: "D1382", name: "Khung bao ngang dưới hệ 87", system: "Hệ 87 & Hệ 93 Trượt", thick: "Cần xác minh", weight: 1.074 },
+          { code: "D1942", name: "Thanh khung hệ 93 mở trượt", system: "Hệ 87 & Hệ 93 Trượt", thick: "2.0", weight: 1.561 },
+          { code: "D2420", name: "Khung ngang trên 3 ray hệ 93", system: "Hệ 87 & Hệ 93 Trượt", thick: "2.0", weight: 2.292 },
+          { code: "D2490", name: "Khung ngang dưới 3 ray hệ 93", system: "Hệ 87 & Hệ 93 Trượt", thick: "2.0", weight: 2.292 },
+          { code: "F519", name: "Pát liên kết xếp trượt hệ 63", system: "Hệ 63 Xếp Trượt", thick: "Cần xác minh", weight: 0.177 },
+          { code: "GK501", name: "Thanh đố đứng mặt dựng lộ đố hệ 65", system: "Hệ 65 Mặt Dựng & Lan Can", thick: "2.5", weight: 2.711 },
+          { code: "E1217", name: "Khung bao ngang lan can kính", system: "Hệ 65 Mặt Dựng & Lan Can", thick: "Cần xác minh", weight: 1.453 },
+          { code: "B2834", name: "Đố lan can kính", system: "Hệ 65 Mặt Dựng & Lan Can", thick: "Cần xác minh", weight: 1.617 }
+        ]
+      },
+      {
+        id: "dinostar",
+        name: "DINOSTAR (NGỌC DIỆP)",
+        fullName: "Nhôm DINOSTAR — Công ty CP Nhôm Ngọc Diệp",
+        tier: "pro",
+        tierLabel: "Nội địa cao cấp • Đa độ dày",
+        origin: "Việt Nam — Tập đoàn Ngọc Diệp (Catalogue Dinostar 23)",
+        sourceFile: "CATALOGUE DINOSTAR NGOC DIEP23.pdf (84 trang)",
+        standards: "Sản xuất tại nhà máy Nhôm Ngọc Diệp (Việt Nam) • Phát hành T5/2022",
+        alloy: "Nhôm hợp kim 6063-T5",
+        surface: "Sơn tĩnh điện cao cấp & Phim vân gỗ",
+        warranty: "Theo chính sách chính hãng Nhôm Dinostar — Ngọc Diệp",
+        groove: "Rãnh K chuẩn Xingfa, Hệ Việt Pháp & Hệ Thủy lực / Nội thất",
+        thermalBreak: "Không cầu",
+        doorThick: "1.2 mm (S) / 1.4 mm (M) / 2.0 mm (Tiêu chuẩn ND55)",
+        winThick: "1.2 mm (S) / 1.4 mm (Tiêu chuẩn ND55)",
+        slideThick: "1.2 – 2.0 mm (ND93) • 1.15 – 1.4 mm (ND87)",
+        performance: "Cực kỳ linh hoạt chọn 3 cấp độ dày (S / M / Tiêu chuẩn) trên cùng một hệ khuôn",
+        segment: "Dự án dân dụng, Nhà phố, Chung cư, Tủ bếp / Nội thất nhôm NT2020",
+        highlights: [
+          "Ưu điểm lớn nhất: Mỗi mã thanh ND55/ND93 đều có đủ 3 phiên bản độ dày (Tiêu chuẩn 2.0mm, M 1.4mm, S 1.2mm) giúp tối ưu dự toán công trình.",
+          "Dải sản phẩm rộng tới 300+ mã thanh: ND55, ND93, ND87, ND63, Mặt dựng ND65, Việt Pháp 4400/4500/2600, Vát cạnh, Thủy lực và Nội thất NT2020."
+        ],
+        systems: [
+          { code: "Hệ ND55", type: "quay", desc: "Cửa đi & cửa sổ mở quay chuẩn Xingfa 3 cấp độ dày (1.2 / 1.4 / 2.0mm)" },
+          { code: "Hệ ND93 & ND87", type: "lua", desc: "Cửa đi & cửa sổ mở trượt (1.15 – 2.0mm)" },
+          { code: "Hệ ND63 Xếp Trượt", type: "xeptruot", desc: "Cửa đi xếp trượt độ dày 1.5 – 1.7mm" },
+          { code: "Mặt dựng ND65", type: "matdung", desc: "Mặt dựng lộ đố / giấu đố độ dày 2.0 – 3.5mm" },
+          { code: "Vát cạnh & Thủy lực", type: "thuyluc", desc: "Hệ vát cạnh 55 (1.0mm), Cửa thủy lực (2.0mm) & Nội thất NT2020" }
+        ],
+        profiles: [
+          { code: "ND-C3328", name: "Khung bao cửa đi ND55 (2.0mm)", system: "Hệ ND55", thick: "2.0", weight: 1.230 },
+          { code: "ND-C3328M", name: "Khung bao cửa đi ND55 hệ M (1.4mm)", system: "Hệ ND55", thick: "1.4", weight: 0.958 },
+          { code: "ND-C3328S", name: "Khung bao cửa đi ND55 hệ S (1.2mm)", system: "Hệ ND55", thick: "1.2", weight: 0.817 },
+          { code: "ND-C3318", name: "Khung bao cửa sổ ND55 (1.4mm)", system: "Hệ ND55", thick: "1.4", weight: 0.849 },
+          { code: "ND-C3209", name: "Khung bao vách kính ND55 (1.4mm)", system: "Hệ ND55", thick: "1.4", weight: 0.805 },
+          { code: "ND-C3303", name: "Cánh cửa đi mở ngoài ND55 (2.0mm)", system: "Hệ ND55", thick: "2.0", weight: 1.447 },
+          { code: "ND-C3303M", name: "Cánh cửa đi mở ngoài ND55 hệ M (1.4mm)", system: "Hệ ND55", thick: "1.4", weight: 1.177 },
+          { code: "ND-C3332", name: "Cánh cửa đi mở trong ND55 (2.0mm)", system: "Hệ ND55", thick: "2.0", weight: 1.447 },
+          { code: "ND-C3202", name: "Cánh cửa sổ ND55 (1.4mm)", system: "Hệ ND55", thick: "1.4", weight: 1.092 },
+          { code: "ND-C3304", name: "Ngang dưới cửa đi ND55 (2.0mm)", system: "Hệ ND55", thick: "2.0", weight: 2.031 },
+          { code: "ND-C3323", name: "Đố động cửa sổ / cửa đi (1.8mm)", system: "Hệ ND55", thick: "1.8", weight: 1.057 },
+          { code: "ND-C3295", name: "Nẹp kính ND55", system: "Hệ ND55", thick: "1.0", weight: 0.272 },
+          { code: "ND-D1551", name: "Khung ngang cửa trượt ND93 (2.0mm)", system: "Hệ ND93 & ND87", thick: "2.0", weight: 2.170 },
+          { code: "ND-D1551S", name: "Khung ngang cửa trượt ND93 hệ S (1.2mm)", system: "Hệ ND93 & ND87", thick: "1.2", weight: 1.376 },
+          { code: "ND-D1543", name: "Khung đứng cửa trượt ND93 (2.0mm)", system: "Hệ ND93 & ND87", thick: "2.0", weight: 1.138 },
+          { code: "ND-D1559", name: "Khung vách hệ trượt ND93 (2.0mm)", system: "Hệ ND93 & ND87", thick: "2.0", weight: 1.074 },
+          { code: "ND-D1381", name: "Khung cửa sổ trượt ND87 (1.15mm)", system: "Hệ ND93 & ND87", thick: "1.15", weight: 0.859 },
+          { code: "ND-D1381M", name: "Khung cửa sổ trượt ND87 hệ M (1.4mm)", system: "Hệ ND93 & ND87", thick: "1.4", weight: 0.993 },
+          { code: "ND-D1871", name: "Khung cửa xếp trượt ND63", system: "Hệ ND63 Xếp Trượt", thick: "1.7", weight: 2.232 },
+          { code: "ND-D1872", name: "Cánh cửa xếp trượt ND63", system: "Hệ ND63 Xếp Trượt", thick: "1.7", weight: 2.151 },
+          { code: "ND-GK271", name: "Đố đứng mặt dựng ND65", system: "Mặt dựng ND65", thick: "2.5", weight: 3.104 },
+          { code: "ND-GK501", name: "Đố đứng mặt dựng ND65 (tiêu chuẩn)", system: "Mặt dựng ND65", thick: "2.5", weight: 2.574 },
+          { code: "ND-55402S", name: "Khung hệ vát cạnh 55", system: "Vát cạnh & Thủy lực", thick: "1.0", weight: 0.745 },
+          { code: "ND-CTL001", name: "Cánh cửa thủy lực Dinostar", system: "Vát cạnh & Thủy lực", thick: "2.0", weight: 2.960 },
+          { code: "ND-NT002", name: "Khung cánh nội thất NT2020", system: "Vát cạnh & Thủy lực", thick: "1.0", weight: 0.820 }
+        ]
+      },
+      {
+        id: "truong-thanh",
+        name: "NHÔM TRƯỜNG THÀNH",
+        fullName: "NHÔM TRƯỜNG THÀNH (Gold Door / Hệ 65 — Catalogue 2026)",
+        tier: "pro",
+        tierLabel: "Nội địa quy mô lớn • ISO 2026",
+        origin: "Việt Nam — Công ty CP SX Nhôm Trường Thành (5 Nhà máy Hà Nội & Long An)",
+        sourceFile: "CATALOGUE TRƯỜNG THÀNH 2026_nhẹ.pdf + GCN ISO 9001 (29/06/2026)",
+        standards: "ISO 9001:2015 (ISOCERT số 1869293402760-QMS, hiệu lực 2026–2029), QCVN 16:2019/BXD, Quatest 1",
+        alloy: "Nhôm hợp kim 6063-T5 (50.000 tấn/năm, 16 dây chuyền đùn ép)",
+        surface: "Sơn tĩnh điện Jotun Facade (BH 15 năm) & Jotun Super Durable (BH 25 năm)",
+        warranty: "15 – 25 năm lớp sơn Jotun (theo chứng nhận Approval của Jotun)",
+        groove: "Rãnh K cải tiến hệ XF65, Trượt Quay, Thủy lực & Lan can",
+        thermalBreak: "Không cầu",
+        doorThick: "1.2 – 2.0 mm (Hệ XF65 / Bản cánh 120 – 150mm)",
+        winThick: "1.2 – 1.4 mm",
+        slideThick: "2.0 mm (Hệ Trượt Quay / Lùa 95)",
+        performance: "Nổi bật có cánh bản lớn 120–150mm, cánh không gân, hệ trượt quay & sơn Jotun bảo hành 25 năm",
+        segment: "Nhà phố, Biệt thự, Khách sạn, Chung cư cao cấp, Đại lý toàn quốc",
+        highlights: [
+          "5 nhà máy quy mô lớn (Hà Nội 2.5ha + Long An 3.2ha), 16 dây chuyền đùn ép, 50.000 tấn/năm, 5.000 kiểu dáng.",
+          "Chứng chỉ ISO 9001:2015 do ISOCERT cấp ngày 29/06/2026 có hiệu lực đến 28/06/2029.",
+          "Đạt chứng nhận Jotun Approved Applicator cho Jotun Facade (15 năm) và Jotun Super Durable (25 năm)."
+        ],
+        systems: [
+          { code: "Hệ XF65 & Bản Lớn", type: "quay", desc: "Cánh bản 120/150mm & cánh không gân (1.2 – 2.0mm, Catalogue ghi kg/6m)" },
+          { code: "Hệ Trượt Quay & Lùa 95", type: "lua", desc: "Thanh ray & cánh hệ trượt quay TQ01/TQ02 và hệ trượt 95 (2.0mm)" },
+          { code: "Thủy lực, Lan can & Nội thất", type: "thuyluc", desc: "Hệ thủy lực TL08/TL09, Tay nắm lan can KK-01 và Nhôm nội thất DH50/DH100" }
+        ],
+        profiles: [
+          { code: "MT150", name: "Cánh cửa đi bản 150 mở trong (13.9 kg/6m)", system: "Hệ XF65 & Bản Lớn", thick: "1.9", weight: 2.317 },
+          { code: "MT120", name: "Cánh cửa đi mở trong bản 120 (11.3 kg/6m)", system: "Hệ XF65 & Bản Lớn", thick: "2.0", weight: 1.883 },
+          { code: "C120", name: "Cánh cửa đi mở ngoài bản 120 (11.3 kg/6m)", system: "Hệ XF65 & Bản Lớn", thick: "2.0", weight: 1.883 },
+          { code: "C3303P", name: "Cánh cửa đi mở ngoài không gân (9.2 kg/6m)", system: "Hệ XF65 & Bản Lớn", thick: "2.0", weight: 1.533 },
+          { code: "C3332P", name: "Cánh cửa đi mở trong không gân (9.2 kg/6m)", system: "Hệ XF65 & Bản Lớn", thick: "2.0", weight: 1.533 },
+          { code: "C3202P", name: "Cánh cửa sổ không gân (6.9 kg/6m)", system: "Hệ XF65 & Bản Lớn", thick: "1.4", weight: 1.150 },
+          { code: "C3304P", name: "Đố chân cánh không gân (7.0 kg/6m)", system: "Hệ XF65 & Bản Lớn", thick: "1.4", weight: 1.167 },
+          { code: "F-1002M", name: "Khung bao phào bản lớn (9.7 kg/6m)", system: "Hệ XF65 & Bản Lớn", thick: "1.4", weight: 1.617 },
+          { code: "FX3305", name: "Cánh phào hệ XF (12.5 kg/6m)", system: "Hệ XF65 & Bản Lớn", thick: "1.4", weight: 2.083 },
+          { code: "FC3296D", name: "Sập kính khung bao (1.87 kg/6m)", system: "Hệ XF65 & Bản Lớn", thick: "1.0", weight: 0.312 },
+          { code: "TQ01", name: "Ray động hệ Trượt Quay (6.8 kg/6m)", system: "Hệ Trượt Quay & Lùa 95", thick: "2.0", weight: 1.133 },
+          { code: "TQ02", name: "Ray tĩnh hệ Trượt Quay (9.67 kg/6m)", system: "Hệ Trượt Quay & Lùa 95", thick: "2.0", weight: 1.612 },
+          { code: "D1542", name: "Ray dưới hệ trượt 95 (10.9 kg/6m)", system: "Hệ Trượt Quay & Lùa 95", thick: "2.0", weight: 1.817 },
+          { code: "D1551", name: "Thanh ngang trên hệ trượt 95 (13.7 kg/6m)", system: "Hệ Trượt Quay & Lùa 95", thick: "2.0", weight: 2.283 },
+          { code: "TL08", name: "Đế vách kính hộp thủy lực (2.35 kg/6m)", system: "Thủy lực, Lan can & Nội thất", thick: "0.9", weight: 0.392 },
+          { code: "TL09", name: "Thanh hệ thủy lực (2.4 kg/6m)", system: "Thủy lực, Lan can & Nội thất", thick: "1.2", weight: 0.400 },
+          { code: "KK-01", name: "Tay nắm lan can (1.1 kg/m)", system: "Thủy lực, Lan can & Nội thất", thick: "1.6", weight: 1.100 },
+          { code: "DH50", name: "Thanh lá nhôm nội thất 50 (2.0 kg/6m)", system: "Thủy lực, Lan can & Nội thất", thick: "0.9", weight: 0.333 },
+          { code: "DH100", name: "Thanh lá nhôm nội thất 100 (3.6 kg/6m)", system: "Thủy lực, Lan can & Nội thất", thick: "0.9", weight: 0.600 }
+        ]
+      },
+      {
+        id: "bosswindow",
+        name: "BOSSWINDOW",
+        fullName: "Nhôm BOSSWINDOW — Tân Trường Sơn Group",
+        tier: "std",
+        tierLabel: "Độc quyền sáng chế • Đa hệ",
+        origin: "Việt Nam — Công ty CP XNK & XD Tân Trường Sơn (KCN Quất Động, Hà Nội)",
+        sourceFile: "Catalogue 2021 Bosswindow .pdf (124 trang)",
+        standards: "Hơn 250 Bằng độc quyền, Sáng chế & Kiểu dáng công nghiệp • Giải vàng Vietbuild",
+        alloy: "Nhôm hợp kim đùn ép tại nhà máy Tân Trường Sơn",
+        surface: "Sơn tĩnh điện cao cấp & Phủ phim vân gỗ",
+        warranty: "Trung tâm CSKH chính hãng Tân Trường Sơn Group",
+        groove: "Hệ độc quyền BWD & Hệ Xingfa X55/X93/X95/X135",
+        thermalBreak: "Không cầu",
+        doorThick: "1.3 mm (X55S) • Hệ BWD75/BWD65/XH65 (Cần xác minh bảng từng hệ)",
+        winThick: "1.2 mm (X55S)",
+        slideThick: "1.2 mm (X93S) • BWD120 / BWD180 / BWD94",
+        performance: "Rất mạnh các hệ sáng chế riêng: lưới chống côn trùng tích hợp (BWD118, BWD180), cửa thủy lực XH65 bản cánh 150",
+        segment: "Nhà phố, Biệt thự, Văn phòng, Công trình dùng cửa cuốn & cửa nhôm đồng bộ",
+        highlights: [
+          "Catalogue 124 trang cực kỳ chi tiết mặt cắt lắp ghép của các hệ độc quyền: BWD75, BWD65, BWD118, BWD120, BWD180, BWD94, BWD68, HP63, XH65, H100.",
+          "Cung cấp dòng Xingfa tối ưu kinh tế (X55, X93, X95, X135) công bố rõ độ dày và tỷ trọng từng thanh."
+        ],
+        systems: [
+          { code: "Hệ Xingfa X55", type: "quay", desc: "Cửa đi (1.3mm) & cửa sổ mở quay (1.2mm), có sẵn sập kính 12–30mm" },
+          { code: "Hệ Xingfa X93", type: "lua", desc: "Cửa đi & cửa sổ mở trượt liền fix (độ dày 1.2mm)" },
+          { code: "Hệ BWD75 / BWD65 / BWD118", type: "quay", desc: "Hệ mở quay độc quyền BossWindow & hệ tích hợp lưới chống côn trùng BWD118" },
+          { code: "Hệ XH65 Thủy Lực & H100", type: "matdung", desc: "Cửa đi bản lề thủy lực bản cánh 150 (XH65) & Vách kính thông tầng H100" }
+        ],
+        profiles: [
+          { code: "17/BWD-X3328S", name: "Khung bao cửa đi X55 (54.8x66)", system: "Hệ Xingfa X55", thick: "1.3", weight: 0.877 },
+          { code: "17/BWD-X3303S", name: "Cánh cửa đi mở ngoài X55 (54.8x87)", system: "Hệ Xingfa X55", thick: "1.3", weight: 1.073 },
+          { code: "17/BWD-X3332S", name: "Cánh cửa đi mở trong X55 (54.8x87)", system: "Hệ Xingfa X55", thick: "1.3", weight: 1.070 },
+          { code: "BWD-X3304S", name: "Ngang dưới cánh cửa đi X55", system: "Hệ Xingfa X55", thick: "1.3", weight: 1.444 },
+          { code: "BWD-X3323S", name: "Đố động cửa đi X55", system: "Hệ Xingfa X55", thick: "1.0", weight: 0.658 },
+          { code: "17/BWD-X3318S", name: "Khung bao cửa sổ X55", system: "Hệ Xingfa X55", thick: "1.2", weight: 0.748 },
+          { code: "17/BWD-X3202S", name: "Cánh cửa sổ X55", system: "Hệ Xingfa X55", thick: "1.2", weight: 0.960 },
+          { code: "17/BWD-X3209S", name: "Khung bao vách X55", system: "Hệ Xingfa X55", thick: "1.2", weight: 0.702 },
+          { code: "BWD-X3295", name: "Sập kính <12mm hệ X55", system: "Hệ Xingfa X55", thick: "1.0", weight: 0.272 },
+          { code: "BWD-X0347", name: "Ke góc khung bao – cánh X55", system: "Hệ Xingfa X55", thick: "4.0", weight: 3.963 },
+          { code: "BWD-X1541S", name: "Khung ngang trên X93 (93.4x40)", system: "Hệ Xingfa X93", thick: "1.2", weight: 0.944 },
+          { code: "TTS-X1551S", name: "Khung ngang trên liền fix X93", system: "Hệ Xingfa X93", thick: "1.2", weight: 1.376 },
+          { code: "BWD-X1543S", name: "Khung đứng X93", system: "Hệ Xingfa X93", thick: "1.2", weight: 0.740 },
+          { code: "BWD-X1542S", name: "Khung ngang dưới X93", system: "Hệ Xingfa X93", thick: "1.2", weight: 1.286 },
+          { code: "BWD-X1512S", name: "Khung ngang dưới liền fix X93", system: "Hệ Xingfa X93", thick: "1.2", weight: 1.674 },
+          { code: "BWD-X1547S", name: "Đứng móc cánh X93", system: "Hệ Xingfa X93", thick: "1.2", weight: 0.716 },
+          { code: "BWD-X1546S", name: "Đứng trơn cánh X93", system: "Hệ Xingfa X93", thick: "1.2", weight: 0.804 },
+          { code: "BWD-GE1110000", name: "Khung hệ độc quyền BWD75", system: "Hệ BWD75 / BWD65 / BWD118", thick: "Cần xác minh", weight: null },
+          { code: "BWD20H002", name: "Thanh đố mặt dựng thông tầng H100", system: "Hệ XH65 Thủy Lực & H100", thick: "Cần xác minh", weight: null },
+          { code: "16/050BWD1001", name: "Thanh khung cửa sổ mặt dựng H100", system: "Hệ XH65 Thủy Lực & H100", thick: "Cần xác minh", weight: null }
+        ]
+      },
+      {
+        id: "hyundai",
+        name: "HYUNDAI ALUMINUM",
+        fullName: "HYUNDAI ALUMINUM VINA (ALUKO Group Hàn Quốc)",
+        tier: "pro",
+        tierLabel: "Dự án & Mặt dựng Hàn Quốc",
+        origin: "Hàn Quốc / Nhà máy KCN Phố Nối A (Hưng Yên) & Điềm Thụy (Thái Nguyên)",
+        sourceFile: "HUYNDAI CATALOGUE.pdf (180 trang)",
+        standards: "AAMA 2603 / 2604 / 2605 • Hệ thống ONE-STOP Hàn Quốc (84.000 tấn/năm)",
+        alloy: "Phôi Billet tự đúc 6061, 6063, 7003",
+        surface: "Sơn PVDF, Acryl, Sơn bột tĩnh điện & Anodizing (10.000 tấn/năm)",
+        warranty: "Bảo hành độ bền màu sơn trên 20 năm (chuẩn AAMA)",
+        groove: "Chuẩn Hàn Quốc & Hệ HD55/HD93/HD4400/HD450",
+        thermalBreak: "Có Mặt dựng cách nhiệt hệ 150",
+        doorThick: "1.8 – 2.0 mm (Hệ 65 mở quay) • 1.0 – 1.2 mm (Hệ 100)",
+        winThick: "1.0 – 1.6 mm (Hệ mở lật 70–120 / HD55)",
+        slideThick: "1.0 – 1.2 mm (Hệ 80/90/110) • 1.4 – 2.0 mm (Xếp trượt 55)",
+        performance: "Đỉnh cao cho dự án cao tầng & mặt dựng (Hệ 80, 100, 120, 130, 135, 145 SEVT, 150 cách nhiệt, 160 Unitized, 195)",
+        segment: "Tòa nhà cao tầng, Nhà máy FDI (Samsung/KCN), Văn phòng hạng A, Khách sạn",
+        highlights: [
+          "Sở hữu máy đùn ép 8.000 tấn lớn nhất châu Á, đùn được profile rộng tới 650mm.",
+          "Hệ sinh thái mặt dựng đồ sộ nhất trong 9 hãng (từ Hệ 80 đến Hệ 195 và Mặt dựng cách nhiệt 150, Unitized 160).",
+          "Đầy đủ các hệ cửa đi, cửa trượt, cửa mở lật và hệ Indonesia Profile xuất khẩu."
+        ],
+        systems: [
+          { code: "Hệ 65 Mở Quay", type: "quay", desc: "Cửa đi mở quay cao cấp độ dày 1.8 – 2.0mm" },
+          { code: "Hệ 55 Xếp Trượt", type: "xeptruot", desc: "Cửa xếp trượt độ dày 1.4 – 2.0mm" },
+          { code: "Hệ 80 / 90 / 110 Trượt", type: "lua", desc: "Cửa trượt và vách cố định tiêu chuẩn Hàn Quốc (1.0 – 1.2mm)" },
+          { code: "Mặt dựng 80 – 135", type: "matdung", desc: "Mặt dựng kiến trúc hệ 80, 100, 120, 130, 135 (dày 1.5 – 3.0mm)" },
+          { code: "Mặt dựng 145 SEVT / 150 / 195", type: "matdung", desc: "Mặt dựng dự án lớn, hệ SEVT, cách nhiệt 150 và hệ siêu chịu lực 195 (2.0 – 3.0mm)" }
+        ],
+        profiles: [
+          { code: "65SDR0011", name: "Khung cửa đi mở quay hệ 65", system: "Hệ 65 Mở Quay", thick: "1.8", weight: 1.249 },
+          { code: "65SDR0014", name: "Thanh cánh cửa đi hệ 65", system: "Hệ 65 Mở Quay", thick: "1.8", weight: 1.428 },
+          { code: "65SDR0015", name: "Thanh cánh bản lớn hệ 65", system: "Hệ 65 Mở Quay", thick: "2.0", weight: 2.158 },
+          { code: "065DR0011", name: "Thanh khung mở quay hệ 65", system: "Hệ 65 Mở Quay", thick: "1.8", weight: 1.394 },
+          { code: "065DR0014", name: "Thanh cánh mở quay hệ 65", system: "Hệ 65 Mở Quay", thick: "1.8", weight: 1.650 },
+          { code: "055FD0011", name: "Khung cửa xếp trượt hệ 55", system: "Hệ 55 Xếp Trượt", thick: "1.6", weight: 0.845 },
+          { code: "055FD0012", name: "Thanh khung phụ xếp trượt hệ 55", system: "Hệ 55 Xếp Trượt", thick: "1.6", weight: 0.790 },
+          { code: "055FD2014", name: "Thanh cánh xếp trượt hệ 55", system: "Hệ 55 Xếp Trượt", thick: "1.4", weight: 1.084 },
+          { code: "055FD0021", name: "Ray/khung chịu lực xếp trượt hệ 55", system: "Hệ 55 Xếp Trượt", thick: "2.0", weight: 1.426 },
+          { code: "090SL0011", name: "Khung cửa trượt hệ 90", system: "Hệ 80 / 90 / 110 Trượt", thick: "1.0", weight: 1.021 },
+          { code: "090FS0018", name: "Khung trượt cố định hệ 90", system: "Hệ 80 / 90 / 110 Trượt", thick: "1.0", weight: 1.245 },
+          { code: "110SL0011A", name: "Khung cửa trượt hệ 110", system: "Hệ 80 / 90 / 110 Trượt", thick: "1.2", weight: 0.987 },
+          { code: "110FS0018", name: "Khung trượt cố định hệ 110", system: "Hệ 80 / 90 / 110 Trượt", thick: "1.0", weight: 1.367 },
+          { code: "MUL10H001", name: "Đố ngang mặt dựng hệ 100", system: "Mặt dựng 80 – 135", thick: "1.8", weight: 1.262 },
+          { code: "MUL10H002", name: "Đố đứng mặt dựng hệ 100", system: "Mặt dựng 80 – 135", thick: "2.0", weight: 1.636 },
+          { code: "MUL20H001", name: "Đố đứng mặt dựng hệ 80 / 135", system: "Mặt dựng 80 – 135", thick: "2.0", weight: 1.671 },
+          { code: "MUL20C011", name: "Thanh tăng cứng mặt dựng hệ 135", system: "Mặt dựng 80 – 135", thick: "3.0", weight: 2.260 },
+          { code: "SE0000001", name: "Đố đứng mặt dựng hệ 145 (SEVT)", system: "Mặt dựng 145 SEVT / 150 / 195", thick: "2.0", weight: 2.188 },
+          { code: "VNH000003", name: "Thanh mặt dựng hệ 150", system: "Mặt dựng 145 SEVT / 150 / 195", thick: "1.5", weight: 1.734 },
+          { code: "PKNH00017", name: "Đố đứng siêu chịu lực mặt dựng hệ 195", system: "Mặt dựng 145 SEVT / 150 / 195", thick: "2.5", weight: 3.549 },
+          { code: "PKNH00001", name: "Thanh chịu lực mặt dựng hệ 195", system: "Mặt dựng 145 SEVT / 150 / 195", thick: "3.0", weight: 2.910 }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE & LOCAL STORAGE
+    // =========================================================================
+    const STORE_KEY = "tbg_nhom_he_order_v1";
+    let activeBrandId = BRANDS[0].id;
+    let activeSystemFilter = "all";
+    let profileSearch = "";
+    let selectedCompareIds = ["alvero", "xingfa-class-a", "rolan", "truong-thanh"];
+    let sysTypeFilter = "all";
+
+    function todayISO() {
+      const d = new Date();
+      return d.toISOString().slice(0, 10);
+    }
+    function defaultOrderCode() {
+      const d = new Date();
+      const y = d.getFullYear(), m = String(d.getMonth()+1).padStart(2,'0'), day = String(d.getDate()).padStart(2,'0');
+      return `DH-TBG-${y}${m}${day}-01`;
+    }
+
+    let orderState = {
+      meta: {
+        code: defaultOrderCode(),
+        date: todayISO(),
+        project: "",
+        phone: "",
+        address: "",
+        creator: "",
+        defaultLen: "6",
+        defaultColor: "Ghi xám / Theo yêu cầu",
+        note: ""
+      },
+      items: []
+    };
+
+    try {
+      const saved = localStorage.getItem(STORE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.meta) orderState.meta = { ...orderState.meta, ...parsed.meta };
+        if (Array.isArray(parsed.items)) orderState.items = parsed.items;
+      }
+    } catch (e) {}
+
+    function persistOrder() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(orderState)); } catch (e) {}
+      updateOrderBadges();
+    }
+
+    function esc(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function switchView(name) {
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+      document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + name));
+      if (name === "compare") { renderCompareSection(); renderSystemCompare(); }
+      if (name === "order") { hydrateOrderForm(); renderOrderTable(); }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // VIEW 1: BRANDS & PROFILES CATALOG
+    // =========================================================================
+    function renderHeroStats() {
+      const sysCount = BRANDS.reduce((s, b) => s + b.systems.length, 0);
+      const profCount = BRANDS.reduce((s, b) => s + b.profiles.length, 0);
+      document.getElementById("statTotalSystems").textContent = sysCount + "+";
+      document.getElementById("statTotalProfiles").textContent = profCount;
+    }
+
+    function renderBrandGrid() {
+      const grid = document.getElementById("brandGrid");
+      grid.innerHTML = BRANDS.map(b => `
+        <button class="brand-card ${b.id === activeBrandId ? "active" : ""}" onclick="selectBrand('${b.id}')">
+          <div class="brand-card-top">
+            <h3>${esc(b.name)}</h3>
+            <span class="tier-badge tier-${b.tier}">${esc(b.tierLabel.split("•")[0].trim())}</span>
+          </div>
+          <small>${esc(b.origin.split("(")[0].trim())}</small>
+          <div class="brand-count">${b.systems.length} hệ nhôm • ${b.profiles.length} mã thanh</div>
+        </button>
+      `).join("");
+    }
+
+    function selectBrand(id) {
+      activeBrandId = id;
+      activeSystemFilter = "all";
+      profileSearch = "";
+      renderBrandGrid();
+      renderBrandDetail();
+    }
+
+    function renderBrandDetail() {
+      const b = BRANDS.find(x => x.id === activeBrandId);
+      if (!b) return;
+      const box = document.getElementById("brandDetail");
+
+      const sysChips = [
+        `<button class="chip ${activeSystemFilter === "all" ? "active" : ""}" onclick="setSystemFilter('all')">Tất cả (${b.profiles.length})</button>`,
+        ...b.systems.map(s => {
+          const cnt = b.profiles.filter(p => p.system === s.code).length;
+          return `<button class="chip ${activeSystemFilter === s.code ? "active" : ""}" onclick="setSystemFilter('${esc(s.code)}')">${esc(s.code)} (${cnt})</button>`;
+        })
+      ].join("");
+
+      const q = profileSearch.trim().toLowerCase();
+      const filtered = b.profiles.filter(p => {
+        if (activeSystemFilter !== "all" && p.system !== activeSystemFilter) return false;
+        if (q && !`${p.code} ${p.name} ${p.system} ${p.thick}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const defaultLen = Number(orderState.meta.defaultLen) || 6;
+
+      const rows = filtered.map((p, idx) => {
+        const wText = p.weight != null ? `${p.weight.toFixed(3)} kg/m` : `<span style="color:var(--muted);">Cần xác minh</span>`;
+        const barW = p.weight != null ? `${(p.weight * defaultLen).toFixed(2)} kg` : "—";
+        const inCart = orderState.items.find(it => it.brandId === b.id && it.code === p.code);
+        const inputId = `qty-${b.id}-${idx}`;
+        return `
+          <tr>
+            <td><span class="code-tag">${esc(p.code)}</span></td>
+            <td><strong>${esc(p.name)}</strong></td>
+            <td><span style="font-size:0.78rem; color:var(--brand); font-weight:700;">${esc(p.system)}</span></td>
+            <td class="num">${esc(p.thick)} mm</td>
+            <td class="num">${wText}</td>
+            <td class="num">${barW}</td>
+            <td>
+              <div class="add-row-box">
+                <input id="${inputId}" class="qty-inline" type="number" min="1" value="1" aria-label="Số cây" />
+                <button class="btn ${inCart ? "btn-green" : "btn-primary"} btn-sm" onclick="addProfileToOrder('${b.id}', '${esc(p.code)}', '${inputId}')">
+                  ${inCart ? `✓ +Thêm (có ${inCart.qty})` : "+ Chọn mã"}
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      box.innerHTML = `
+        <div class="bd-header">
+          <div>
+            <span class="tier-badge tier-${b.tier}" style="margin-bottom:6px; display:inline-block;">${esc(b.tierLabel)}</span>
+            <h2>${esc(b.fullName)}</h2>
+            <div class="bd-origin">📍 ${esc(b.origin)}</div>
+          </div>
+          <div class="bd-source">📄 Nguồn: NHOM HE / ${esc(b.sourceFile)}</div>
+        </div>
+
+        <div class="spec-grid">
+          <div class="spec-item"><label>Tiêu chuẩn / Chứng chỉ</label><div>${esc(b.standards)}</div></div>
+          <div class="spec-item"><label>Xử lý bề mặt &amp; Bảo hành</label><div>${esc(b.surface)} • ${esc(b.warranty)}</div></div>
+          <div class="spec-item"><label>Độ dày Cửa đi / Cửa sổ</label><div>Đi: ${esc(b.doorThick)}<br>Sổ: ${esc(b.winThick)}</div></div>
+          <div class="spec-item"><label>Độ dày Cửa lùa / Trượt</label><div>${esc(b.slideThick)}</div></div>
+          <div class="spec-item"><label>Rãnh phụ kiện &amp; Cầu CN</label><div>${esc(b.groove)}<br>Cầu CN: ${esc(b.thermalBreak)}</div></div>
+          <div class="spec-item"><label>Phân khúc phù hợp</label><div>${esc(b.segment)}</div></div>
+        </div>
+
+        <div style="background:var(--blue-soft); border-radius:11px; padding:12px 15px; margin-bottom:18px; font-size:0.84rem; color:var(--brand-dark);">
+          <strong>Điểm nổi bật theo Catalogue gốc:</strong>
+          <ul style="margin-top:5px; padding-left:18px; display:grid; gap:3px;">
+            ${b.highlights.map(h => `<li>${esc(h)}</li>`).join("")}
+          </ul>
+        </div>
+
+        <h3 style="font-size:1rem; color:var(--brand-dark); margin-bottom:10px;">📐 Các Hệ Nhôm Của ${esc(b.name)}</h3>
+        <div class="spec-grid" style="margin-bottom:18px;">
+          ${b.systems.map(s => `
+            <div class="spec-item" style="cursor:pointer; border-color:${activeSystemFilter === s.code ? "var(--brand)" : "var(--border)"};" onclick="setSystemFilter('${esc(s.code)}')">
+              <label>${esc(s.code)}</label>
+              <div style="font-weight:500; font-size:0.82rem; color:var(--ink-2);">${esc(s.desc)}</div>
+            </div>
+          `).join("")}
+        </div>
+
+        <h3 style="font-size:1rem; color:var(--brand-dark); margin-bottom:10px;">🔩 Bảng Mã Sản Phẩm Định Hình — Chọn trực tiếp vào Đơn Hàng</h3>
+        <div class="toolbar">
+          <div class="chips">${sysChips}</div>
+          <input class="search-input" type="text" placeholder="Tìm mã thanh (VD: ${esc(b.profiles[0].code)}) hoặc tên thanh..." value="${esc(profileSearch)}" oninput="onProfileSearch(this.value)" />
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mã sản phẩm</th>
+                <th>Tên thanh / Quy cách</th>
+                <th>Hệ nhôm</th>
+                <th>Độ dày</th>
+                <th>Tỷ trọng</th>
+                <th>KL 1 cây (${defaultLen}m)</th>
+                <th>Chọn đặt hàng (cây)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows || `<tr><td colspan="7" style="text-align:center; padding:24px; color:var(--muted);">Không tìm thấy mã thanh phù hợp.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function setSystemFilter(sys) {
+      activeSystemFilter = sys;
+      renderBrandDetail();
+    }
+    function onProfileSearch(val) {
+      profileSearch = val;
+      renderBrandDetail();
+    }
+
+    // =========================================================================
+    // VIEW 2: COMPARISON TABLES
+    // =========================================================================
+    function renderCompareSection() {
+      const checks = document.getElementById("compareChecks");
+      checks.innerHTML = BRANDS.map(b => {
+        const isOn = selectedCompareIds.includes(b.id);
+        return `<label class="chk-pill ${isOn ? "checked" : ""}" onclick="toggleCompareBrand('${b.id}')">
+          <span>${isOn ? "☑" : "☐"}</span> ${esc(b.name)}
+        </label>`;
+      }).join("");
+
+      const cols = BRANDS.filter(b => selectedCompareIds.includes(b.id));
+      const wrap = document.getElementById("compareTableWrap");
+      if (cols.length === 0) {
+        wrap.innerHTML = `<div style="padding:24px; text-align:center; color:var(--muted);">Hãy chọn ít nhất 1 hãng nhôm để xem bảng so sánh.</div>`;
+        return;
+      }
+
+      const criteria = [
+        { label: "Phân khúc định vị", key: "tierLabel" },
+        { label: "Xuất xứ & Đơn vị", key: "origin" },
+        { label: "Tiêu chuẩn & Chứng chỉ", key: "standards" },
+        { label: "Cầu cách nhiệt", key: "thermalBreak" },
+        { label: "Chuẩn rãnh phụ kiện", key: "groove" },
+        { label: "Độ dày Cửa đi mở quay", key: "doorThick" },
+        { label: "Độ dày Cửa sổ mở quay", key: "winThick" },
+        { label: "Độ dày Cửa lùa / trượt", key: "slideThick" },
+        { label: "Xử lý bề mặt", key: "surface" },
+        { label: "Bảo hành màu sắc", key: "warranty" },
+        { label: "Hiệu năng / Điểm mạnh", key: "performance" },
+        { label: "Công trình phù hợp", key: "segment" },
+        { label: "Hồ sơ PDF gốc (NHOM HE)", key: "sourceFile" }
+      ];
+
+      wrap.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Tiêu chí kỹ thuật</th>
+              ${cols.map(b => `<th style="min-width:210px;">
+                <div style="font-size:0.9rem; color:var(--brand-dark);">${esc(b.name)}</div>
+                <button class="btn btn-outline btn-sm" style="margin-top:5px;" onclick="selectBrand('${b.id}'); switchView('catalog');">Xem mã thanh →</button>
+              </th>`).join("")}
+            </tr>
+          </thead>
+          <tbody>
+            ${criteria.map(c => `
+              <tr>
+                <td>${esc(c.label)}</td>
+                ${cols.map(b => `<td>${esc(b[c.key])}</td>`).join("")}
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function toggleCompareBrand(id) {
+      if (selectedCompareIds.includes(id)) {
+        if (selectedCompareIds.length > 1) selectedCompareIds = selectedCompareIds.filter(x => x !== id);
+      } else {
+        selectedCompareIds.push(id);
+      }
+      renderCompareSection();
+    }
+
+    function selectComparePreset(preset) {
+      if (preset === "premium") selectedCompareIds = ["alvero", "xingfa-class-a", "rolan", "hyundai"];
+      else if (preset === "popular") selectedCompareIds = ["vasco", "xingfa-qd", "dinostar", "truong-thanh", "bosswindow"];
+      else selectedCompareIds = BRANDS.map(b => b.id);
+      renderCompareSection();
+    }
+
+    function renderSystemCompare() {
+      const wrap = document.getElementById("systemCompareWrap");
+      const rows = [];
+      BRANDS.forEach(b => {
+        b.systems.forEach(s => {
+          if (sysTypeFilter !== "all" && s.type !== sysTypeFilter) return;
+          const sampleCodes = b.profiles.filter(p => p.system === s.code).slice(0, 3).map(p => p.code).join(", ");
+          rows.push(`
+            <tr>
+              <td><strong>${esc(b.name)}</strong></td>
+              <td><span class="code-tag">${esc(s.code)}</span></td>
+              <td>${esc(s.desc)}</td>
+              <td class="num" style="font-size:0.78rem;">${esc(sampleCodes || "—")}</td>
+              <td><button class="btn btn-primary btn-sm" onclick="selectBrand('${b.id}'); setSystemFilter('${esc(s.code)}'); switchView('catalog');">Chọn mã →</button></td>
+            </tr>
+          `);
+        });
+      });
+      wrap.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Hãng nhôm</th>
+              <th>Hệ nhôm</th>
+              <th>Thông số &amp; Quy cách chính</th>
+              <th>Mã thanh tiêu biểu</th>
+              <th>Đặt hàng</th>
+            </tr>
+          </thead>
+          <tbody>${rows.join("")}</tbody>
+        </table>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 3: ORDER BUILDER + PRINT A4 + EXPORT EXCEL/HTML/JSON
+    // =========================================================================
+    function addProfileToOrder(brandId, code, inputId) {
+      const b = BRANDS.find(x => x.id === brandId);
+      const p = b && b.profiles.find(x => x.code === code);
+      if (!b || !p) return;
+      const qtyEl = document.getElementById(inputId);
+      const addQty = Math.max(1, parseInt(qtyEl ? qtyEl.value : "1", 10) || 1);
+
+      const existing = orderState.items.find(it => it.brandId === brandId && it.code === code);
+      if (existing) {
+        existing.qty += addQty;
+      } else {
+        orderState.items.push({
+          uid: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          brandId: b.id,
+          brandName: b.name,
+          system: p.system,
+          code: p.code,
+          name: p.name,
+          thick: p.thick,
+          weight: p.weight,
+          lengthM: Number(orderState.meta.defaultLen) || 6,
+          qty: addQty,
+          color: orderState.meta.defaultColor || "Theo yêu cầu",
+          unitPriceKg: 0
+        });
+      }
+      persistOrder();
+      renderBrandDetail();
+      showToast(`✓ Đã thêm ${addQty} cây [${p.code}] (${b.name}) vào đơn hàng!`);
+    }
+
+    function addCustomOrderLine() {
+      orderState.items.push({
+        uid: Date.now() + "_custom",
+        brandId: "custom",
+        brandName: "Vật tư bổ sung",
+        system: "Tự nhập",
+        code: "VT-" + (orderState.items.length + 1),
+        name: "Phụ kiện / Gioăng / Ke góc / Kính (ghi rõ tên)",
+        thick: "-",
+        weight: null,
+        lengthM: Number(orderState.meta.defaultLen) || 6,
+        qty: 1,
+        color: orderState.meta.defaultColor || "",
+        unitPriceKg: 0
+      });
+      persistOrder();
+      renderOrderTable();
+      showToast("Đã thêm 1 dòng vật tư tự do vào đơn hàng.");
+    }
+
+    function updateOrderItem(uid, field, val) {
+      const it = orderState.items.find(x => x.uid === uid);
+      if (!it) return;
+      if (field === "qty") it.qty = Math.max(1, parseInt(val, 10) || 1);
+      else if (field === "lengthM") it.lengthM = Math.max(0.1, parseFloat(val) || 6);
+      else if (field === "weight") it.weight = val === "" ? null : Math.max(0, parseFloat(val) || 0);
+      else if (field === "unitPriceKg") it.unitPriceKg = Math.max(0, parseFloat(val) || 0);
+      else it[field] = val;
+      persistOrder();
+      renderOrderSummaryOnly();
+    }
+
+    function removeOrderItem(uid) {
+      orderState.items = orderState.items.filter(x => x.uid !== uid);
+      persistOrder();
+      renderOrderTable();
+      renderBrandDetail();
+    }
+
+    function clearOrder() {
+      if (orderState.items.length === 0) return;
+      if (!confirm("Xóa toàn bộ các mã đang có trong phiếu đơn hàng tạm này?")) return;
+      orderState.items = [];
+      persistOrder();
+      renderOrderTable();
+      renderBrandDetail();
+      showToast("Đã làm trống phiếu đơn hàng.");
+    }
+
+    function hydrateOrderForm() {
+      document.getElementById("ordCode").value = orderState.meta.code || defaultOrderCode();
+      document.getElementById("ordDate").value = orderState.meta.date || todayISO();
+      document.getElementById("ordProject").value = orderState.meta.project || "";
+      document.getElementById("ordPhone").value = orderState.meta.phone || "";
+      document.getElementById("ordAddress").value = orderState.meta.address || "";
+      document.getElementById("ordCreator").value = orderState.meta.creator || "";
+      document.getElementById("ordDefaultLen").value = orderState.meta.defaultLen || "6";
+      document.getElementById("ordDefaultColor").value = orderState.meta.defaultColor || "";
+      document.getElementById("ordNote").value = orderState.meta.note || "";
+    }
+
+    function saveOrderMeta() {
+      orderState.meta = {
+        code: document.getElementById("ordCode").value.trim(),
+        date: document.getElementById("ordDate").value,
+        project: document.getElementById("ordProject").value.trim(),
+        phone: document.getElementById("ordPhone").value.trim(),
+        address: document.getElementById("ordAddress").value.trim(),
+        creator: document.getElementById("ordCreator").value.trim(),
+        defaultLen: document.getElementById("ordDefaultLen").value,
+        defaultColor: document.getElementById("ordDefaultColor").value.trim(),
+        note: document.getElementById("ordNote").value.trim()
+      };
+      persistOrder();
+    }
+
+    function calcOrderTotals() {
+      let sku = orderState.items.length;
+      let bars = 0;
+      let totalKg = 0;
+      let totalMoney = 0;
+      orderState.items.forEach(it => {
+        const qty = Number(it.qty) || 0;
+        const len = Number(it.lengthM) || 6;
+        bars += qty;
+        const kg = it.weight != null ? qty * len * Number(it.weight) : 0;
+        totalKg += kg;
+        if (it.unitPriceKg > 0 && kg > 0) totalMoney += kg * Number(it.unitPriceKg);
+      });
+      return { sku, bars, totalKg, totalMoney };
+    }
+
+    function updateOrderBadges() {
+      const t = calcOrderTotals();
+      document.getElementById("navCartCount").textContent = `${t.sku} mã`;
+      const fb = document.getElementById("floatingBar");
+      if (t.sku > 0) {
+        fb.classList.remove("hidden");
+        document.getElementById("fbSku").textContent = t.sku;
+        document.getElementById("fbBars").textContent = t.bars;
+        document.getElementById("fbKg").textContent = `${t.totalKg.toFixed(1)} kg`;
+      } else {
+        fb.classList.add("hidden");
+      }
+      renderOrderSummaryOnly();
+    }
+
+    function renderOrderSummaryOnly() {
+      const t = calcOrderTotals();
+      const elSku = document.getElementById("sumSku");
+      if (!elSku) return;
+      elSku.textContent = t.sku;
+      document.getElementById("sumBars").textContent = t.bars;
+      document.getElementById("sumKg").textContent = `${t.totalKg.toFixed(2)} kg`;
+      document.getElementById("sumMoney").textContent = `${Math.round(t.totalMoney).toLocaleString("vi-VN")} đ`;
+    }
+
+    function renderOrderTable() {
+      const wrap = document.getElementById("orderTableContainer");
+      if (orderState.items.length === 0) {
+        wrap.innerHTML = `<div style="text-align:center; padding:32px 16px; background:var(--bg); border:1px dashed var(--border-strong); border-radius:12px;">
+          <p style="font-weight:700; color:var(--ink-2); margin-bottom:10px;">Chưa có mã sản phẩm nào trong đơn hàng.</p>
+          <button class="btn btn-primary" onclick="switchView('catalog')">📚 Quay lại Catalog chọn mã thanh nhôm</button>
+        </div>`;
+        renderOrderSummaryOnly();
+        return;
+      }
+
+      const rows = orderState.items.map((it, i) => {
+        const kg = it.weight != null ? (it.qty * it.lengthM * it.weight) : null;
+        const money = (kg != null && it.unitPriceKg > 0) ? Math.round(kg * it.unitPriceKg) : 0;
+        return `
+          <tr>
+            <td class="num">${i + 1}</td>
+            <td>
+              <strong>${esc(it.brandName)}</strong><br>
+              <span style="font-size:0.75rem; color:var(--muted);">${esc(it.system)}</span>
+            </td>
+            <td>
+              <input type="text" value="${esc(it.code)}" style="width:115px; font-family:var(--font-mono); font-weight:700; padding:4px 6px; border:1px solid var(--border-strong); border-radius:6px;" oninput="updateOrderItem('${it.uid}','code',this.value)" />
+            </td>
+            <td>
+              <input type="text" value="${esc(it.name)}" style="min-width:170px; width:100%; padding:4px 6px; border:1px solid var(--border); border-radius:6px; font-size:0.82rem;" oninput="updateOrderItem('${it.uid}','name',this.value)" />
+            </td>
+            <td>
+              <input type="text" value="${esc(it.color)}" style="width:105px; padding:4px 6px; border:1px solid var(--border); border-radius:6px; font-size:0.8rem;" oninput="updateOrderItem('${it.uid}','color',this.value)" />
+            </td>
+            <td>
+              <input type="number" step="0.1" min="1" value="${it.lengthM}" style="width:58px; text-align:center; padding:4px; border:1px solid var(--border-strong); border-radius:6px; font-family:var(--font-mono);" oninput="updateOrderItem('${it.uid}','lengthM',this.value); renderOrderTable();" />
+            </td>
+            <td>
+              <input type="number" min="1" value="${it.qty}" style="width:62px; text-align:center; padding:4px; border:1px solid var(--border-strong); border-radius:6px; font-family:var(--font-mono); font-weight:700;" oninput="updateOrderItem('${it.uid}','qty',this.value); renderOrderTable();" />
+            </td>
+            <td class="num">${kg != null ? kg.toFixed(2) + " kg" : "Cần xác minh"}</td>
+            <td>
+              <input type="number" min="0" step="1000" value="${it.unitPriceKg || ""}" placeholder="đ/kg" style="width:88px; text-align:right; padding:4px 6px; border:1px solid var(--border); border-radius:6px; font-family:var(--font-mono);" oninput="updateOrderItem('${it.uid}','unitPriceKg',this.value); renderOrderTable();" />
+            </td>
+            <td class="num">${money > 0 ? money.toLocaleString("vi-VN") + " đ" : "—"}</td>
+            <td><button class="btn btn-danger btn-sm" title="Xóa dòng" onclick="removeOrderItem('${it.uid}')">✕</button></td>
+          </tr>
+        `;
+      }).join("");
+
+      wrap.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>STT</th>
+                <th>Hãng / Hệ</th>
+                <th>Mã thanh</th>
+                <th>Tên sản phẩm</th>
+                <th>Màu sắc</th>
+                <th>Dài (m)</th>
+                <th>SL (cây)</th>
+                <th>Tổng KL</th>
+                <th>Đơn giá (đ/kg)</th>
+                <th>Thành tiền</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+      renderOrderSummaryOnly();
+    }
+
+    function buildPrintableHTML(standalone) {
+      saveOrderMeta();
+      const m = orderState.meta;
+      const t = calcOrderTotals();
+      const rows = orderState.items.map((it, i) => {
+        const lenTotal = (it.qty * it.lengthM).toFixed(1);
+        const kg = it.weight != null ? (it.qty * it.lengthM * it.weight).toFixed(2) : "Cần xác minh";
+        const money = (it.weight != null && it.unitPriceKg > 0)
+          ? Math.round(it.qty * it.lengthM * it.weight * it.unitPriceKg).toLocaleString("vi-VN") + " đ"
+          : "—";
+        return `<tr>
+          <td style="text-align:center;">${i + 1}</td>
+          <td><strong>${esc(it.brandName)}</strong><br><small>${esc(it.system)}</small></td>
+          <td style="font-family:Consolas,monospace; font-weight:700;">${esc(it.code)}</td>
+          <td>${esc(it.name)} <small>(Dày: ${esc(it.thick)})</small></td>
+          <td>${esc(it.color)}</td>
+          <td style="text-align:center;">${it.lengthM}m</td>
+          <td style="text-align:center; font-weight:700;">${it.qty}</td>
+          <td style="text-align:right;">${lenTotal}m</td>
+          <td style="text-align:right;">${kg}</td>
+          <td style="text-align:right;">${money}</td>
+        </tr>`;
+      }).join("");
+
+      const bodyHtml = `
+        <div class="ps-head">
+          <div>
+            <div style="font-size:13pt; font-weight:800; color:#003c75;">CÔNG TY NHÔM KÍNH THIÊN BÌNH</div>
+            <div style="font-size:8.5pt; color:#475569;">Sứ mệnh: "Vững bền kiến trúc — Nâng tầm không gian"</div>
+            <div style="font-size:8.5pt; color:#475569;">MST: 0107414620 • Hotline Kỹ thuật 24/7: 0822.121.111</div>
+          </div>
+          <div style="text-align:right; font-size:9pt;">
+            <div><strong>Số đơn:</strong> ${esc(m.code || defaultOrderCode())}</div>
+            <div><strong>Ngày lập:</strong> ${esc(m.date || todayISO())}</div>
+          </div>
+        </div>
+        <div class="ps-title">
+          <h1>PHIẾU ĐẶT HÀNG VẬT TƯ NHÔM HỆ</h1>
+        </div>
+        <div class="ps-meta">
+          <div><strong>Công trình / Khách hàng:</strong> ${esc(m.project || "................................")}</div>
+          <div><strong>Điện thoại:</strong> ${esc(m.phone || "................................")}</div>
+          <div><strong>Địa chỉ giao hàng:</strong> ${esc(m.address || "................................")}</div>
+          <div><strong>Người lập đơn:</strong> ${esc(m.creator || "................................")}</div>
+          <div style="grid-column:1 / -1;"><strong>Ghi chú kỹ thuật:</strong> ${esc(m.note || "Kiểm tra đúng mã thanh, độ dày, màu sơn và tem chính hãng khi giao nhận.")}</div>
+        </div>
+        <table class="ps-table">
+          <thead>
+            <tr>
+              <th style="width:32px; text-align:center;">STT</th>
+              <th>Hãng / Hệ</th>
+              <th>Mã SP</th>
+              <th>Tên thanh định hình</th>
+              <th>Màu sắc</th>
+              <th>Dài/cây</th>
+              <th>SL (cây)</th>
+              <th>Tổng mét</th>
+              <th>Khối lượng (kg)</th>
+              <th>Thành tiền</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <div class="ps-summary">
+          <table>
+            <tr><td>Tổng số mã sản phẩm:</td><td style="text-align:right;"><strong>${t.sku} mã</strong></td></tr>
+            <tr><td>Tổng số lượng cây nhôm:</td><td style="text-align:right;"><strong>${t.bars} cây</strong></td></tr>
+            <tr><td>Tổng khối lượng ước tính:</td><td style="text-align:right;"><strong>${t.totalKg.toFixed(2)} kg</strong></td></tr>
+            <tr><td>Tổng thành tiền dự kiến:</td><td style="text-align:right;"><strong style="color:#003c75;">${Math.round(t.totalMoney).toLocaleString("vi-VN")} VNĐ</strong></td></tr>
+          </table>
+        </div>
+        <div class="ps-signs">
+          <div><strong>NGƯỜI LẬP ĐƠN</strong><br><small>(Ký, ghi rõ họ tên)</small><div class="sig-space"></div></div>
+          <div><strong>KỸ THUẬT &amp; VẬT TƯ</strong><br><small>(Kiểm tra mã &amp; định mức)</small><div class="sig-space"></div></div>
+          <div><strong>GIÁM ĐỐC DUYỆT</strong><br><small>(Phê duyệt đặt hàng)</small><div class="sig-space"></div></div>
+        </div>
+      `;
+
+      if (!standalone) return bodyHtml;
+      return `<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><title>Đơn hàng ${esc(m.code)}</title>
+      <style>
+        body{font-family:Arial,sans-serif;max-width:960px;margin:20px auto;padding:20px;color:#111;}
+        .ps-head{display:flex;justify-content:space-between;border-bottom:2px solid #003c75;padding-bottom:10px;margin-bottom:14px;}
+        .ps-title{text-align:center;margin:14px 0;} .ps-title h1{font-size:20px;color:#003c75;}
+        .ps-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:13px;background:#f8fafc;border:1px solid #cbd5e1;padding:12px;border-radius:6px;margin-bottom:14px;}
+        .ps-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:14px;}
+        .ps-table th,.ps-table td{border:1px solid #94a3b8;padding:7px 8px;} .ps-table th{background:#e2e8f0;}
+        .ps-summary{display:flex;justify-content:flex-end;margin-bottom:20px;} .ps-summary table{width:340px;border-collapse:collapse;font-size:13.5px;} .ps-summary td{padding:5px 8px;border-bottom:1px solid #cbd5e1;}
+        .ps-signs{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin-top:28px;font-size:13px;} .sig-space{height:70px;}
+        @media print{.no-print{display:none;}}
+      </style></head><body>
+      <div class="no-print" style="margin-bottom:14px;text-align:right;"><button onclick="window.print()" style="padding:8px 16px;background:#003c75;color:#fff;border:none;border-radius:6px;cursor:pointer;font-weight:700;">🖨️ In phiếu này</button></div>
+      ${bodyHtml}</body></html>`;
+    }
+
+    function printOrder() {
+      if (orderState.items.length === 0) {
+        showToast("⚠️ Vui lòng chọn ít nhất 1 mã sản phẩm trước khi in!");
+        return;
+      }
+      document.getElementById("printSheet").innerHTML = buildPrintableHTML(false);
+      window.print();
+    }
+
+    function downloadBlob(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportOrderHTML() {
+      if (orderState.items.length === 0) {
+        showToast("⚠️ Chưa có sản phẩm để lưu phiếu HTML!");
+        return;
+      }
+      const fname = `${(orderState.meta.code || "don-hang-nhom").replace(/[^a-zA-Z0-9_-]/g, "_")}.html`;
+      downloadBlob(fname, buildPrintableHTML(true), "text/html;charset=utf-8");
+      showToast(`📄 Đã lưu phiếu đơn hàng ${fname} về máy!`);
+    }
+
+    function exportOrderCSV() {
+      if (orderState.items.length === 0) {
+        showToast("⚠️ Chưa có sản phẩm để xuất file Excel/CSV!");
+        return;
+      }
+      saveOrderMeta();
+      const m = orderState.meta;
+      const t = calcOrderTotals();
+      const q = v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+      const lines = [
+        [q("PHIẾU ĐẶT HÀNG VẬT TƯ NHÔM HỆ — THIÊN BÌNH")],
+        [q("Mã đơn"), q(m.code), q("Ngày lập"), q(m.date)],
+        [q("Công trình / KH"), q(m.project), q("SĐT"), q(m.phone)],
+        [q("Địa chỉ"), q(m.address), q("Người lập"), q(m.creator)],
+        [q("Ghi chú"), q(m.note)],
+        [],
+        ["STT","Hãng nhôm","Hệ nhôm","Mã sản phẩm","Tên thanh","Độ dày","Màu sắc","Chiều dài (m)","Số lượng (cây)","Tổng mét (m)","Tỷ trọng (kg/m)","Tổng KL (kg)","Đơn giá (đ/kg)","Thành tiền (đ)"].map(q)
+      ];
+      orderState.items.forEach((it, idx) => {
+        const lenTot = (it.qty * it.lengthM).toFixed(2);
+        const kg = it.weight != null ? (it.qty * it.lengthM * it.weight).toFixed(3) : "";
+        const money = (it.weight != null && it.unitPriceKg > 0) ? Math.round(it.qty * it.lengthM * it.weight * it.unitPriceKg) : 0;
+        lines.push([idx+1, it.brandName, it.system, it.code, it.name, it.thick, it.color, it.lengthM, it.qty, lenTot, it.weight ?? "Cần xác minh", kg || "Cần xác minh", it.unitPriceKg || 0, money].map(q));
+      });
+      lines.push([]);
+      lines.push([q("TỔNG CỘNG"), "", "", q(`${t.sku} mã`), "", "", "", "", q(t.bars), "", "", q(t.totalKg.toFixed(2)), "", q(Math.round(t.totalMoney))]);
+
+      const csv = "\uFEFF" + lines.map(r => r.join(",")).join("\r\n");
+      const fname = `${(m.code || "don-hang-nhom").replace(/[^a-zA-Z0-9_-]/g, "_")}.csv`;
+      downloadBlob(fname, csv, "text/csv;charset=utf-8");
+      showToast(`📊 Đã xuất file Excel/CSV ${fname} về máy!`);
+    }
+
+    function exportOrderJSON() {
+      saveOrderMeta();
+      const fname = `${(orderState.meta.code || "don-hang-nhom").replace(/[^a-zA-Z0-9_-]/g, "_")}.json`;
+      downloadBlob(fname, JSON.stringify(orderState, null, 2), "application/json");
+      showToast(`💾 Đã lưu file nháp ${fname} về máy!`);
+    }
+
+    function importOrderJSON(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed.meta && Array.isArray(parsed.items)) {
+            orderState = parsed;
+            persistOrder();
+            hydrateOrderForm();
+            renderOrderTable();
+            renderBrandDetail();
+            showToast("✅ Đã mở lại đơn hàng đã lưu thành công!");
+          } else {
+            showToast("⚠️ File JSON không đúng định dạng đơn hàng.");
+          }
+        } catch (err) {
+          showToast("⚠️ Lỗi đọc file JSON.");
+        }
+      };
+      r.readAsText(f);
+      e.target.value = "";
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+    document.querySelectorAll("#sysTypeChips .chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        sysTypeFilter = chip.dataset.type;
+        document.querySelectorAll("#sysTypeChips .chip").forEach(c => c.classList.toggle("active", c.dataset.type === sysTypeFilter));
+        renderSystemCompare();
+      });
+    });
+
+    renderHeroStats();
+    renderBrandGrid();
+    renderBrandDetail();
+    hydrateOrderForm();
+    updateOrderBadges();
+  </script>
+</body>
+</html>
