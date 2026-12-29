@@ -641,6 +641,169 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
+    /* CROSS-SECTION GALLERY & MODAL */
+    .sheet-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .sheet-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.16s;
+      text-align: left;
+      padding: 0;
+      font-family: inherit;
+    }
+    .sheet-card:hover {
+      border-color: var(--brand);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .sheet-thumb {
+      width: 100%;
+      height: 115px;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+    }
+    .sheet-caption {
+      padding: 8px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--brand-dark);
+      line-height: 1.3;
+    }
+    .cat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .cat-pill {
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink-2);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cat-pill.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: #855805;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(11, 19, 43, 0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--card);
+      border-radius: 16px;
+      width: min(1140px, 96vw);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    }
+    .modal-head {
+      padding: 14px 18px;
+      background: var(--brand-dark);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .modal-head h3 { font-family: var(--font-display); font-size: 1rem; margin: 0; }
+    .modal-sub { font-size: 0.78rem; color: #cbd5e1; margin-top: 2px; }
+    .modal-tools {
+      padding: 9px 16px;
+      background: var(--subtle);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .modal-stage {
+      flex: 1;
+      overflow: auto;
+      background: #e2e8f0;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .drawing-wrap {
+      position: relative;
+      display: inline-block;
+      background: #fff;
+      box-shadow: var(--shadow-md);
+      border-radius: 6px;
+      transition: width 0.2s ease;
+      max-width: none;
+    }
+    .drawing-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+    .drawing-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 96px;
+      height: 36px;
+      border: 3px solid #dc2626;
+      background: rgba(250, 204, 21, 0.28);
+      border-radius: 8px;
+      box-shadow: 0 0 0 6px rgba(220, 38, 38, 0.22);
+      pointer-events: none;
+      animation: pinPulse 1.5s infinite;
+    }
+    .drawing-pin::after {
+      content: attr(data-code);
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #dc2626;
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+    @keyframes pinPulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.25); }
+      50% { box-shadow: 0 0 0 11px rgba(220, 38, 38, 0.08); }
+    }
+
     /* PRINT SHEET (Hidden on screen, visible on @media print) */
     #printSheet { display: none; }
 
@@ -656,7 +819,7 @@
 
     @media print {
       body { background: #fff; padding: 0; color: #000; }
-      .topbar, .navbar, .container, .floating-bar, .toast { display: none !important; }
+      .topbar, .navbar, .container, .floating-bar, .toast, .modal-backdrop { display: none !important; }
       #printSheet {
         display: block !important;
         font-family: 'Plus Jakarta Sans', Arial, sans-serif;
@@ -751,14 +914,16 @@
           Toàn bộ mã thanh định hình, độ dày (mm), tỷ trọng (kg/m) và chứng chỉ chất lượng được trích xuất trực tiếp từ bộ Catalogue PDF gốc trong thư mục <code>NHOM HE</code>. Chọn mã thanh theo từng hệ nhôm để lên đơn hàng, in khổ A4 hoặc lưu về máy tính dưới dạng Excel/HTML/JSON.
         </p>
         <div style="display:flex; flex-wrap:wrap; gap:9px;">
-          <button class="btn btn-gold" onclick="switchView('compare')">⚖️ So sánh 9 hãng nhôm</button>
-          <button class="btn btn-outline" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.3);" onclick="switchView('order')">🧾 Mở phiếu tạo đơn hàng</button>
+          <button class="btn btn-gold" onclick="selectBrand('dinostar'); switchView('catalog');">📐 Full 381 mã &amp; Mặt cắt Dinostar</button>
+          <button class="btn btn-outline" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.3);" onclick="switchView('compare')">⚖️ So sánh 9 hãng</button>
+          <button class="btn btn-outline" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.3);" onclick="switchView('order')">🧾 Tạo đơn hàng</button>
         </div>
       </div>
-      <div class="hero-stats">
+      <div class="hero-stats" style="grid-template-columns:repeat(2,1fr);">
         <div class="h-stat"><strong>9</strong><span>Hãng nhôm lớn</span></div>
-        <div class="h-stat"><strong id="statTotalSystems">0</strong><span>Hệ nhôm tiêu biểu</span></div>
-        <div class="h-stat"><strong id="statTotalProfiles">0</strong><span>Mã thanh định hình</span></div>
+        <div class="h-stat"><strong id="statTotalSystems">0</strong><span>Hệ nhôm kỹ thuật</span></div>
+        <div class="h-stat"><strong id="statTotalProfiles">0</strong><span>Mã thanh, nẹp &amp; ke</span></div>
+        <div class="h-stat"><strong id="statTotalSheets">50</strong><span>Bản vẽ mặt cắt gốc</span></div>
       </div>
     </section>
 
@@ -921,11 +1086,47 @@
     <button class="btn btn-gold btn-sm" onclick="switchView('order')">Xem &amp; Xuất Đơn Hàng →</button>
   </div>
 
+  <!-- CROSS-SECTION LIGHTBOX MODAL -->
+  <div class="modal-backdrop" id="drawingModal" onclick="if(event.target===this) closeDrawingModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="dmTitle">Bản vẽ Mặt cắt Nhôm</h3>
+          <div class="modal-sub" id="dmSub"></div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button class="btn btn-gold btn-sm" id="dmAddBtn" style="display:none;" onclick="addCurrentModalProfile()">+ Thêm mã này vào đơn</button>
+          <button class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.3);" onclick="closeDrawingModal()">✕ Đóng (ESC)</button>
+        </div>
+      </div>
+      <div class="modal-tools">
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" id="dmPrevBtn" onclick="stepDrawingSheet(-1)">← Trang trước</button>
+          <span id="dmSheetIndex" style="font-size:0.8rem; font-weight:700; color:var(--brand-dark); padding:0 6px;"></span>
+          <button class="btn btn-outline btn-sm" id="dmNextBtn" onclick="stepDrawingSheet(1)">Trang sau →</button>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">Thu phóng:</span>
+          <button class="btn btn-outline btn-sm" onclick="setDrawingZoom(100)">100%</button>
+          <button class="btn btn-outline btn-sm" onclick="setDrawingZoom(155)">155%</button>
+          <button class="btn btn-outline btn-sm" onclick="setDrawingZoom(225)">225%</button>
+        </div>
+      </div>
+      <div class="modal-stage" id="dmStage">
+        <div class="drawing-wrap" id="dmWrap" style="width:100%;">
+          <img id="dmImg" src="" alt="Mặt cắt nhôm kỹ thuật" />
+          <div class="drawing-pin" id="dmPin" style="display:none;" data-code=""></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- PRINTABLE A4 SHEET -->
   <div id="printSheet"></div>
 
   <div class="toast" id="toast"></div>
 
+  <script src="dinostar-381.js"></script>
   <script>
     // =========================================================================
     // VERIFIED CATALOG DATASET EXTRACTED DIRECTLY FROM D:\AI TBG\AI AUTO\NHOM HE
@@ -1253,60 +1454,46 @@
       {
         id: "dinostar",
         name: "DINOSTAR (NGỌC DIỆP)",
-        fullName: "Nhôm DINOSTAR — Công ty CP Nhôm Ngọc Diệp",
+        fullName: "Nhôm DINOSTAR — Công ty CP Nhôm Ngọc Diệp (FULL 100% 381 MÃ + 25 MẶT CẮT)",
         tier: "pro",
-        tierLabel: "Nội địa cao cấp • Đa độ dày",
+        tierLabel: "FULL 381 mã • 25 mặt cắt gốc",
         origin: "Việt Nam — Tập đoàn Ngọc Diệp (Catalogue Dinostar 23)",
-        sourceFile: "CATALOGUE DINOSTAR NGOC DIEP23.pdf (84 trang)",
-        standards: "Sản xuất tại nhà máy Nhôm Ngọc Diệp (Việt Nam) • Phát hành T5/2022",
+        sourceFile: "CATALOGUE DINOSTAR NGOC DIEP23.pdf (84 trang • Đã nạp 100% mã)",
+        standards: "ISO 9001:2015, ISO 14001:2015, TCVN 5838:1994, JIS H 4100:2015, EN 755-9:2016 (VIETCERT)",
         alloy: "Nhôm hợp kim 6063-T5",
         surface: "Sơn tĩnh điện cao cấp & Phim vân gỗ",
         warranty: "Theo chính sách chính hãng Nhôm Dinostar — Ngọc Diệp",
-        groove: "Rãnh K chuẩn Xingfa, Hệ Việt Pháp & Hệ Thủy lực / Nội thất",
+        groove: "Rãnh K chuẩn Xingfa, Hệ Việt Pháp, Vát cạnh, Thủy lực, Nội thất & Hệ Phổ thông (AND)",
         thermalBreak: "Không cầu",
-        doorThick: "1.2 mm (S) / 1.4 mm (M) / 2.0 mm (Tiêu chuẩn ND55)",
-        winThick: "1.2 mm (S) / 1.4 mm (Tiêu chuẩn ND55)",
-        slideThick: "1.2 – 2.0 mm (ND93) • 1.15 – 1.4 mm (ND87)",
-        performance: "Cực kỳ linh hoạt chọn 3 cấp độ dày (S / M / Tiêu chuẩn) trên cùng một hệ khuôn",
-        segment: "Dự án dân dụng, Nhà phố, Chung cư, Tủ bếp / Nội thất nhôm NT2020",
+        doorThick: "1.2 mm (S) / 1.4 mm (M) / 2.0 mm (Tiêu chuẩn ND-XF55)",
+        winThick: "1.2 mm (S) / 1.4 mm (Tiêu chuẩn ND-XF55)",
+        slideThick: "1.2 – 2.0 mm (ND-XF93) • 1.15 – 1.4 mm (ND-XF87) • 1.7 mm (ND-XF95)",
+        performance: "Nạp đầy đủ 100% 381 mã thanh chính, nẹp kính, ke góc, đố, lá sách, phụ kiện, nhôm hộp & 25 trang mặt cắt gốc",
+        segment: "Dự án dân dụng, Nhà phố, Chung cư, Mặt dựng, Nội thất NT2020 & Nhôm phổ thông",
         highlights: [
-          "Ưu điểm lớn nhất: Mỗi mã thanh ND55/ND93 đều có đủ 3 phiên bản độ dày (Tiêu chuẩn 2.0mm, M 1.4mm, S 1.2mm) giúp tối ưu dự toán công trình.",
-          "Dải sản phẩm rộng tới 300+ mã thanh: ND55, ND93, ND87, ND63, Mặt dựng ND65, Việt Pháp 4400/4500/2600, Vát cạnh, Thủy lực và Nội thất NT2020."
+          "Đã trích xuất 100% toàn bộ 381 mã thanh, nẹp kính (78 mã), ke/nối/phụ kiện (38 mã), đố/lá sách (42 mã), nhôm hộp (41 mã) & 25 trang mặt cắt gốc từ Catalogue Dinostar 23.",
+          "Mỗi mã thanh ND-XF55 / ND-XF93 có đủ 3 phiên bản độ dày (Tiêu chuẩn 2.0mm, M 1.4mm, S 1.2mm) kèm 100% tỷ trọng kg/m chính xác.",
+          "Bấm nút '📐 Mặt cắt' trên bất kỳ mã nào để phóng to bản vẽ mặt cắt gốc và định vị chính xác vị trí thanh nhôm."
         ],
         systems: [
-          { code: "Hệ ND55", type: "quay", desc: "Cửa đi & cửa sổ mở quay chuẩn Xingfa 3 cấp độ dày (1.2 / 1.4 / 2.0mm)" },
-          { code: "Hệ ND93 & ND87", type: "lua", desc: "Cửa đi & cửa sổ mở trượt (1.15 – 2.0mm)" },
-          { code: "Hệ ND63 Xếp Trượt", type: "xeptruot", desc: "Cửa đi xếp trượt độ dày 1.5 – 1.7mm" },
-          { code: "Mặt dựng ND65", type: "matdung", desc: "Mặt dựng lộ đố / giấu đố độ dày 2.0 – 3.5mm" },
-          { code: "Vát cạnh & Thủy lực", type: "thuyluc", desc: "Hệ vát cạnh 55 (1.0mm), Cửa thủy lực (2.0mm) & Nội thất NT2020" }
+          { code: "Hệ ND-XF55", type: "quay", desc: "Cửa đi, cửa sổ mở quay, nẹp kính, ke góc, lá sách, nối góc (Tr.17–21)" },
+          { code: "Hệ ND-XF93", type: "lua", desc: "Cửa đi & cửa sổ mở trượt bản 93, đủ độ dày 1.2 / 1.4 / 2.0mm (Tr.24–25)" },
+          { code: "Hệ ND-XF87", type: "lua", desc: "Cửa sổ mở trượt bản 87, độ dày 1.15 – 1.4mm (Tr.26)" },
+          { code: "Hệ ND-XF95", type: "lua", desc: "Cửa đi mở trượt hệ 95 tăng cường (Tr.28)" },
+          { code: "Hệ ND-XF63", type: "xeptruot", desc: "Cửa đi xếp trượt hệ 63 kèm ray, nẹp & phụ kiện (Tr.29)" },
+          { code: "Mặt dựng ND-XF65", type: "matdung", desc: "Mặt dựng lộ đố / giấu đố, đố đứng, đố ngang, nẹp nắp (Tr.31–33)" },
+          { code: "Mặt dựng ND-M52", type: "matdung", desc: "Hệ mặt dựng mảnh ND-M52 (Tr.34)" },
+          { code: "Nhôm Hộp", type: "matdung", desc: "Các quy cách nhôm hộp định hình Dinostar (Tr.35)" },
+          { code: "Việt Pháp ND-V2600", type: "lua", desc: "Hệ cửa lùa Việt Pháp 2600 (Tr.46)" },
+          { code: "Việt Pháp ND-V4400", type: "quay", desc: "Hệ cửa mở quay Việt Pháp 4400 (Tr.50)" },
+          { code: "Việt Pháp ND-V450", type: "quay", desc: "Hệ cửa đi Việt Pháp 4500 / V450 (Tr.55)" },
+          { code: "Hệ ND-55 Vát cạnh", type: "quay", desc: "Hệ vát cạnh ND-55 kèm nẹp kính, đố & ke (Tr.64–65)" },
+          { code: "Hệ ND-Y55 Lùa", type: "lua", desc: "Hệ cửa lùa ND-Y55 (Tr.66)" },
+          { code: "Cửa Thủy Lực", type: "thuyluc", desc: "Hệ cửa nhôm thủy lực Dinostar dày 2.0mm (Tr.67)" },
+          { code: "Nội Thất NT2020", type: "thuyluc", desc: "Hệ nhôm nội thất vân gỗ tủ bếp, tủ áo NT2020 (Tr.70)" },
+          { code: "Hệ Phổ Thông (AND)", type: "thuyluc", desc: "Nhôm hộp, thanh U, V, T, hệ 700, 1000, lá vách & ke (Tr.71–72)" }
         ],
-        profiles: [
-          { code: "ND-C3328", name: "Khung bao cửa đi ND55 (2.0mm)", system: "Hệ ND55", thick: "2.0", weight: 1.230 },
-          { code: "ND-C3328M", name: "Khung bao cửa đi ND55 hệ M (1.4mm)", system: "Hệ ND55", thick: "1.4", weight: 0.958 },
-          { code: "ND-C3328S", name: "Khung bao cửa đi ND55 hệ S (1.2mm)", system: "Hệ ND55", thick: "1.2", weight: 0.817 },
-          { code: "ND-C3318", name: "Khung bao cửa sổ ND55 (1.4mm)", system: "Hệ ND55", thick: "1.4", weight: 0.849 },
-          { code: "ND-C3209", name: "Khung bao vách kính ND55 (1.4mm)", system: "Hệ ND55", thick: "1.4", weight: 0.805 },
-          { code: "ND-C3303", name: "Cánh cửa đi mở ngoài ND55 (2.0mm)", system: "Hệ ND55", thick: "2.0", weight: 1.447 },
-          { code: "ND-C3303M", name: "Cánh cửa đi mở ngoài ND55 hệ M (1.4mm)", system: "Hệ ND55", thick: "1.4", weight: 1.177 },
-          { code: "ND-C3332", name: "Cánh cửa đi mở trong ND55 (2.0mm)", system: "Hệ ND55", thick: "2.0", weight: 1.447 },
-          { code: "ND-C3202", name: "Cánh cửa sổ ND55 (1.4mm)", system: "Hệ ND55", thick: "1.4", weight: 1.092 },
-          { code: "ND-C3304", name: "Ngang dưới cửa đi ND55 (2.0mm)", system: "Hệ ND55", thick: "2.0", weight: 2.031 },
-          { code: "ND-C3323", name: "Đố động cửa sổ / cửa đi (1.8mm)", system: "Hệ ND55", thick: "1.8", weight: 1.057 },
-          { code: "ND-C3295", name: "Nẹp kính ND55", system: "Hệ ND55", thick: "1.0", weight: 0.272 },
-          { code: "ND-D1551", name: "Khung ngang cửa trượt ND93 (2.0mm)", system: "Hệ ND93 & ND87", thick: "2.0", weight: 2.170 },
-          { code: "ND-D1551S", name: "Khung ngang cửa trượt ND93 hệ S (1.2mm)", system: "Hệ ND93 & ND87", thick: "1.2", weight: 1.376 },
-          { code: "ND-D1543", name: "Khung đứng cửa trượt ND93 (2.0mm)", system: "Hệ ND93 & ND87", thick: "2.0", weight: 1.138 },
-          { code: "ND-D1559", name: "Khung vách hệ trượt ND93 (2.0mm)", system: "Hệ ND93 & ND87", thick: "2.0", weight: 1.074 },
-          { code: "ND-D1381", name: "Khung cửa sổ trượt ND87 (1.15mm)", system: "Hệ ND93 & ND87", thick: "1.15", weight: 0.859 },
-          { code: "ND-D1381M", name: "Khung cửa sổ trượt ND87 hệ M (1.4mm)", system: "Hệ ND93 & ND87", thick: "1.4", weight: 0.993 },
-          { code: "ND-D1871", name: "Khung cửa xếp trượt ND63", system: "Hệ ND63 Xếp Trượt", thick: "1.7", weight: 2.232 },
-          { code: "ND-D1872", name: "Cánh cửa xếp trượt ND63", system: "Hệ ND63 Xếp Trượt", thick: "1.7", weight: 2.151 },
-          { code: "ND-GK271", name: "Đố đứng mặt dựng ND65", system: "Mặt dựng ND65", thick: "2.5", weight: 3.104 },
-          { code: "ND-GK501", name: "Đố đứng mặt dựng ND65 (tiêu chuẩn)", system: "Mặt dựng ND65", thick: "2.5", weight: 2.574 },
-          { code: "ND-55402S", name: "Khung hệ vát cạnh 55", system: "Vát cạnh & Thủy lực", thick: "1.0", weight: 0.745 },
-          { code: "ND-CTL001", name: "Cánh cửa thủy lực Dinostar", system: "Vát cạnh & Thủy lực", thick: "2.0", weight: 2.960 },
-          { code: "ND-NT002", name: "Khung cánh nội thất NT2020", system: "Vát cạnh & Thủy lực", thick: "1.0", weight: 0.820 }
-        ]
+        profiles: (window.DINOSTAR_FULL_PROFILES || [])
       },
       {
         id: "truong-thanh",
@@ -1469,13 +1656,64 @@
     ];
 
     // =========================================================================
+    // TECHNICAL CROSS-SECTION SHEETS REGISTRY (50 SHEETS ACROSS 6 BRANDS)
+    // =========================================================================
+    const BRAND_SHEETS = {
+      "dinostar": window.DINOSTAR_SHEETS || [],
+      "xingfa-class-a": [
+        { page: 8, sys: "Hệ A65", title: "Tr.08 — Mặt cắt Hệ A65 (Khung, Cánh, Đố)", img: "mat-cat/xfca-p08.jpg" },
+        { page: 9, sys: "Hệ A65", title: "Tr.09 — Mặt cắt Hệ A65 (Ngưỡng, Nẹp kính, Ke góc)", img: "mat-cat/xfca-p09.jpg" },
+        { page: 15, sys: "Hệ A115", title: "Tr.15 — Mặt cắt Hệ A115 (Cửa đi mở lùa)", img: "mat-cat/xfca-p15.jpg" },
+        { page: 21, sys: "Hệ A72", title: "Tr.21 — Mặt cắt Hệ A72 (Cửa sổ mở lùa)", img: "mat-cat/xfca-p21.jpg" },
+        { page: 26, sys: "Hệ AC80", title: "Tr.26 — Mặt cắt Hệ AC80 (Cửa đi xếp trượt)", img: "mat-cat/xfca-p26.jpg" }
+      ],
+      "xingfa-qd": [
+        { page: 5, sys: "Hệ 55 Mở Quay", title: "Tr.05 — Mặt cắt Cửa đi mở quay Xingfa 55", img: "mat-cat/xfqd-p05.jpg" },
+        { page: 11, sys: "Hệ 55 Mở Quay", title: "Tr.11 — Mặt cắt Cửa sổ mở quay & hất 55", img: "mat-cat/xfqd-p11.jpg" },
+        { page: 17, sys: "Hệ 55 Vát Cạnh & Trượt", title: "Tr.17 — Mặt cắt Xingfa 55 Vát cạnh", img: "mat-cat/xfqd-p17.jpg" },
+        { page: 46, sys: "Hệ 87 & Hệ 93 Trượt", title: "Tr.46 — Mặt cắt Cửa sổ mở trượt Hệ 87", img: "mat-cat/xfqd-p46.jpg" },
+        { page: 49, sys: "Hệ 87 & Hệ 93 Trượt", title: "Tr.49 — Mặt cắt Cửa mở trượt Hệ 93", img: "mat-cat/xfqd-p49.jpg" },
+        { page: 60, sys: "Hệ 65 Mặt Dựng & Lan Can", title: "Tr.60 — Mặt cắt Mặt dựng lộ đố Hệ 65", img: "mat-cat/xfqd-p60.jpg" }
+      ],
+      "bosswindow": [
+        { page: 80, sys: "Hệ Xingfa X93", title: "Tr.80 — Mặt cắt Hệ Xingfa X93 BossWindow", img: "mat-cat/boss-p80.jpg" },
+        { page: 92, sys: "Hệ Xingfa X55", title: "Tr.92 — Mặt cắt Cửa đi X55 & Sập kính", img: "mat-cat/boss-p92.jpg" },
+        { page: 96, sys: "Hệ Xingfa X55", title: "Tr.96 — Mặt cắt Cửa sổ & Nối khung X55", img: "mat-cat/boss-p96.jpg" }
+      ],
+      "vasco": [
+        { page: 6, sys: "56 Luxury", title: "Tr.06 — Mặt cắt Hệ mở quay 56 Luxury", img: "mat-cat/vasco-p06.jpg" },
+        { page: 8, sys: "56 Premium & Phào", title: "Tr.08 — Mặt cắt Hệ mở quay 56 Premium", img: "mat-cat/vasco-p08.jpg" },
+        { page: 12, sys: "55 VC (Vát cạnh)", title: "Tr.12 — Mặt cắt Hệ vát cạnh 55 VC", img: "mat-cat/vasco-p12.jpg" },
+        { page: 16, sys: "80 & 120 Premium", title: "Tr.16 — Mặt cắt Hệ mở lùa đi 120 Premium", img: "mat-cat/vasco-p16.jpg" },
+        { page: 18, sys: "Xếp trượt 73 & TL 60", title: "Tr.18 — Mặt cắt Hệ xếp trượt 73 Premium", img: "mat-cat/vasco-p18.jpg" }
+      ],
+      "rolan": [
+        { page: 10, sys: "Hệ 66 Cầu CN", title: "Tr.10 — Mặt cắt Hệ 66 Cầu cách nhiệt", img: "mat-cat/rolan-p10.jpg" },
+        { page: 22, sys: "Hệ 134 Trượt Nâng", title: "Tr.22 — Mặt cắt Hệ 134 Cầu CN Trượt nâng", img: "mat-cat/rolan-p22.jpg" },
+        { page: 36, sys: "Hệ 56 & Hệ 60", title: "Tr.36 — Mặt cắt Hệ mở quay 60 Rolan", img: "mat-cat/rolan-p36.jpg" },
+        { page: 52, sys: "Hệ 134 Trượt Nâng", title: "Tr.52 — Mặt cắt Hệ 134 Không cầu", img: "mat-cat/rolan-p52.jpg" },
+        { page: 58, sys: "Hệ 100 & Hệ 80", title: "Tr.58 — Mặt cắt Hệ xếp trượt 80", img: "mat-cat/rolan-p58.jpg" },
+        { page: 66, sys: "Thủy lực 60 & MD 65", title: "Tr.66 — Mặt cắt Mặt dựng hệ 65 Rolan", img: "mat-cat/rolan-p66.jpg" }
+      ]
+    };
+
+    function getProfileDrawing(brandId, p) {
+      if (p.img) return { img: p.img, page: p.page, pos: p.pos || null };
+      const sheets = BRAND_SHEETS[brandId] || [];
+      if (!sheets.length) return null;
+      const hit = sheets.find(s => s.sys === p.system) || sheets[0];
+      return { img: hit.img, page: hit.page, pos: null };
+    }
+
+    // =========================================================================
     // STATE & LOCAL STORAGE
     // =========================================================================
     const STORE_KEY = "tbg_nhom_he_order_v1";
-    let activeBrandId = BRANDS[0].id;
+    let activeBrandId = "dinostar";
     let activeSystemFilter = "all";
+    let activeCatFilter = "all";
     let profileSearch = "";
-    let selectedCompareIds = ["alvero", "xingfa-class-a", "rolan", "truong-thanh"];
+    let selectedCompareIds = ["alvero", "xingfa-class-a", "rolan", "dinostar", "truong-thanh"];
     let sysTypeFilter = "all";
 
     function todayISO() {
@@ -1545,27 +1783,33 @@
     function renderHeroStats() {
       const sysCount = BRANDS.reduce((s, b) => s + b.systems.length, 0);
       const profCount = BRANDS.reduce((s, b) => s + b.profiles.length, 0);
+      const sheetCount = Object.values(BRAND_SHEETS).reduce((s, arr) => s + arr.length, 0);
       document.getElementById("statTotalSystems").textContent = sysCount + "+";
       document.getElementById("statTotalProfiles").textContent = profCount;
+      const shEl = document.getElementById("statTotalSheets");
+      if (shEl) shEl.textContent = sheetCount;
     }
 
     function renderBrandGrid() {
       const grid = document.getElementById("brandGrid");
-      grid.innerHTML = BRANDS.map(b => `
+      grid.innerHTML = BRANDS.map(b => {
+        const shCnt = (BRAND_SHEETS[b.id] || []).length;
+        return `
         <button class="brand-card ${b.id === activeBrandId ? "active" : ""}" onclick="selectBrand('${b.id}')">
           <div class="brand-card-top">
             <h3>${esc(b.name)}</h3>
             <span class="tier-badge tier-${b.tier}">${esc(b.tierLabel.split("•")[0].trim())}</span>
           </div>
           <small>${esc(b.origin.split("(")[0].trim())}</small>
-          <div class="brand-count">${b.systems.length} hệ nhôm • ${b.profiles.length} mã thanh</div>
-        </button>
-      `).join("");
+          <div class="brand-count">${b.systems.length} hệ • ${b.profiles.length} mã${shCnt ? ` • ${shCnt} mặt cắt` : ""}</div>
+        </button>`;
+      }).join("");
     }
 
     function selectBrand(id) {
       activeBrandId = id;
       activeSystemFilter = "all";
+      activeCatFilter = "all";
       profileSearch = "";
       renderBrandGrid();
       renderBrandDetail();
@@ -1584,10 +1828,24 @@
         })
       ].join("");
 
+      // Optional category filter (for Dinostar 381 codes: Khung/Cánh, Nẹp kính, Ke/Phụ kiện, Đố/Lá sách...)
+      const cats = [...new Set(b.profiles.map(p => p.cat).filter(Boolean))];
+      const catBarHtml = cats.length > 1 ? `
+        <div class="cat-bar">
+          <span style="font-size:0.75rem; font-weight:800; color:var(--muted); text-transform:uppercase;">Lọc nhóm chi tiết:</span>
+          <button class="cat-pill ${activeCatFilter === "all" ? "active" : ""}" onclick="setCatFilter('all')">Tất cả (${b.profiles.length})</button>
+          ${cats.map(c => {
+            const cnt = b.profiles.filter(p => p.cat === c && (activeSystemFilter === "all" || p.system === activeSystemFilter)).length;
+            return `<button class="cat-pill ${activeCatFilter === c ? "active" : ""}" onclick="setCatFilter('${esc(c)}')">${esc(c)} (${cnt})</button>`;
+          }).join("")}
+        </div>
+      ` : "";
+
       const q = profileSearch.trim().toLowerCase();
       const filtered = b.profiles.filter(p => {
         if (activeSystemFilter !== "all" && p.system !== activeSystemFilter) return false;
-        if (q && !`${p.code} ${p.name} ${p.system} ${p.thick}`.toLowerCase().includes(q)) return false;
+        if (activeCatFilter !== "all" && p.cat !== activeCatFilter) return false;
+        if (q && !`${p.code} ${p.name} ${p.system} ${p.cat || ""} ${p.thick}`.toLowerCase().includes(q)) return false;
         return true;
       });
 
@@ -1598,25 +1856,46 @@
         const barW = p.weight != null ? `${(p.weight * defaultLen).toFixed(2)} kg` : "—";
         const inCart = orderState.items.find(it => it.brandId === b.id && it.code === p.code);
         const inputId = `qty-${b.id}-${idx}`;
+        const draw = getProfileDrawing(b.id, p);
+        const catTag = p.cat ? `<div style="font-size:0.72rem; color:var(--muted);">${esc(p.cat)}${p.page ? ` • Tr.${p.page}` : ""}</div>` : "";
         return `
           <tr>
             <td><span class="code-tag">${esc(p.code)}</span></td>
-            <td><strong>${esc(p.name)}</strong></td>
+            <td><strong>${esc(p.name)}</strong>${catTag}</td>
             <td><span style="font-size:0.78rem; color:var(--brand); font-weight:700;">${esc(p.system)}</span></td>
             <td class="num">${esc(p.thick)} mm</td>
             <td class="num">${wText}</td>
             <td class="num">${barW}</td>
             <td>
+              ${draw
+                ? `<button class="btn btn-outline btn-sm" onclick="openProfileDrawing('${b.id}', '${esc(p.code)}')" title="Xem bản vẽ mặt cắt gốc">📐 Mặt cắt</button>`
+                : `<span style="font-size:0.75rem; color:var(--muted);">Theo PDF</span>`
+              }
+            </td>
+            <td>
               <div class="add-row-box">
                 <input id="${inputId}" class="qty-inline" type="number" min="1" value="1" aria-label="Số cây" />
                 <button class="btn ${inCart ? "btn-green" : "btn-primary"} btn-sm" onclick="addProfileToOrder('${b.id}', '${esc(p.code)}', '${inputId}')">
-                  ${inCart ? `✓ +Thêm (có ${inCart.qty})` : "+ Chọn mã"}
+                  ${inCart ? `✓ +Thêm (${inCart.qty})` : "+ Chọn"}
                 </button>
               </div>
             </td>
           </tr>
         `;
       }).join("");
+
+      const sheets = BRAND_SHEETS[b.id] || [];
+      const galleryHtml = sheets.length ? `
+        <h3 style="font-size:1rem; color:var(--brand-dark); margin-bottom:10px;">📐 Thư Viện Bản Vẽ Mặt Cắt Nhôm Gốc — ${esc(b.name)} (${sheets.length} trang)</h3>
+        <div class="sheet-gallery">
+          ${sheets.map((sh, i) => `
+            <button class="sheet-card" onclick="openSheetByIndex('${b.id}', ${i})">
+              <img class="sheet-thumb" src="${sh.img}" alt="${esc(sh.title)}" loading="lazy" />
+              <div class="sheet-caption">${esc(sh.title)}</div>
+            </button>
+          `).join("")}
+        </div>
+      ` : "";
 
       box.innerHTML = `
         <div class="bd-header">
@@ -1644,7 +1923,9 @@
           </ul>
         </div>
 
-        <h3 style="font-size:1rem; color:var(--brand-dark); margin-bottom:10px;">📐 Các Hệ Nhôm Của ${esc(b.name)}</h3>
+        ${galleryHtml}
+
+        <h3 style="font-size:1rem; color:var(--brand-dark); margin-bottom:10px;">🗂️ Các Hệ Nhôm Của ${esc(b.name)} (${b.systems.length} hệ)</h3>
         <div class="spec-grid" style="margin-bottom:18px;">
           ${b.systems.map(s => `
             <div class="spec-item" style="cursor:pointer; border-color:${activeSystemFilter === s.code ? "var(--brand)" : "var(--border)"};" onclick="setSystemFilter('${esc(s.code)}')">
@@ -1654,10 +1935,11 @@
           `).join("")}
         </div>
 
-        <h3 style="font-size:1rem; color:var(--brand-dark); margin-bottom:10px;">🔩 Bảng Mã Sản Phẩm Định Hình — Chọn trực tiếp vào Đơn Hàng</h3>
+        <h3 style="font-size:1rem; color:var(--brand-dark); margin-bottom:10px;">🔩 Bảng Mã Sản Phẩm Định Hình, Nẹp, Ke &amp; Phụ Kiện (${filtered.length}/${b.profiles.length} mã)</h3>
+        ${catBarHtml}
         <div class="toolbar">
           <div class="chips">${sysChips}</div>
-          <input class="search-input" type="text" placeholder="Tìm mã thanh (VD: ${esc(b.profiles[0].code)}) hoặc tên thanh..." value="${esc(profileSearch)}" oninput="onProfileSearch(this.value)" />
+          <input class="search-input" type="text" placeholder="Tìm mã (VD: ND-C3295, ke, nẹp, hộp...)" value="${esc(profileSearch)}" oninput="onProfileSearch(this.value)" />
         </div>
 
         <div class="table-wrap">
@@ -1665,16 +1947,17 @@
             <thead>
               <tr>
                 <th>Mã sản phẩm</th>
-                <th>Tên thanh / Quy cách</th>
+                <th>Tên thanh / Phân loại</th>
                 <th>Hệ nhôm</th>
                 <th>Độ dày</th>
                 <th>Tỷ trọng</th>
                 <th>KL 1 cây (${defaultLen}m)</th>
-                <th>Chọn đặt hàng (cây)</th>
+                <th>Mặt cắt</th>
+                <th>Đặt hàng (cây)</th>
               </tr>
             </thead>
             <tbody>
-              ${rows || `<tr><td colspan="7" style="text-align:center; padding:24px; color:var(--muted);">Không tìm thấy mã thanh phù hợp.</td></tr>`}
+              ${rows || `<tr><td colspan="8" style="text-align:center; padding:24px; color:var(--muted);">Không tìm thấy mã thanh phù hợp.</td></tr>`}
             </tbody>
           </table>
         </div>
@@ -1685,10 +1968,110 @@
       activeSystemFilter = sys;
       renderBrandDetail();
     }
+    function setCatFilter(cat) {
+      activeCatFilter = cat;
+      renderBrandDetail();
+    }
     function onProfileSearch(val) {
       profileSearch = val;
       renderBrandDetail();
     }
+
+    // =========================================================================
+    // CROSS-SECTION LIGHTBOX VIEWER
+    // =========================================================================
+    let modalState = { brandId: null, sheetIdx: 0, profileCode: null, zoom: 100 };
+
+    function openProfileDrawing(brandId, code) {
+      const b = BRANDS.find(x => x.id === brandId);
+      const p = b && b.profiles.find(x => x.code === code);
+      if (!b || !p) return;
+      const draw = getProfileDrawing(brandId, p);
+      if (!draw) return;
+      const sheets = BRAND_SHEETS[brandId] || [];
+      const idx = Math.max(0, sheets.findIndex(s => s.img === draw.img));
+      modalState = { brandId, sheetIdx: idx, profileCode: p.code, zoom: draw.pos ? 155 : 100 };
+      renderDrawingModal(p, draw);
+      document.getElementById("drawingModal").classList.add("open");
+    }
+
+    function openSheetByIndex(brandId, idx) {
+      const sheets = BRAND_SHEETS[brandId] || [];
+      if (!sheets.length) return;
+      const safeIdx = (idx + sheets.length) % sheets.length;
+      modalState = { brandId, sheetIdx: safeIdx, profileCode: null, zoom: 100 };
+      renderDrawingModal(null, { img: sheets[safeIdx].img, page: sheets[safeIdx].page, pos: null });
+      document.getElementById("drawingModal").classList.add("open");
+    }
+
+    function renderDrawingModal(profileObj, draw) {
+      const b = BRANDS.find(x => x.id === modalState.brandId);
+      const sheets = BRAND_SHEETS[modalState.brandId] || [];
+      const sh = sheets[modalState.sheetIdx];
+      const titleEl = document.getElementById("dmTitle");
+      const subEl = document.getElementById("dmSub");
+      const addBtn = document.getElementById("dmAddBtn");
+      const pin = document.getElementById("dmPin");
+
+      if (profileObj) {
+        titleEl.textContent = `📐 [${profileObj.code}] — ${profileObj.name}`;
+        const wStr = profileObj.weight != null ? `${profileObj.weight.toFixed(3)} kg/m` : "Cần xác minh";
+        subEl.textContent = `${b.name} • ${profileObj.system} • Độ dày: ${profileObj.thick} mm • Tỷ trọng: ${wStr} • ${sh ? sh.title : "Trang " + draw.page}`;
+        addBtn.style.display = "inline-flex";
+      } else {
+        titleEl.textContent = `📐 ${b ? b.name : ""} — ${sh ? sh.title : "Bản vẽ mặt cắt"}`;
+        subEl.textContent = `Nguồn: NHOM HE / ${b ? b.sourceFile : ""}`;
+        addBtn.style.display = "none";
+      }
+
+      document.getElementById("dmSheetIndex").textContent = sheets.length ? `Trang ${modalState.sheetIdx + 1} / ${sheets.length}` : "";
+      document.getElementById("dmPrevBtn").disabled = sheets.length <= 1;
+      document.getElementById("dmNextBtn").disabled = sheets.length <= 1;
+
+      const imgEl = document.getElementById("dmImg");
+      imgEl.src = draw.img;
+      setDrawingZoom(modalState.zoom);
+
+      if (draw.pos) {
+        pin.style.display = "block";
+        pin.style.left = draw.pos[0] + "%";
+        pin.style.top = draw.pos[1] + "%";
+        pin.setAttribute("data-code", profileObj ? profileObj.code : "");
+        setTimeout(() => {
+          const stage = document.getElementById("dmStage");
+          const wrap = document.getElementById("dmWrap");
+          if (stage && wrap) {
+            stage.scrollLeft = Math.max(0, (wrap.offsetWidth * draw.pos[0] / 100) - stage.clientWidth / 2);
+            stage.scrollTop = Math.max(0, (wrap.offsetHeight * draw.pos[1] / 100) - stage.clientHeight / 2);
+          }
+        }, 180);
+      } else {
+        pin.style.display = "none";
+      }
+    }
+
+    function setDrawingZoom(pct) {
+      modalState.zoom = pct;
+      document.getElementById("dmWrap").style.width = pct + "%";
+    }
+
+    function stepDrawingSheet(delta) {
+      if (!modalState.brandId) return;
+      openSheetByIndex(modalState.brandId, modalState.sheetIdx + delta);
+    }
+
+    function addCurrentModalProfile() {
+      if (!modalState.brandId || !modalState.profileCode) return;
+      addProfileToOrder(modalState.brandId, modalState.profileCode, null);
+    }
+
+    function closeDrawingModal() {
+      document.getElementById("drawingModal").classList.remove("open");
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeDrawingModal();
+    });
 
     // =========================================================================
     // VIEW 2: COMPARISON TABLES
