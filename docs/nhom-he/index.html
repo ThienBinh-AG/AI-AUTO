@@ -2,7 +2,8 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#003c75" />
   <title>Thiên Bình × Nhôm DINOSTAR (Ngọc Diệp) — Catalog 381 Mã, 25 Mặt Cắt &amp; Tạo Đơn Hàng</title>
   <meta name="description" content="Hệ thống tra cứu trọn bộ 16 hệ nhôm, 381 mã thanh/nẹp/ke/phụ kiện và 25 trang bản vẽ mặt cắt gốc Nhôm DINOSTAR (Ngọc Diệp), so sánh thông số kỹ thuật giữa các hệ và tạo đơn hàng in A4 / lưu về máy." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -773,18 +774,299 @@
 
     #printSheet { display: none; }
 
+    /* MOBILE BOTTOM APP NAVIGATION (Hidden on desktop, shown on phone) */
+    .mobile-bottom-nav {
+      display: none;
+    }
+
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; padding: 22px 18px; }
       .summary-cards { grid-template-columns: repeat(2, 1fr); }
     }
-    @media (max-width: 640px) {
-      .nav-tabs { width: 100%; overflow-x: auto; }
-      .summary-cards { grid-template-columns: 1fr 1fr; }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: calc(136px + env(safe-area-inset-bottom));
+      }
+      .topbar { padding: 6px 12px; font-size: 0.72rem; }
+      .topbar-inner > div:first-child { display: none; }
+      .topbar-inner { justify-content: space-between; width: 100%; }
+      .nav-inner { padding: 8px 14px; }
+      .nav-tabs, .cart-pill { display: none !important; }
+      .brand-logo { width: 36px; height: 36px; font-size: 0.88rem; }
+      .brand-title { font-size: 0.9rem; }
+      .brand-sub { font-size: 0.68rem; }
+
+      .container { padding: 14px 12px; }
+      .hero {
+        border-radius: 16px;
+        padding: 18px 16px;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+      .hero h1 { font-size: 1.32rem; }
+      .hero p { font-size: 0.84rem; margin-bottom: 14px; }
+      .h-stat { padding: 10px 8px; }
+      .h-stat strong { font-size: 1.25rem; }
+
+      .brand-detail, .panel { padding: 15px 13px; border-radius: 14px; }
+      .bd-header { padding-bottom: 12px; margin-bottom: 14px; gap: 10px; }
+      .bd-header h2 { font-size: 1.15rem; }
+      .bd-source { font-size: 0.7rem; width: 100%; overflow-wrap: anywhere; }
+
+      /* Horizontal swipe carousel for 25 cross-section sheets on mobile */
+      .sheet-gallery {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 10px;
+        padding-bottom: 6px;
+      }
+      .sheet-card {
+        flex: 0 0 158px;
+        scroll-snap-align: start;
+      }
+
+      /* Compact horizontal swipe for 16 systems & filter chips */
+      .spec-grid.sys-rail {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 9px;
+        padding-bottom: 6px;
+      }
+      .spec-grid.sys-rail .spec-item {
+        flex: 0 0 225px;
+        scroll-snap-align: start;
+      }
+      .cat-bar, .toolbar .chips {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+        width: 100%;
+      }
+      .cat-pill, .chip { flex: 0 0 auto; }
+      .toolbar { padding: 10px; gap: 8px; }
+      .search-input { max-width: 100%; width: 100%; font-size: 16px; padding: 10px 12px; }
+
+      /* Prevent iOS Safari zoom on form inputs */
+      .field input, .field select, .field textarea, .qty-inline { font-size: 16px; }
+      .form-grid { grid-template-columns: 1fr; gap: 10px; }
+
+      /* AUTO-ADAPTIVE CARD VIEW FOR 381 CATALOG PROFILES (ZERO HORIZONTAL SCROLL!) */
+      .catalog-table-wrap { border: none; background: transparent; overflow: visible; }
+      .catalog-table, .catalog-table tbody { display: block; width: 100%; }
+      .catalog-table thead { display: none; }
+      .catalog-table tbody { display: grid; gap: 10px; }
+      .catalog-table tbody tr {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 6px 8px;
+        background: var(--card);
+        border: 1.5px solid var(--border);
+        border-radius: 13px;
+        padding: 12px;
+        box-shadow: var(--shadow-sm);
+        content-visibility: auto;
+        contain-intrinsic-size: 165px;
+      }
+      .catalog-table tbody tr.row-selected {
+        border-color: var(--dino);
+        background: #ecfdf5;
+      }
+      .catalog-table tbody td {
+        border: none;
+        padding: 0;
+        display: block;
+      }
+      .catalog-table tbody td[data-col="code"] { grid-column: 1 / 2; align-self: center; }
+      .catalog-table tbody td[data-col="sys"] { grid-column: 2 / 4; text-align: right; align-self: center; }
+      .catalog-table tbody td[data-col="name"] { grid-column: 1 / 4; padding: 2px 0 4px; }
+      .catalog-table tbody td[data-col="thick"],
+      .catalog-table tbody td[data-col="weight"],
+      .catalog-table tbody td[data-col="barw"] {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 5px 6px;
+        text-align: center;
+        font-size: 0.76rem;
+      }
+      .catalog-table tbody td[data-col="thick"]::before,
+      .catalog-table tbody td[data-col="weight"]::before,
+      .catalog-table tbody td[data-col="barw"]::before {
+        content: attr(data-label);
+        display: block;
+        font-family: var(--font);
+        font-size: 0.65rem;
+        font-weight: 700;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .catalog-table tbody td[data-col="draw"] {
+        grid-column: 1 / 4;
+        padding-top: 6px;
+        border-top: 1px dashed var(--border);
+      }
+      .catalog-table tbody td[data-col="draw"] .btn { width: 100%; min-height: 38px; }
+      .catalog-table tbody td[data-col="order"] {
+        grid-column: 1 / 4;
+        padding-top: 2px;
+      }
+      .catalog-table tbody td[data-col="order"] .add-row-box {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .catalog-table tbody td[data-col="order"] .qty-inline {
+        flex: 1;
+        min-height: 38px;
+      }
+      .catalog-table tbody td[data-col="order"] .step-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 1.05rem;
+      }
+      .catalog-table tbody td[data-col="order"] .btn {
+        min-height: 38px;
+        padding: 7px 12px;
+      }
+
+      /* AUTO-ADAPTIVE CARD VIEW FOR ORDER ITEMS ON MOBILE */
+      .order-table-wrap { border: none; background: transparent; overflow: visible; }
+      .order-table, .order-table tbody { display: block; width: 100%; }
+      .order-table thead { display: none; }
+      .order-table tbody { display: grid; gap: 10px; }
+      .order-table tbody tr {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        background: var(--bg);
+        border: 1px solid var(--border-strong);
+        border-radius: 12px;
+        padding: 12px;
+      }
+      .order-table tbody td {
+        border: none;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+      .order-table tbody td::before {
+        content: attr(data-label);
+        font-size: 0.68rem;
+        font-weight: 800;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .order-table tbody td[data-col="stt"] { display: none; }
+      .order-table tbody td[data-col="sys"],
+      .order-table tbody td[data-col="name"],
+      .order-table tbody td[data-col="del"] { grid-column: 1 / 3; }
+      .order-table tbody td input {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 38px;
+        font-size: 15px !important;
+      }
+      .order-table tbody td[data-col="del"]::before { display: none; }
+      .order-table tbody td[data-col="del"] .btn { width: 100%; min-height: 36px; }
+
+      .order-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .order-actions .btn { width: 100%; min-height: 42px; font-size: 0.8rem; padding: 8px 10px; }
+      .summary-cards { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .sum-box strong { font-size: 1.15rem; }
+
+      /* Sticky compare col narrower on phone */
+      .sticky-col th:first-child, .sticky-col td:first-child {
+        min-width: 118px;
+        font-size: 0.74rem;
+        padding: 8px;
+      }
+
+      /* Fullscreen Cross-Section Modal on Phone */
+      .modal-backdrop { padding: 0; }
+      .modal-box { width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; }
+      .modal-head { padding: 11px 12px; }
+      .modal-head h3 { font-size: 0.9rem; }
+      .modal-tools { padding: 8px 10px; }
+      .modal-stage { padding: 8px; }
+
+      /* Floating cart pill docked above mobile bottom bar */
+      .floating-bar {
+        bottom: calc(68px + env(safe-area-inset-bottom));
+        left: 10px;
+        right: 10px;
+        transform: none;
+        max-width: none;
+        justify-content: space-between;
+        padding: 9px 12px;
+      }
+      .fb-info { font-size: 0.78rem; }
+      .toast { right: 12px; left: 12px; top: auto; bottom: calc(126px + env(safe-area-inset-bottom)); text-align: center; }
+
+      /* MOBILE BOTTOM APP TAB BAR */
+      .mobile-bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 120;
+        background: rgba(255, 255, 255, 0.97);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid var(--border-strong);
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+        box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.08);
+      }
+      .mob-nav-btn {
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        font-family: inherit;
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 5px 4px;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        cursor: pointer;
+        position: relative;
+      }
+      .mob-nav-btn .m-ico { font-size: 1.18rem; line-height: 1.1; }
+      .mob-nav-btn.active {
+        color: var(--dino-dark);
+        background: var(--dino-soft);
+      }
+      .mob-badge {
+        position: absolute;
+        top: 2px;
+        right: 18%;
+        background: #dc2626;
+        color: #fff;
+        font-family: var(--font-mono);
+        font-size: 0.65rem;
+        font-weight: 800;
+        padding: 1px 5px;
+        border-radius: 999px;
+        display: none;
+      }
+      .mob-badge.has-items { display: inline-block; }
     }
 
     @media print {
       body { background: #fff; padding: 0; color: #000; }
-      .topbar, .navbar, .container, .floating-bar, .toast, .modal-backdrop { display: none !important; }
+      .topbar, .navbar, .container, .floating-bar, .toast, .modal-backdrop, .mobile-bottom-nav { display: none !important; }
       #printSheet {
         display: block !important;
         font-family: 'Plus Jakarta Sans', Arial, sans-serif;
@@ -1020,8 +1302,25 @@
     <div class="fb-info">
       Đơn Dinostar: <strong id="fbSku">0</strong> mã • <strong id="fbBars">0</strong> cây • <strong id="fbKg">0.0 kg</strong>
     </div>
-    <button class="btn btn-gold btn-sm" onclick="switchView('order')">Xem &amp; Xuất Đơn Hàng →</button>
+    <button class="btn btn-gold btn-sm" onclick="switchView('order')">Xem &amp; Xuất Đơn →</button>
   </div>
+
+  <!-- MOBILE BOTTOM APP NAVIGATION -->
+  <nav class="mobile-bottom-nav" aria-label="Điều hướng điện thoại">
+    <button class="mob-nav-btn active" data-view="catalog" onclick="switchView('catalog')">
+      <span class="m-ico">📚</span>
+      <span>381 Mã &amp; Mặt cắt</span>
+    </button>
+    <button class="mob-nav-btn" data-view="compare" onclick="switchView('compare')">
+      <span class="m-ico">⚖️</span>
+      <span>So sánh 16 hệ</span>
+    </button>
+    <button class="mob-nav-btn" data-view="order" onclick="switchView('order')">
+      <span class="m-ico">🧾</span>
+      <span>Đơn hàng &amp; In</span>
+      <span class="mob-badge" id="mobCartCount">0</span>
+    </button>
+  </nav>
 
   <!-- CROSS-SECTION LIGHTBOX MODAL -->
   <div class="modal-backdrop" id="drawingModal" onclick="if(event.target===this) closeDrawingModal()">
@@ -1214,11 +1513,14 @@
       toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
+    let activeViewName = "catalog";
     function switchView(name) {
-      document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+      activeViewName = name;
+      document.querySelectorAll(".nav-tab, .mob-nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === name));
       document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + name));
       if (name === "compare") { renderCompareSystems(); renderTierComparison(); }
       if (name === "order") { hydrateOrderForm(); renderOrderTable(); }
+      updateOrderBadges();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -1276,19 +1578,19 @@
              </div>`;
         return `
           <tr class="${inCart ? "row-selected" : ""}">
-            <td><span class="code-tag">${esc(p.code)}</span></td>
-            <td>
+            <td data-col="code"><span class="code-tag">${esc(p.code)}</span></td>
+            <td data-col="name">
               <strong>${esc(p.name)}</strong>
               <div style="font-size:0.72rem; color:var(--muted);">${esc(p.cat)} • Trang ${p.page}</div>
             </td>
-            <td><span style="font-size:0.78rem; color:var(--brand); font-weight:700;">${esc(p.system)}</span></td>
-            <td class="num">${esc(p.thick)} mm</td>
-            <td class="num">${wText}</td>
-            <td class="num">${barW}</td>
-            <td>
+            <td data-col="sys"><span style="font-size:0.78rem; color:var(--brand); font-weight:700;">${esc(p.system)}</span></td>
+            <td data-col="thick" data-label="Độ dày" class="num">${esc(p.thick)} mm</td>
+            <td data-col="weight" data-label="Tỷ trọng" class="num">${wText}</td>
+            <td data-col="barw" data-label="KL 1 cây (${defaultLen}m)" class="num">${barW}</td>
+            <td data-col="draw">
               <button class="btn btn-outline btn-sm" onclick="openProfileDrawing('${esc(p.code)}', ${p.page})" title="Phóng to bản vẽ mặt cắt gốc">📐 Mặt cắt</button>
             </td>
-            <td>${orderCell}</td>
+            <td data-col="order">${orderCell}</td>
           </tr>
         `;
       }).join("");
@@ -1327,7 +1629,7 @@
         </div>
 
         <h3 style="font-size:1.02rem; color:var(--brand-dark); margin-bottom:10px;">🗂️ 16 Hệ Nhôm DINOSTAR (Bấm vào từng hệ để lọc nhanh bảng mã bên dưới)</h3>
-        <div class="spec-grid" style="margin-bottom:20px;">
+        <div class="spec-grid sys-rail" style="margin-bottom:20px;">
           ${DINOSTAR_SYSTEMS.map(s => {
             const cnt = PROFILES.filter(p => p.system === s.code).length;
             return `
@@ -1346,8 +1648,8 @@
             <input class="search-input" type="text" placeholder="Tìm mã (VD: ND-C3328, ND-C3295, ND-F347, ke, nẹp, hộp...)" value="${esc(profileSearch)}" oninput="onProfileSearch(this.value)" />
           </div>
 
-          <div class="table-wrap">
-            <table>
+          <div class="table-wrap catalog-table-wrap">
+            <table class="catalog-table">
               <thead>
                 <tr>
                   <th>Mã sản phẩm</th>
@@ -1700,6 +2002,12 @@
       else if (field === "unitPriceKg") it.unitPriceKg = Math.max(0, parseFloat(val) || 0);
       else it[field] = val;
       persistOrder();
+      const kg = it.weight != null ? (it.qty * it.lengthM * it.weight) : null;
+      const money = (kg != null && it.unitPriceKg > 0) ? Math.round(kg * it.unitPriceKg) : 0;
+      const kgEl = document.getElementById(`row-kg-${uid}`);
+      const mnEl = document.getElementById(`row-money-${uid}`);
+      if (kgEl) kgEl.textContent = kg != null ? kg.toFixed(2) + " kg" : "Cần xác minh";
+      if (mnEl) mnEl.textContent = money > 0 ? money.toLocaleString("vi-VN") + " đ" : "—";
       renderOrderSummaryOnly();
     }
 
@@ -1764,8 +2072,13 @@
     function updateOrderBadges() {
       const t = calcOrderTotals();
       document.getElementById("navCartCount").textContent = `${t.sku} mã`;
+      const mobB = document.getElementById("mobCartCount");
+      if (mobB) {
+        mobB.textContent = t.sku;
+        mobB.classList.toggle("has-items", t.sku > 0);
+      }
       const fb = document.getElementById("floatingBar");
-      if (t.sku > 0) {
+      if (t.sku > 0 && activeViewName !== "order") {
         fb.classList.remove("hidden");
         document.getElementById("fbSku").textContent = t.sku;
         document.getElementById("fbBars").textContent = t.bars;
@@ -1802,24 +2115,24 @@
         const money = (kg != null && it.unitPriceKg > 0) ? Math.round(kg * it.unitPriceKg) : 0;
         return `
           <tr>
-            <td class="num">${i + 1}</td>
-            <td><span style="font-size:0.78rem; font-weight:700; color:var(--dino-dark);">${esc(it.system)}</span></td>
-            <td><input type="text" value="${esc(it.code)}" style="width:115px; font-family:var(--font-mono); font-weight:700; padding:4px 6px; border:1px solid var(--border-strong); border-radius:6px;" oninput="updateOrderItem('${it.uid}','code',this.value)" /></td>
-            <td><input type="text" value="${esc(it.name)}" style="min-width:170px; width:100%; padding:4px 6px; border:1px solid var(--border); border-radius:6px; font-size:0.82rem;" oninput="updateOrderItem('${it.uid}','name',this.value)" /></td>
-            <td><input type="text" value="${esc(it.color)}" style="width:105px; padding:4px 6px; border:1px solid var(--border); border-radius:6px; font-size:0.8rem;" oninput="updateOrderItem('${it.uid}','color',this.value)" /></td>
-            <td><input type="number" step="0.1" min="1" value="${it.lengthM}" style="width:58px; text-align:center; padding:4px; border:1px solid var(--border-strong); border-radius:6px; font-family:var(--font-mono);" oninput="updateOrderItem('${it.uid}','lengthM',this.value); renderOrderTable();" /></td>
-            <td><input type="number" min="1" value="${it.qty}" style="width:62px; text-align:center; padding:4px; border:1px solid var(--border-strong); border-radius:6px; font-family:var(--font-mono); font-weight:700;" oninput="updateOrderItem('${it.uid}','qty',this.value); renderOrderTable();" /></td>
-            <td class="num">${kg != null ? kg.toFixed(2) + " kg" : "Cần xác minh"}</td>
-            <td><input type="number" min="0" step="1000" value="${it.unitPriceKg || ""}" placeholder="đ/kg" style="width:88px; text-align:right; padding:4px 6px; border:1px solid var(--border); border-radius:6px; font-family:var(--font-mono);" oninput="updateOrderItem('${it.uid}','unitPriceKg',this.value); renderOrderTable();" /></td>
-            <td class="num">${money > 0 ? money.toLocaleString("vi-VN") + " đ" : "—"}</td>
-            <td><button class="btn btn-danger btn-sm" title="Xóa dòng" onclick="removeOrderItem('${it.uid}')">✕</button></td>
+            <td data-col="stt" class="num">${i + 1}</td>
+            <td data-col="sys" data-label="Hệ Dinostar"><span style="font-size:0.78rem; font-weight:700; color:var(--dino-dark);">${esc(it.system)}</span></td>
+            <td data-col="code" data-label="Mã sản phẩm"><input type="text" value="${esc(it.code)}" style="width:115px; font-family:var(--font-mono); font-weight:700; padding:4px 6px; border:1px solid var(--border-strong); border-radius:6px;" oninput="updateOrderItem('${it.uid}','code',this.value)" /></td>
+            <td data-col="name" data-label="Tên thanh / Chi tiết"><input type="text" value="${esc(it.name)}" style="min-width:170px; width:100%; padding:4px 6px; border:1px solid var(--border); border-radius:6px; font-size:0.82rem;" oninput="updateOrderItem('${it.uid}','name',this.value)" /></td>
+            <td data-col="color" data-label="Màu sắc"><input type="text" value="${esc(it.color)}" style="width:105px; padding:4px 6px; border:1px solid var(--border); border-radius:6px; font-size:0.8rem;" oninput="updateOrderItem('${it.uid}','color',this.value)" /></td>
+            <td data-col="len" data-label="Dài (m)"><input type="number" step="0.1" min="1" value="${it.lengthM}" style="width:58px; text-align:center; padding:4px; border:1px solid var(--border-strong); border-radius:6px; font-family:var(--font-mono);" oninput="updateOrderItem('${it.uid}','lengthM',this.value)" /></td>
+            <td data-col="qty" data-label="SL (cây)"><input type="number" min="1" value="${it.qty}" style="width:62px; text-align:center; padding:4px; border:1px solid var(--border-strong); border-radius:6px; font-family:var(--font-mono); font-weight:700;" oninput="updateOrderItem('${it.uid}','qty',this.value)" /></td>
+            <td data-col="kg" data-label="Tổng KL" id="row-kg-${it.uid}" class="num">${kg != null ? kg.toFixed(2) + " kg" : "Cần xác minh"}</td>
+            <td data-col="price" data-label="Đơn giá (đ/kg)"><input type="number" min="0" step="1000" value="${it.unitPriceKg || ""}" placeholder="đ/kg" style="width:88px; text-align:right; padding:4px 6px; border:1px solid var(--border); border-radius:6px; font-family:var(--font-mono);" oninput="updateOrderItem('${it.uid}','unitPriceKg',this.value)" /></td>
+            <td data-col="money" data-label="Thành tiền" id="row-money-${it.uid}" class="num">${money > 0 ? money.toLocaleString("vi-VN") + " đ" : "—"}</td>
+            <td data-col="del"><button class="btn btn-danger btn-sm" title="Xóa dòng" onclick="removeOrderItem('${it.uid}')">✕ Xóa mã</button></td>
           </tr>
         `;
       }).join("");
 
       wrap.innerHTML = `
-        <div class="table-wrap">
-          <table>
+        <div class="table-wrap order-table-wrap">
+          <table class="order-table">
             <thead>
               <tr>
                 <th>STT</th>
