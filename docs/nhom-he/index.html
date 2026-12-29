@@ -635,6 +635,44 @@
       border-top: 1px solid var(--border);
     }
 
+    /* SAVED ORDERS ARCHIVE */
+    .saved-orders-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 12px;
+    }
+    .saved-order-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: border-color 0.15s;
+    }
+    .saved-order-card.active-order {
+      border-color: var(--dino);
+      background: #ecfdf5;
+    }
+    .so-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .so-meta { font-size: 0.8rem; color: var(--ink-2); }
+    .so-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-family: var(--font-mono);
+      color: var(--brand-dark);
+      font-weight: 700;
+    }
+    .so-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+
     /* FLOATING BAR & TOAST */
     .floating-bar {
       position: fixed;
@@ -1289,10 +1327,29 @@
           <button class="btn btn-navy" onclick="printOrder()">🖨️ In Đơn Hàng (Khổ A4)</button>
           <button class="btn btn-primary" onclick="exportOrderCSV()">📊 Lưu file Excel (.csv)</button>
           <button class="btn btn-gold" onclick="exportOrderHTML()">📄 Lưu file Phiếu Đơn (.html)</button>
-          <button class="btn btn-outline" onclick="exportOrderJSON()">💾 Lưu nháp (.json)</button>
-          <button class="btn btn-outline" onclick="document.getElementById('importOrderFile').click()">📂 Mở đơn đã lưu (.json)</button>
+          <button class="btn btn-outline" onclick="manualSaveOrderToArchive()">💾 Lưu vào mục Đơn hàng</button>
+          <button class="btn btn-outline" onclick="exportOrderJSON()">⬇ Xuất nháp (.json)</button>
+          <button class="btn btn-outline" onclick="document.getElementById('importOrderFile').click()">📂 Mở file (.json)</button>
           <input type="file" id="importOrderFile" accept=".json" style="display:none;" onchange="importOrderJSON(event)" />
         </div>
+      </div>
+
+      <!-- INLINE 381 DINOSTAR CATALOG RIGHT ON THE ORDER PAGE -->
+      <div class="panel" id="orderInlineCatalogPanel">
+        <h3>
+          <span>🔩 Danh Mục 381 Mã Nhôm DINOSTAR — Chọn Trực Tiếp Vào Đơn Hàng Này</span>
+          <span class="tier-badge" id="inlineOrderBadge" style="margin:0;">Đang lên đơn: 261229-01</span>
+        </h3>
+        <div id="orderInlineCatalog"></div>
+      </div>
+
+      <!-- SAVED ORDERS ARCHIVE SECTION -->
+      <div class="panel" id="savedOrdersPanel">
+        <h3>
+          <span>📂 Mục ĐƠN HÀNG Đã Lưu (<span id="savedOrdersCount">0</span> đơn)</span>
+          <button class="btn btn-primary btn-sm" onclick="startNewOrder(true)">➕ Tạo đơn mới (tăng số TT)</button>
+        </h3>
+        <div id="savedOrdersContainer"></div>
       </div>
     </section>
   </main>
@@ -1406,14 +1463,31 @@
     const SHEETS = window.DINOSTAR_SHEETS || [];
 
     // =========================================================================
-    // STATE & LOCAL STORAGE + ORDER NUMBERING (yymmdd-NN)
+    // STATE & LOCAL STORAGE + ORDER NUMBERING (yymmdd-NN) + SAVED ORDERS
     // =========================================================================
     const STORE_KEY = "tbg_dinostar_order_v1";
     const SEQ_KEY = "tbg_dinostar_seq_v1";
+    const SAVED_ORDERS_KEY = "tbg_dinostar_saved_orders_v1";
     let activeSystemFilter = "all";
     let activeCatFilter = "all";
     let profileSearch = "";
+    let orderSysFilter = "all";
+    let orderCatFilter = "all";
+    let orderProfileSearch = "";
     let selectedCompareSystems = ["Hệ ND-XF55", "Hệ ND-XF93", "Hệ ND-55 Vát cạnh", "Mặt dựng ND-XF65", "Cửa Thủy Lực"];
+
+    let savedOrders = [];
+    try {
+      const rawSaved = localStorage.getItem(SAVED_ORDERS_KEY);
+      if (rawSaved) {
+        const parsedList = JSON.parse(rawSaved);
+        if (Array.isArray(parsedList)) savedOrders = parsedList;
+      }
+    } catch (e) {}
+
+    function persistSavedOrders() {
+      try { localStorage.setItem(SAVED_ORDERS_KEY, JSON.stringify(savedOrders)); } catch (e) {}
+    }
 
     function todayISO() {
       const d = new Date();
@@ -1451,6 +1525,15 @@
       const prefix = formatDateYYMMDD(isoDate);
       const map = loadSeqMap();
       let seq = map[prefix] || 0;
+      if (Array.isArray(savedOrders)) {
+        savedOrders.forEach(o => {
+          const m = String((o && o.code) || "").trim().match(/^(\d{6})-(\d+)$/);
+          if (m && m[1] === prefix) {
+            const n = parseInt(m[2], 10);
+            if (!isNaN(n) && n > seq) seq = n;
+          }
+        });
+      }
       if (increment || seq === 0) {
         seq = seq + 1;
         map[prefix] = seq;
@@ -1519,7 +1602,12 @@
       document.querySelectorAll(".nav-tab, .mob-nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === name));
       document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + name));
       if (name === "compare") { renderCompareSystems(); renderTierComparison(); }
-      if (name === "order") { hydrateOrderForm(); renderOrderTable(); }
+      if (name === "order") {
+        hydrateOrderForm();
+        renderOrderTable();
+        renderOrderInlineCatalog();
+        renderSavedOrders();
+      }
       updateOrderBadges();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -1645,7 +1733,7 @@
           ${catBarHtml}
           <div class="toolbar">
             <div class="chips">${sysChips}</div>
-            <input class="search-input" type="text" placeholder="Tìm mã (VD: ND-C3328, ND-C3295, ND-F347, ke, nẹp, hộp...)" value="${esc(profileSearch)}" oninput="onProfileSearch(this.value)" />
+            <input id="mainProfileSearch" class="search-input" type="text" placeholder="Tìm mã (VD: ND-C3328, ND-C3295, ND-F347, ke, nẹp, hộp...)" value="${esc(profileSearch)}" oninput="onProfileSearch(this.value)" />
           </div>
 
           <div class="table-wrap catalog-table-wrap">
@@ -1686,6 +1774,8 @@
     function onProfileSearch(val) {
       profileSearch = val;
       renderDinostarCatalog();
+      const inp = document.getElementById("mainProfileSearch");
+      if (inp) { inp.focus(); const len = inp.value.length; try { inp.setSelectionRange(len, len); } catch (e) {} }
     }
 
     // =========================================================================
@@ -1911,6 +2001,7 @@
       }
       persistOrder();
       renderDinostarCatalog();
+      if (activeViewName === "order") { renderOrderTable(); renderOrderInlineCatalog(); }
       showToast(`✓ Đã thêm ${addQty} cây [${p.code}] (DINOSTAR) vào đơn hàng!`);
     }
 
@@ -1926,6 +2017,7 @@
       }
       it.qty = n;
       persistOrder();
+      if (activeViewName === "order") renderOrderTable();
     }
 
     function stepCatalogQty(code, page, delta) {
@@ -1939,28 +2031,313 @@
       it.qty = next;
       persistOrder();
       renderDinostarCatalog();
+      if (activeViewName === "order") { renderOrderTable(); renderOrderInlineCatalog(); }
     }
 
     function deselectCatalogProfile(code, page) {
       orderState.items = orderState.items.filter(x => !(x.code === code && x.page === page));
       persistOrder();
       renderDinostarCatalog();
+      if (activeViewName === "order") { renderOrderTable(); renderOrderInlineCatalog(); }
       showToast(`Đã bỏ chọn [${code}] khỏi đơn hàng.`);
     }
 
-    function startNewOrder(clearItemsToo) {
-      if (clearItemsToo && orderState.items.length > 0) {
-        if (!confirm("Tạo đơn hàng mới với số thứ tự tăng dần và xóa danh sách mã hiện tại?")) return;
-        orderState.items = [];
+    // =========================================================================
+    // SAVED ORDERS ARCHIVE + AUTO-SAVE ON NEW ORDER + INLINE ORDER CATALOG
+    // =========================================================================
+    function calcTotalsForItems(items) {
+      let sku = items.length, bars = 0, totalKg = 0, totalMoney = 0;
+      items.forEach(it => {
+        const qty = Number(it.qty) || 0;
+        const len = Number(it.lengthM) || 6;
+        bars += qty;
+        const kg = it.weight != null ? qty * len * Number(it.weight) : 0;
+        totalKg += kg;
+        if (it.unitPriceKg > 0 && kg > 0) totalMoney += kg * Number(it.unitPriceKg);
+      });
+      return { sku, bars, totalKg, totalMoney };
+    }
+
+    function saveCurrentOrderToArchive(silent) {
+      const ordCodeEl = document.getElementById("ordCode");
+      if (ordCodeEl && ordCodeEl.value.trim()) saveOrderMeta();
+      const hasData = orderState.items.length > 0 || (orderState.meta.project && orderState.meta.project.trim().length > 0);
+      if (!hasData) return false;
+
+      const code = orderState.meta.code || defaultOrderCode(orderState.meta.date);
+      recordOrderSeq(code);
+      const snapshot = {
+        code,
+        savedAt: new Date().toLocaleString("vi-VN"),
+        meta: JSON.parse(JSON.stringify(orderState.meta)),
+        items: JSON.parse(JSON.stringify(orderState.items)),
+        totals: calcTotalsForItems(orderState.items)
+      };
+      const existingIdx = savedOrders.findIndex(o => o.code === code);
+      if (existingIdx >= 0) savedOrders[existingIdx] = snapshot;
+      else savedOrders.unshift(snapshot);
+      persistSavedOrders();
+      renderSavedOrders();
+      if (!silent) showToast(`💾 Đã lưu đơn hàng [${code}] vào mục ĐƠN HÀNG!`);
+      return true;
+    }
+
+    function manualSaveOrderToArchive() {
+      if (!saveCurrentOrderToArchive(false)) {
+        showToast("⚠️ Đơn hàng đang trống — hãy chọn ít nhất 1 mã nhôm trước khi lưu.");
       }
+    }
+
+    function startNewOrder(clearItemsToo) {
       const dateVal = (document.getElementById("ordDate") && document.getElementById("ordDate").value) || todayISO();
+      if (clearItemsToo) {
+        const prevCode = orderState.meta.code;
+        const didSave = saveCurrentOrderToArchive(true);
+        const keepCreator = orderState.meta.creator || "";
+        const keepLen = orderState.meta.defaultLen || "6";
+        const keepColor = orderState.meta.defaultColor || "Ghi xám / Theo yêu cầu";
+        const nextCode = allocateOrderCode(dateVal, true);
+
+        orderState = {
+          meta: {
+            code: nextCode,
+            date: dateVal,
+            project: "",
+            phone: "",
+            address: "",
+            creator: keepCreator,
+            defaultLen: keepLen,
+            defaultColor: keepColor,
+            note: ""
+          },
+          items: []
+        };
+        persistOrder();
+        hydrateOrderForm();
+        renderOrderTable();
+        renderDinostarCatalog();
+        renderOrderInlineCatalog();
+        renderSavedOrders();
+        showToast(didSave
+          ? `✅ Đã lưu đơn [${prevCode}] vào mục ĐƠN HÀNG & tạo đơn trống mới [${nextCode}]!`
+          : `🧾 Đã tạo đơn hàng trống mới: ${nextCode}`
+        );
+        return;
+      }
+
+      // Just bump sequence code for current order
       orderState.meta.date = dateVal;
       orderState.meta.code = allocateOrderCode(dateVal, true);
       persistOrder();
       hydrateOrderForm();
+      renderOrderInlineCatalog();
+      showToast(`🧾 Đã cấp số đơn hàng mới: ${orderState.meta.code}`);
+    }
+
+    function renderSavedOrders() {
+      const cntEl = document.getElementById("savedOrdersCount");
+      const wrap = document.getElementById("savedOrdersContainer");
+      if (!wrap) return;
+      if (cntEl) cntEl.textContent = savedOrders.length;
+
+      if (!savedOrders.length) {
+        wrap.innerHTML = `<div style="text-align:center; padding:22px 14px; background:var(--bg); border:1px dashed var(--border-strong); border-radius:11px; font-size:0.84rem; color:var(--muted);">
+          Chưa có đơn hàng nào được lưu. Khi bạn ấn <strong>"➕ Tạo đơn mới (tăng số TT)"</strong> hoặc <strong>In / Xuất Excel</strong>, đơn hàng cũ sẽ tự động lưu tại đây để mở lại bất cứ lúc nào.
+        </div>`;
+        return;
+      }
+
+      wrap.innerHTML = `<div class="saved-orders-list">
+        ${savedOrders.map(o => {
+          const isCur = o.code === orderState.meta.code;
+          const t = o.totals || calcTotalsForItems(o.items || []);
+          return `
+            <div class="saved-order-card ${isCur ? "active-order" : ""}">
+              <div class="so-top">
+                <span class="code-tag">${esc(o.code)}</span>
+                <span style="font-size:0.74rem; color:var(--muted);">${esc(o.meta.date || "")}${isCur ? " • <strong style='color:var(--dino-dark);'>Đang mở</strong>" : ""}</span>
+              </div>
+              <div class="so-meta">
+                <strong>${esc(o.meta.project || "(Chưa nhập tên công trình)")}</strong>
+                ${o.meta.phone ? ` • ${esc(o.meta.phone)}` : ""}
+                <div style="font-size:0.72rem; color:var(--muted);">Lưu lúc: ${esc(o.savedAt || "")}</div>
+              </div>
+              <div class="so-stats">
+                <span>${t.sku} mã</span> • <span>${t.bars} cây</span> • <span>${t.totalKg.toFixed(2)} kg</span>
+                ${t.totalMoney > 0 ? ` • <span>${Math.round(t.totalMoney).toLocaleString("vi-VN")} đ</span>` : ""}
+              </div>
+              <div class="so-actions">
+                <button class="btn btn-primary btn-sm" onclick="openSavedOrder('${esc(o.code)}')">✏️ Mở / Sửa</button>
+                <button class="btn btn-navy btn-sm" onclick="printSavedOrder('${esc(o.code)}')">🖨️ In A4</button>
+                <button class="btn btn-outline btn-sm" onclick="exportSavedOrderCSV('${esc(o.code)}')">📊 Excel</button>
+                <button class="btn btn-outline btn-sm" onclick="duplicateSavedOrder('${esc(o.code)}')">📋 Nhân bản</button>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>`;
+    }
+
+    function openSavedOrder(code) {
+      const target = savedOrders.find(o => o.code === code);
+      if (!target) return;
+      if (orderState.meta.code !== code && (orderState.items.length > 0 || orderState.meta.project)) {
+        saveCurrentOrderToArchive(true);
+      }
+      orderState = {
+        meta: JSON.parse(JSON.stringify(target.meta)),
+        items: JSON.parse(JSON.stringify(target.items))
+      };
+      persistOrder();
+      hydrateOrderForm();
       renderOrderTable();
       renderDinostarCatalog();
-      showToast(`🧾 Đã cấp số đơn hàng mới: ${orderState.meta.code}`);
+      renderOrderInlineCatalog();
+      renderSavedOrders();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(`📂 Đã mở đơn hàng [${code}] để xem & chỉnh sửa.`);
+    }
+
+    function printSavedOrder(code) {
+      openSavedOrder(code);
+      setTimeout(() => printOrder(), 120);
+    }
+
+    function exportSavedOrderCSV(code) {
+      openSavedOrder(code);
+      setTimeout(() => exportOrderCSV(), 120);
+    }
+
+    function duplicateSavedOrder(code) {
+      const target = savedOrders.find(o => o.code === code);
+      if (!target) return;
+      if (orderState.items.length > 0 || orderState.meta.project) {
+        saveCurrentOrderToArchive(true);
+      }
+      const dToday = todayISO();
+      const nextCode = allocateOrderCode(dToday, true);
+      orderState = {
+        meta: { ...JSON.parse(JSON.stringify(target.meta)), code: nextCode, date: dToday },
+        items: JSON.parse(JSON.stringify(target.items)).map((it, idx) => ({ ...it, uid: Date.now() + "_dup_" + idx }))
+      };
+      persistOrder();
+      hydrateOrderForm();
+      renderOrderTable();
+      renderDinostarCatalog();
+      renderOrderInlineCatalog();
+      renderSavedOrders();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(`📋 Đã nhân bản đơn [${code}] thành đơn mới [${nextCode}]!`);
+    }
+
+    function renderOrderInlineCatalog() {
+      const wrap = document.getElementById("orderInlineCatalog");
+      if (!wrap) return;
+      const badge = document.getElementById("inlineOrderBadge");
+      if (badge) badge.textContent = `Đang lên đơn: ${orderState.meta.code || ""}`;
+      const defaultLen = Number(orderState.meta.defaultLen) || 6;
+
+      const sysChips = [
+        `<button class="chip ${orderSysFilter === "all" ? "active" : ""}" onclick="setOrderSysFilter('all')">Tất cả 16 hệ (${PROFILES.length})</button>`,
+        ...DINOSTAR_SYSTEMS.map(s => {
+          const cnt = PROFILES.filter(p => p.system === s.code).length;
+          return `<button class="chip ${orderSysFilter === s.code ? "active" : ""}" onclick="setOrderSysFilter('${esc(s.code)}')">${esc(s.code)} (${cnt})</button>`;
+        })
+      ].join("");
+
+      const cats = [...new Set(PROFILES.map(p => p.cat).filter(Boolean))];
+      const catBarHtml = `
+        <div class="cat-bar">
+          <span style="font-size:0.75rem; font-weight:800; color:var(--muted); text-transform:uppercase;">Lọc nhóm:</span>
+          <button class="cat-pill ${orderCatFilter === "all" ? "active" : ""}" onclick="setOrderCatFilter('all')">Tất cả (${PROFILES.filter(p => orderSysFilter === "all" || p.system === orderSysFilter).length})</button>
+          ${cats.map(c => {
+            const cnt = PROFILES.filter(p => p.cat === c && (orderSysFilter === "all" || p.system === orderSysFilter)).length;
+            return `<button class="cat-pill ${orderCatFilter === c ? "active" : ""}" onclick="setOrderCatFilter('${esc(c)}')">${esc(c)} (${cnt})</button>`;
+          }).join("")}
+        </div>
+      `;
+
+      const q = orderProfileSearch.trim().toLowerCase();
+      const filtered = PROFILES.filter(p => {
+        if (orderSysFilter !== "all" && p.system !== orderSysFilter) return false;
+        if (orderCatFilter !== "all" && p.cat !== orderCatFilter) return false;
+        if (q && !`${p.code} ${p.name} ${p.system} ${p.subSystem || ""} ${p.cat || ""} ${p.thick}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const rows = filtered.map((p, idx) => {
+        const wText = p.weight != null ? `${p.weight.toFixed(3)} kg/m` : "Cần xác minh";
+        const barW = p.weight != null ? `${(p.weight * defaultLen).toFixed(2)} kg` : "—";
+        const inCart = orderState.items.find(it => it.code === p.code && it.page === p.page);
+        const inputId = `qty-ordcat-${idx}`;
+        const orderCell = inCart
+          ? `<div class="add-row-box">
+               <button class="step-btn" title="Giảm 1 cây" onclick="stepCatalogQty('${esc(p.code)}', ${p.page}, -1)">−</button>
+               <input id="${inputId}" class="qty-inline in-order" type="number" min="1" value="${inCart.qty}" title="Sửa số cây trực tiếp" aria-label="Số cây trong đơn" oninput="setCatalogQty('${esc(p.code)}', ${p.page}, this.value)" />
+               <button class="step-btn" title="Tăng 1 cây" onclick="stepCatalogQty('${esc(p.code)}', ${p.page}, 1)">+</button>
+               <button class="btn btn-danger btn-sm" title="Bỏ chọn khỏi đơn hàng" onclick="deselectCatalogProfile('${esc(p.code)}', ${p.page})">✕ Bỏ chọn</button>
+             </div>`
+          : `<div class="add-row-box">
+               <input id="${inputId}" class="qty-inline" type="number" min="1" value="1" aria-label="Số cây" />
+               <button class="btn btn-primary btn-sm" onclick="addProfileToOrder('${esc(p.code)}', ${p.page}, '${inputId}')">+ Chọn</button>
+             </div>`;
+        return `
+          <tr class="${inCart ? "row-selected" : ""}">
+            <td data-col="code"><span class="code-tag">${esc(p.code)}</span></td>
+            <td data-col="name">
+              <strong>${esc(p.name)}</strong>
+              <div style="font-size:0.72rem; color:var(--muted);">${esc(p.cat)} • Trang ${p.page}</div>
+            </td>
+            <td data-col="sys"><span style="font-size:0.78rem; color:var(--brand); font-weight:700;">${esc(p.system)}</span></td>
+            <td data-col="thick" data-label="Độ dày" class="num">${esc(p.thick)} mm</td>
+            <td data-col="weight" data-label="Tỷ trọng" class="num">${wText}</td>
+            <td data-col="barw" data-label="KL 1 cây (${defaultLen}m)" class="num">${barW}</td>
+            <td data-col="draw">
+              <button class="btn btn-outline btn-sm" onclick="openProfileDrawing('${esc(p.code)}', ${p.page})" title="Phóng to bản vẽ mặt cắt gốc">📐 Mặt cắt</button>
+            </td>
+            <td data-col="order">${orderCell}</td>
+          </tr>
+        `;
+      }).join("");
+
+      wrap.innerHTML = `
+        ${catBarHtml}
+        <div class="toolbar">
+          <div class="chips">${sysChips}</div>
+          <input id="orderInlineSearch" class="search-input" type="text" placeholder="Tìm nhanh mã Dinostar ngay trên trang đơn (VD: ND-C3328, nẹp, ke...)" value="${esc(orderProfileSearch)}" oninput="onOrderProfileSearch(this.value)" />
+        </div>
+        <div style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">
+          Đang hiển thị <strong>${filtered.length}/${PROFILES.length}</strong> mã nhôm DINOSTAR — chọn hoặc sửa số cây ở đây sẽ cập nhật ngay vào đơn hàng phía trên.
+        </div>
+        <div class="table-wrap catalog-table-wrap">
+          <table class="catalog-table">
+            <thead>
+              <tr>
+                <th>Mã sản phẩm</th>
+                <th>Tên thanh / Phân loại</th>
+                <th>Hệ nhôm</th>
+                <th>Độ dày</th>
+                <th>Tỷ trọng</th>
+                <th>KL 1 cây (${defaultLen}m)</th>
+                <th>Mặt cắt</th>
+                <th>Đặt hàng (cây)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows || `<tr><td colspan="8" style="text-align:center; padding:24px; color:var(--muted);">Không tìm thấy mã sản phẩm phù hợp.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function setOrderSysFilter(sys) { orderSysFilter = sys; renderOrderInlineCatalog(); }
+    function setOrderCatFilter(cat) { orderCatFilter = cat; renderOrderInlineCatalog(); }
+    function onOrderProfileSearch(val) {
+      orderProfileSearch = val;
+      renderOrderInlineCatalog();
+      const inp = document.getElementById("orderInlineSearch");
+      if (inp) { inp.focus(); const len = inp.value.length; try { inp.setSelectionRange(len, len); } catch (e) {} }
     }
 
     function onOrderDateChange() {
@@ -2016,6 +2393,7 @@
       persistOrder();
       renderOrderTable();
       renderDinostarCatalog();
+      if (activeViewName === "order") renderOrderInlineCatalog();
     }
 
     function clearOrder() {
@@ -2025,6 +2403,7 @@
       persistOrder();
       renderOrderTable();
       renderDinostarCatalog();
+      if (activeViewName === "order") renderOrderInlineCatalog();
       showToast("Đã làm trống phiếu đơn hàng.");
     }
 
@@ -2053,6 +2432,8 @@
         note: document.getElementById("ordNote").value.trim()
       };
       recordOrderSeq(orderState.meta.code);
+      const badge = document.getElementById("inlineOrderBadge");
+      if (badge) badge.textContent = `Đang lên đơn: ${orderState.meta.code || ""}`;
       persistOrder();
     }
 
@@ -2102,9 +2483,9 @@
     function renderOrderTable() {
       const wrap = document.getElementById("orderTableContainer");
       if (!orderState.items.length) {
-        wrap.innerHTML = `<div style="text-align:center; padding:32px 16px; background:var(--bg); border:1px dashed var(--border-strong); border-radius:12px;">
-          <p style="font-weight:700; color:var(--ink-2); margin-bottom:10px;">Chưa có mã sản phẩm Dinostar nào trong đơn hàng.</p>
-          <button class="btn btn-primary" onclick="switchView('catalog')">📚 Quay lại Catalog chọn mã Dinostar</button>
+        wrap.innerHTML = `<div style="text-align:center; padding:26px 16px; background:var(--bg); border:1px dashed var(--border-strong); border-radius:12px;">
+          <p style="font-weight:700; color:var(--ink-2); margin-bottom:10px;">Đơn hàng đang trống — chọn trực tiếp các mã nhôm DINOSTAR ngay ở danh mục phía dưới.</p>
+          <button class="btn btn-primary" onclick="document.getElementById('orderInlineCatalogPanel').scrollIntoView({behavior:'smooth', block:'start'})">⬇️ Chọn mã nhôm DINOSTAR ngay bên dưới</button>
         </div>`;
         renderOrderSummaryOnly();
         return;
@@ -2250,6 +2631,7 @@
 
     function printOrder() {
       if (!orderState.items.length) { showToast("⚠️ Vui lòng chọn ít nhất 1 mã Dinostar trước khi in!"); return; }
+      saveCurrentOrderToArchive(true);
       document.getElementById("printSheet").innerHTML = buildPrintableHTML(false);
       window.print();
     }
@@ -2268,6 +2650,7 @@
 
     function exportOrderHTML() {
       if (!orderState.items.length) { showToast("⚠️ Chưa có sản phẩm để lưu phiếu HTML!"); return; }
+      saveCurrentOrderToArchive(true);
       const fname = `${(orderState.meta.code || "don-hang-dinostar").replace(/[^a-zA-Z0-9_-]/g, "_")}.html`;
       downloadBlob(fname, buildPrintableHTML(true), "text/html;charset=utf-8");
       showToast(`📄 Đã lưu phiếu đơn hàng ${fname} về máy!`);
@@ -2275,7 +2658,7 @@
 
     function exportOrderCSV() {
       if (!orderState.items.length) { showToast("⚠️ Chưa có sản phẩm để xuất Excel/CSV!"); return; }
-      saveOrderMeta();
+      saveCurrentOrderToArchive(true);
       const m = orderState.meta, t = calcOrderTotals();
       const q = v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
       const lines = [
@@ -2322,6 +2705,8 @@
             hydrateOrderForm();
             renderOrderTable();
             renderDinostarCatalog();
+            renderOrderInlineCatalog();
+            renderSavedOrders();
             showToast("✅ Đã mở lại đơn hàng Dinostar đã lưu!");
           } else {
             showToast("⚠️ File JSON không đúng định dạng đơn hàng.");
@@ -2342,6 +2727,7 @@
     });
     renderDinostarCatalog();
     hydrateOrderForm();
+    renderSavedOrders();
     updateOrderBadges();
   </script>
 </body>
