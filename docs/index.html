@@ -121,7 +121,7 @@
     }
     .nav-menu {
       display: flex;
-      gap: 28px;
+      gap: 18px;
       align-items: center;
       height: 100%;
     }
@@ -129,7 +129,8 @@
       color: #334155;
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.925rem;
+      font-size: 0.9rem;
+      white-space: nowrap;
       height: 100%;
       display: flex;
       align-items: center;
@@ -140,10 +141,128 @@
       color: var(--brand-blue);
       border-bottom-color: var(--brand-blue);
     }
+    .nav-dinostar {
+      background: #007a3d;
+      color: #ffffff !important;
+      padding: 9px 15px;
+      border-radius: 6px;
+      font-weight: 700 !important;
+      height: auto !important;
+      border-bottom: none !important;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .nav-dinostar:hover {
+      background: #005a2c;
+      color: #ffffff !important;
+      transform: translateY(-1px);
+    }
+    .mobile-dinostar-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: #007a3d;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 13px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .mobile-dinostar-btn:hover { background: #005a2c; }
+    .btn-hero-dinostar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #007a3d;
+      color: #ffffff;
+      border: 1px solid #16a34a;
+      padding: 14px 24px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-hero-dinostar:hover {
+      background: #005a2c;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0, 122, 61, 0.35);
+    }
+    .dinostar-banner {
+      background: linear-gradient(135deg, #002347 0%, #003c75 55%, #005a2c 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      border: 1px solid rgba(74, 222, 128, 0.28);
+      box-shadow: var(--shadow-md);
+    }
+    .dinostar-banner-badge {
+      display: inline-block;
+      background: rgba(74, 222, 128, 0.18);
+      color: #86efac;
+      border: 1px solid rgba(74, 222, 128, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .dinostar-banner h4 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+    .dinostar-banner p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      max-width: 720px;
+      margin-bottom: 14px;
+    }
+    .dinostar-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .dinostar-chip {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 6px;
+    }
+    .dinostar-cta {
+      background: #16a34a;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 14px 24px;
+      border-radius: 8px;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .dinostar-cta:hover {
+      background: #15803d;
+      transform: translateY(-2px);
+    }
     .nav-cta {
       background: var(--brand-blue);
       color: #ffffff !important;
-      padding: 10px 22px;
+      padding: 9px 18px;
       border-radius: 6px;
       font-weight: 700 !important;
       height: auto !important;
@@ -926,14 +1045,19 @@
     .fl-top { background: var(--brand-blue-dark); cursor: pointer; border: none; }
 
     /* RESPONSIVE */
+    @media (max-width: 1180px) {
+      .nav-menu { display: none; }
+      .mobile-dinostar-btn { display: inline-flex; }
+    }
     @media (max-width: 1024px) {
       .metrics-container { grid-template-columns: repeat(2, 1fr); }
       .explorer-grid { grid-template-columns: 1fr; }
       .projects-grid { grid-template-columns: 1fr; }
       .contact-wrap { grid-template-columns: 1fr; }
-      .nav-menu { display: none; }
       .hero-reynaers h2 { font-size: 2.35rem; }
       .products-grid { grid-template-columns: 1fr; }
+      .navbar { padding: 0 16px; }
+      .dinostar-banner { padding: 22px 20px; }
     }
   </style>
 </head>
@@ -964,6 +1088,7 @@
       </a>
       <nav class="nav-menu">
         <a href="#gioi-thieu">Hồ Sơ Năng Lực</a>
+        <a href="https://thienbinh-ag.github.io/AI-AUTO/nhom-he/" class="nav-dinostar">Nhôm DINOSTAR</a>
         <a href="#giai-phap">Hệ Thống Cửa</a>
         <a href="#mat-cat-explorer">Mặt Cắt Profile</a>
         <a href="#nang-luc-may-moc">Máy Móc & Thiết Bị</a>
@@ -971,6 +1096,7 @@
         <a href="#quy-trinh-thi-cong">Quy Trình Thi Công</a>
         <a href="#lien-he" class="nav-cta">Tư Vấn Dự Án</a>
       </nav>
+      <a href="https://thienbinh-ag.github.io/AI-AUTO/nhom-he/" class="mobile-dinostar-btn">Nhôm DINOSTAR →</a>
     </div>
   </header>
 
@@ -983,6 +1109,7 @@
       
       <div class="hero-actions">
         <a href="#gioi-thieu" class="btn-hero-primary">🏢 Hồ Sơ Năng Lực Thiên Bình</a>
+        <a href="https://thienbinh-ag.github.io/AI-AUTO/nhom-he/" class="btn-hero-dinostar">⭐ Nhôm DINOSTAR (381 Mã &amp; Đặt Hàng)</a>
         <a href="#giai-phap" class="btn-hero-secondary">16 Hệ Sản Phẩm & Mặt Cắt CAD</a>
         <a href="#du-an-thuc-te" class="btn-hero-secondary">10+ Công Trình Hoàn Thiện</a>
         <a href="tel:0822121111" class="btn-hero-secondary" style="background: rgba(212, 175, 55, 0.2); border-color: #d4af37; color: #ffffff;">📞 Hotline 24/7: 0822.121.111</a>
@@ -1116,7 +1243,7 @@
             <li>Tổng thầu thi công cửa vách nhôm kính biệt thự, cao ốc, khách sạn.</li>
             <li>Bảo dưỡng, bảo trì hệ thống cửa nhôm kính các tòa nhà thương mại.</li>
             <li>Cung cấp cửa nhôm thành phẩm gia công CNC cho đối tác nhà thầu.</li>
-            <li>Phân phối nhôm DINOSTAR dự án, Đại lý kính an toàn, Kính hộp Low-E.</li>
+            <li><a href="https://thienbinh-ag.github.io/AI-AUTO/nhom-he/" style="color: #86efac; font-weight: 700; text-decoration: underline;">Phân phối nhôm DINOSTAR dự án (Xem Catalog 381 mã &amp; 25 mặt cắt →)</a>, Đại lý kính an toàn, Kính hộp Low-E.</li>
             <li>Phân phối keo silicone kết cấu Hàn Quốc & phụ kiện rãnh C tiêu chuẩn Châu Âu.</li>
             <li>Phân phối độc quyền cửa ABS YoungLim Hàn Quốc tại khu vực.</li>
           </ul>
@@ -1134,7 +1261,23 @@
     <div class="section-header">
       <div class="section-kicker">Architectural Solutions</div>
       <h3 class="section-title">Hệ Sinh Thái Giải Pháp Cửa & Mặt Dựng Thiên Bình</h3>
-      <p class="section-desc">Được chọn lọc và phát triển từ tài liệu kỹ thuật chính hãng (Schüco, Roto, Maxpro, Hopo, Xingfa Quảng Đông, VFG, Giesse), đáp ứng mọi đòi hỏi khắt khe nhất của kiến trúc sư và chủ đầu tư.</p>
+      <p class="section-desc">Được chọn lọc và phát triển từ tài liệu kỹ thuật chính hãng (DINOSTAR, Schüco, Roto, Maxpro, Hopo, Xingfa Quảng Đông, VFG, Giesse), đáp ứng mọi đòi hỏi khắt khe nhất của kiến trúc sư và chủ đầu tư.</p>
+    </div>
+
+    <!-- FEATURED CATALOG BANNER: NHÔM DINOSTAR -->
+    <div class="dinostar-banner" id="nhom-dinostar">
+      <div>
+        <span class="dinostar-banner-badge">Catalog Trực Tuyến Chính Hãng • Ngọc Diệp</span>
+        <h4>NHÔM DINOSTAR — Tra Cứu Kỹ Thuật &amp; Tạo Đơn Hàng Trực Tiếp</h4>
+        <p>Hệ thống tra cứu trọn bộ thanh nhôm định hình DINOSTAR phân phối bởi Thiên Bình: đầy đủ tỷ trọng, so sánh thông số giữa các hệ, phóng to bản vẽ mặt cắt gốc và lập phiếu đặt hàng in A4 / lưu về máy.</p>
+        <div class="dinostar-chips">
+          <span class="dinostar-chip">📐 16 Hệ Nhôm</span>
+          <span class="dinostar-chip">📦 381 Mã Thanh &amp; Phụ Kiện</span>
+          <span class="dinostar-chip">🖼️ 25 Mặt Cắt Gốc</span>
+          <span class="dinostar-chip">🧾 Tạo Đơn Hàng In A4</span>
+        </div>
+      </div>
+      <a href="https://thienbinh-ag.github.io/AI-AUTO/nhom-he/" class="dinostar-cta">Mở Catalog Nhôm DINOSTAR →</a>
     </div>
 
     <!-- TABS -->
@@ -1719,6 +1862,7 @@
       <div>
         <h4 style="color: #ffffff; font-size: 0.95rem; font-weight: 800; margin-bottom: 12px;">Giải Pháp Cửa</h4>
         <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem;">
+          <a href="https://thienbinh-ag.github.io/AI-AUTO/nhom-he/" style="color: #86efac; font-weight: 700; text-decoration: none;">Nhôm DINOSTAR (Catalog 381 mã) →</a>
           <span>Cửa đi mở quay Schüco & Roto</span>
           <span>Cửa lùa Hopo Slim Panorama</span>
           <span>Cửa xếp trượt Xingfa hệ 63</span>
